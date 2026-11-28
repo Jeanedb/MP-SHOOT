@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V249: Mission Access Terminals](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_249_MISSION_ACCESS_TERMINALS.html)
+[Download the latest build — V250: Terminal Readability](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_250_TERMINAL_READABILITY.html)
 
 Download the HTML file and open it in your browser to play.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play.
 
 | Version | Build |
 | --- | --- |
+| V250 | [Terminal Readability](MP_SHOOT_V14_6B_250_TERMINAL_READABILITY.html) |
 | V249 | [Mission Access Terminals](MP_SHOOT_V14_6B_249_MISSION_ACCESS_TERMINALS.html) |
 | V248 | [Police Operations Signage](MP_SHOOT_V14_6B_248_POLICE_OPERATIONS_SIGNAGE.html) |
 | V247 | [Cavern and Collapse Cleanup](MP_SHOOT_V14_6B_247_CAVERN_COLLAPSE_CLEANUP.html) |
 | V246 | [Police Operations WO](MP_SHOOT_V14_6B_246_POLICE_OPERATIONS_WO.html) |
-| V245 | [Crawler Wall Attachment](MP_SHOOT_V14_6B_245_CRAWLER_WALL_ATTACHMENT.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
