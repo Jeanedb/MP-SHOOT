@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V245: Crawler Wall Attachment](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_245_CRAWLER_WALL_ATTACHMENT.html)
+[Download the latest build — V246: Police Operations WO](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_246_POLICE_OPERATIONS_WO.html)
 
 Download the HTML file and open it in your browser to play.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play.
 
 | Version | Build |
 | --- | --- |
+| V246 | [Police Operations WO](MP_SHOOT_V14_6B_246_POLICE_OPERATIONS_WO.html) |
 | V245 | [Crawler Wall Attachment](MP_SHOOT_V14_6B_245_CRAWLER_WALL_ATTACHMENT.html) |
 | V244 | [Crawler Wall Facing](MP_SHOOT_V14_6B_244_CRAWLER_WALL_FACING.html) |
 | V243 | [Bridge Wreckage and Aftermath](MP_SHOOT_V14_6B_243_BRIDGE_AFTERMATH.html) |
 | V242 | [Visible Bridge Collapse](MP_SHOOT_V14_6B_242_VISIBLE_BRIDGE_COLLAPSE.html) |
-| V241 | [Bridge Sabotage and Cave Return](MP_SHOOT_V14_6B_241_BRIDGE_SABOTAGE.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
