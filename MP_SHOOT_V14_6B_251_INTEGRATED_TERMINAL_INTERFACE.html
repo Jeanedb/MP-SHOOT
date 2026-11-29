@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.246 Police Operations WO</title>
+  <title>MP SHOOT — V14.6B.251 Integrated Terminal Interface</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -310,7 +310,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.246 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.251 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -410,7 +410,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.246 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.251 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -2355,10 +2355,10 @@ function renderInteractableEnvironment(vp){
       renderFuelDrum(p,vp);
     }else if(p.type==='breach'){
       renderObj({x:p.x,y:p.y+p.sy*.5,z:p.z,sx:p.sx,sy:p.sy,sz:p.sz,t:T.office,tint:p.armed?[.58,.49,.45,1]:[.54,.57,.59,1],solid:false,em:p.armed?.03:0},vp);
-    }else if(p.type==='switch'){
+    }else if(p.type==='switch'){if(p.terminalScreen249)continue;
       renderObj({x:p.x,y:p.y+.72,z:p.z,sx:.34,sy:.48,sz:.20,t:p.used?T.greenSwitch:T.redSwitch,tint:[1,1,1,1],solid:false,em:.65},vp);
       renderGlowBill(p.x,p.y+.72,p.z,.46,.58,T.bossAura,vp,p.used?[.15,1,.35,.10]:[1,.25,.08,.10],.5);
-    }else if(p.type==='terminal'){
+    }else if(p.type==='terminal'){if(p.terminalScreen249)continue;
       if(p.id==='fp2_command'||p.id==='fp2_lift')continue;
       if(activeLevel===2&&p.id.startsWith('fp2_'))continue;
       if(activeLevel===2&&p.id==='b1_access_request'){
@@ -2783,9 +2783,9 @@ function spawnEncounter(tag,specs,title,text){
 
 function checkItems(){
   if(v14GreyboxActive&&v14TestState){
-    for(const i of items){
+    for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;
       if(i.taken)continue;if(i.key==='red'&&!blue)continue;
-      if(Math.hypot(player.x-i.x,player.z-i.z)>=1)continue;
+      if(Math.hypot(player.x-i.x,player.z-i.z)>=(i.accessTerminal249?1.65:1))continue;
       i.taken=true;sPickupKeycard();score+=250;
       if(i.key==='blue'){
         blue=true;v14TestState.phase='seek_red';message('BLUE ACCESS ACQUIRED','Patrol Office and blue-controlled doors are now authorized.',3.8);pulseHudStat('keysText');
@@ -2802,7 +2802,7 @@ function checkItems(){
     }
     return;
   }
-  for(const i of items){if(i.taken)continue;if(i.key==='red'&&!blue)continue;if(Math.hypot(player.x-i.x,player.z-i.z)<1){i.taken=true;sPickupKeycard();if(i.key==='blue'){
+  for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;if(i.taken)continue;if(i.key==='red'&&!blue)continue;if(Math.hypot(player.x-i.x,player.z-i.z)<1){i.taken=true;sPickupKeycard();if(i.key==='blue'){
     blue=true;score+=250;message('BLUE ACCESS ACQUIRED','Cell Block access unlocked. Movement detected beyond the secure gate.',4.4);pulseHudStat('keysText');
     setTimeout(()=>message('OBJECTIVE UPDATED',currentObjective(),3.2),800);
     if(!ambush){ambush=true;missionFlow.cellEncounter=true;spawnEncounter('cell_pair',[['shooter',-17.0,-2.3],['charger',-12.0,-5.1]],'CELL BLOCK RESPONSE','Shooter holding the lane. Charger moving from the rear of the block.')}
@@ -4566,7 +4566,7 @@ function objectInView(o,planes){
   return true;
 }
 
-function render(){resize();gl.uniform1f(U.exterior,v14GreyboxActive&&activeLevel===1?1:0);const devBright=v14GreyboxActive;gl.clearColor(devBright?.055:.015,devBright?.065:.022,devBright?.072:.028,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const showroomZone=player.x>22&&player.z>16;const ls=devBright?[[player.x-7,3.4,player.z-7,21],[player.x+7,3.4,player.z-7,21],[player.x-7,3.4,player.z+7,21],[player.x+7,3.4,player.z+7,21]]:(showroomZone?[[30,3.2,22,10],[46,3.2,22,10],[30,3.2,34,10],[46,3.2,34,10]]:[[-12,3.2,8,7],[-3,3.2,8,7],[8,3.2,-4,8],[15,3.2,-9,7]]),cs=devBright?[[1.05,1.05,1.02],[1.05,1.05,1.02],[1.00,1.04,1.08],[1.08,1.02,.96]]:(showroomZone?[[.72,.78,.78],[.72,.78,.78],[.72,.78,.78],[.72,.78,.78]]:[[.55,.72,.65],[.55,.72,.65],[.50,.68,.72],[.65,.55,.42]]);for(let i=0;i<4;i++){gl.uniform4fv(U.lightPos[i],ls[i]);gl.uniform3fv(U.lightColor[i],cs[i])}const p=m4(),v=m4(),vp=m4();persp(p,currentViewFov()*Math.PI/180,canvas.width/canvas.height,.05,80);const viewPitch=Math.max(-PITCH_LIMIT184,Math.min(PITCH_LIMIT184,player.pitch+c8AdsCamera212()+feelCamera215(false))),viewYaw=player.yaw+feelCamera215(true),cp=Math.cos(viewPitch),ld=[Math.sin(viewYaw)*cp,Math.sin(viewPitch),-Math.cos(viewYaw)*cp];look(v,[player.x,player.y,player.z],[player.x+ld[0],player.y+ld[1],player.z+ld[2]],[0,1,0]);mul(vp,p,v);renderDetachmentSky(vp);const frustum=viewFrustum(vp),occluders=opaqueWallOccluders(frustum);renderWorld220(vp,frustum,occluders);if(v14GreyboxActive)for(const o of mechanicalRenderBatches)if(objectInView(o,frustum)&&!hiddenBehindOpaqueWall(o,occluders))renderObj(o,vp);for(const d of doors)renderObj(doorBox(d),vp);for(const d of secretDoors)renderObj(secretDoorBox(d),vp);if(typeof renderInteractableEnvironment==='function')renderInteractableEnvironment(vp);for(const i of items)if(!i.taken&&(i.key!=='red'||blue)){const gh=groundHeight(i.x,i.z),bobY=Math.sin(performance.now()*.003+i.phase)*.09;renderObj({x:i.x,y:gh+.10,z:i.z,sx:.70,sy:.20,sz:.70,t:T.metal,tint:[.55,.62,.68,1],solid:false,em:.15},vp);renderBill(i.x,gh+.88+bobY,i.z,1.22,-.68,i.t,vp,[1,1,1,1],1.0);renderBill(i.x,gh+.57+bobY*.4,i.z,.82,-.26,i.t,vp,[1,1,1,.60],.9);}for(const p of gameplayPickups)if(!p.taken){const d=PICKUP_DEFS[p.type],gy=groundHeight(p.x,p.z),baseY=(p.y??gy),tm=performance.now()*.0017+p.phase,bobY=Math.sin(tm*2.4)*.07,hoverY=baseY+d.hover+bobY,pulse=.94+Math.sin(tm*3.7)*.06,tex=T[d.tex];if(p.type==='red_beret'){const bp=.94+Math.sin(tm*4.6)*.10;renderGlowBill(p.x,hoverY,p.z,d.w*2.15*bp,d.h*2.05*bp,T.bossAura,vp,[1,.03,.08,.30],1.45);renderGlowBill(p.x,hoverY,p.z,d.w*1.48,d.h*1.42,T.bossAura,vp,[1,.72,.12,.18],1.15);for(let si=0;si<4;si++){const a=tm*1.45+si*Math.PI*.5,rr=.52+Math.sin(tm*2.1+si)*.06,sx=p.x+Math.cos(a)*rr,sy=hoverY+.05+Math.sin(a*1.7)*.22,sz=p.z+Math.sin(a)*rr;renderBill(sx,sy,sz,.10,-.10,T.spark,vp,[1,.80,.20,.72],1.35)}}else{renderGlowBill(p.x,hoverY,p.z,d.w*1.50*pulse,d.h*1.45*pulse,T.bossAura,vp,d.glow,1.0)}renderBill(p.x,hoverY,p.z,d.w,-d.h,tex,vp,[1,1,1,1],1.0);renderGlowBill(p.x,baseY+.05,p.z,d.w*.70,.12,T.bossAura,vp,[d.glow[0],d.glow[1],d.glow[2],.08],.25);}for(const c of ndi20s)if(!c.taken){const gy=groundHeight(c.x,c.z),baseY=(c.y??(gy+.12)),t=performance.now()*.0015+c.x*.6+c.z*.35,bobY=Math.sin(t*2.35)*.05,hoverY=baseY+.22+bobY,pulse=.95+Math.sin(t*3.9)*.05;renderGlowBill(c.x,hoverY+.01,c.z,.78*pulse,.50*pulse,T.bossAura,vp,[.30,.95,.55,.15],.75);renderBill(c.x,hoverY,c.z,.62,-.40,T.ndi20,vp,[1,1,1,1],1.0);renderObj({x:c.x,y:baseY-.02,z:c.z,sx:.40,sy:.03,sz:.26,t:T.metal,tint:[.18,.24,.28,1],solid:false,em:.08},vp);renderGlowBill(c.x,baseY+.03,c.z,.48,.10,T.bossAura,vp,[.22,.85,.45,.08],.22);}for(const r of bossRelays)if(!r.off){const gy=groundHeight(r.x,r.z),rp=1+Math.sin(performance.now()*.008+r.x)*.10;if(activeLevel!==2)renderObj({x:r.x,y:gy+.58,z:r.z,sx:.72,sy:1.16,sz:.72,t:T.metal,tint:[.28,.12,.15,1],solid:false,em:.15},vp);renderObj({x:r.x,y:gy+1.12,z:r.z,sx:.42,sy:.18,sz:.42,t:T.redDoor,tint:[1,.35,.42,1],solid:false,em:1.0},vp);renderGlowBill(r.x,gy+1.20,r.z,1.08*rp,1.55*rp,T.bossAura,vp,[.25,.55,1,.28],1.55);if(activeLevel!==2)renderBill(r.x,gy+1.50,r.z,.82,-.38,T.redKey,vp,[1,1,1,.82],1.0);}for(const d of decals){const mm=decalMat(d),mvp=m4();mul(mvp,vp,mm);gl.uniformMatrix4fv(U.model,false,mm);gl.uniformMatrix4fv(U.mvp,false,mvp);gl.uniform4fv(U.tint,[1,1,1,1]);gl.uniform1f(U.emissive,0);gl.bindTexture(gl.TEXTURE_2D,T.bullet);bind(quad);gl.disable(gl.CULL_FACE);gl.drawArrays(gl.TRIANGLES,0,quad.count);gl.enable(gl.CULL_FACE)}for(const q of particles)renderBill(q.x,q.y,q.z,q.s,q.s,q.t,vp,[1,1,1,Math.max(0,q.life/.35)]);// Tank charge telegraph: a small hot core forms in front of the cannon before launch.
+function render(){resize();gl.uniform1f(U.exterior,v14GreyboxActive&&activeLevel===1?1:0);const devBright=v14GreyboxActive;gl.clearColor(devBright?.055:.015,devBright?.065:.022,devBright?.072:.028,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);const showroomZone=player.x>22&&player.z>16;const ls=devBright?[[player.x-7,3.4,player.z-7,21],[player.x+7,3.4,player.z-7,21],[player.x-7,3.4,player.z+7,21],[player.x+7,3.4,player.z+7,21]]:(showroomZone?[[30,3.2,22,10],[46,3.2,22,10],[30,3.2,34,10],[46,3.2,34,10]]:[[-12,3.2,8,7],[-3,3.2,8,7],[8,3.2,-4,8],[15,3.2,-9,7]]),cs=devBright?[[1.05,1.05,1.02],[1.05,1.05,1.02],[1.00,1.04,1.08],[1.08,1.02,.96]]:(showroomZone?[[.72,.78,.78],[.72,.78,.78],[.72,.78,.78],[.72,.78,.78]]:[[.55,.72,.65],[.55,.72,.65],[.50,.68,.72],[.65,.55,.42]]);for(let i=0;i<4;i++){gl.uniform4fv(U.lightPos[i],ls[i]);gl.uniform3fv(U.lightColor[i],cs[i])}const p=m4(),v=m4(),vp=m4();persp(p,currentViewFov()*Math.PI/180,canvas.width/canvas.height,.05,80);const viewPitch=Math.max(-PITCH_LIMIT184,Math.min(PITCH_LIMIT184,player.pitch+c8AdsCamera212()+feelCamera215(false))),viewYaw=player.yaw+feelCamera215(true),cp=Math.cos(viewPitch),ld=[Math.sin(viewYaw)*cp,Math.sin(viewPitch),-Math.cos(viewYaw)*cp];look(v,[player.x,player.y,player.z],[player.x+ld[0],player.y+ld[1],player.z+ld[2]],[0,1,0]);mul(vp,p,v);renderDetachmentSky(vp);const frustum=viewFrustum(vp),occluders=opaqueWallOccluders(frustum);renderWorld220(vp,frustum,occluders);if(v14GreyboxActive)for(const o of mechanicalRenderBatches)if(objectInView(o,frustum)&&!hiddenBehindOpaqueWall(o,occluders))renderObj(o,vp);for(const d of doors)renderObj(doorBox(d),vp);for(const d of secretDoors)renderObj(secretDoorBox(d),vp);if(typeof renderInteractableEnvironment==='function')renderInteractableEnvironment(vp);for(const i of items)if(!i.accessTerminal249&&!i.taken&&(i.key!=='red'||blue)){const gh=groundHeight(i.x,i.z),bobY=Math.sin(performance.now()*.003+i.phase)*.09;renderObj({x:i.x,y:gh+.10,z:i.z,sx:.70,sy:.20,sz:.70,t:T.metal,tint:[.55,.62,.68,1],solid:false,em:.15},vp);renderBill(i.x,gh+.88+bobY,i.z,1.22,-.68,i.t,vp,[1,1,1,1],1.0);renderBill(i.x,gh+.57+bobY*.4,i.z,.82,-.26,i.t,vp,[1,1,1,.60],.9);}for(const p of gameplayPickups)if(!p.taken){const d=PICKUP_DEFS[p.type],gy=groundHeight(p.x,p.z),baseY=(p.y??gy),tm=performance.now()*.0017+p.phase,bobY=Math.sin(tm*2.4)*.07,hoverY=baseY+d.hover+bobY,pulse=.94+Math.sin(tm*3.7)*.06,tex=T[d.tex];if(p.type==='red_beret'){const bp=.94+Math.sin(tm*4.6)*.10;renderGlowBill(p.x,hoverY,p.z,d.w*2.15*bp,d.h*2.05*bp,T.bossAura,vp,[1,.03,.08,.30],1.45);renderGlowBill(p.x,hoverY,p.z,d.w*1.48,d.h*1.42,T.bossAura,vp,[1,.72,.12,.18],1.15);for(let si=0;si<4;si++){const a=tm*1.45+si*Math.PI*.5,rr=.52+Math.sin(tm*2.1+si)*.06,sx=p.x+Math.cos(a)*rr,sy=hoverY+.05+Math.sin(a*1.7)*.22,sz=p.z+Math.sin(a)*rr;renderBill(sx,sy,sz,.10,-.10,T.spark,vp,[1,.80,.20,.72],1.35)}}else{renderGlowBill(p.x,hoverY,p.z,d.w*1.50*pulse,d.h*1.45*pulse,T.bossAura,vp,d.glow,1.0)}renderBill(p.x,hoverY,p.z,d.w,-d.h,tex,vp,[1,1,1,1],1.0);renderGlowBill(p.x,baseY+.05,p.z,d.w*.70,.12,T.bossAura,vp,[d.glow[0],d.glow[1],d.glow[2],.08],.25);}for(const c of ndi20s)if(!c.taken){const gy=groundHeight(c.x,c.z),baseY=(c.y??(gy+.12)),t=performance.now()*.0015+c.x*.6+c.z*.35,bobY=Math.sin(t*2.35)*.05,hoverY=baseY+.22+bobY,pulse=.95+Math.sin(t*3.9)*.05;renderGlowBill(c.x,hoverY+.01,c.z,.78*pulse,.50*pulse,T.bossAura,vp,[.30,.95,.55,.15],.75);renderBill(c.x,hoverY,c.z,.62,-.40,T.ndi20,vp,[1,1,1,1],1.0);renderObj({x:c.x,y:baseY-.02,z:c.z,sx:.40,sy:.03,sz:.26,t:T.metal,tint:[.18,.24,.28,1],solid:false,em:.08},vp);renderGlowBill(c.x,baseY+.03,c.z,.48,.10,T.bossAura,vp,[.22,.85,.45,.08],.22);}for(const r of bossRelays)if(!r.off){const gy=groundHeight(r.x,r.z),rp=1+Math.sin(performance.now()*.008+r.x)*.10;if(activeLevel!==2)renderObj({x:r.x,y:gy+.58,z:r.z,sx:.72,sy:1.16,sz:.72,t:T.metal,tint:[.28,.12,.15,1],solid:false,em:.15},vp);renderObj({x:r.x,y:gy+1.12,z:r.z,sx:.42,sy:.18,sz:.42,t:T.redDoor,tint:[1,.35,.42,1],solid:false,em:1.0},vp);renderGlowBill(r.x,gy+1.20,r.z,1.08*rp,1.55*rp,T.bossAura,vp,[.25,.55,1,.28],1.55);if(activeLevel!==2)renderBill(r.x,gy+1.50,r.z,.82,-.38,T.redKey,vp,[1,1,1,.82],1.0);}for(const d of decals){const mm=decalMat(d),mvp=m4();mul(mvp,vp,mm);gl.uniformMatrix4fv(U.model,false,mm);gl.uniformMatrix4fv(U.mvp,false,mvp);gl.uniform4fv(U.tint,[1,1,1,1]);gl.uniform1f(U.emissive,0);gl.bindTexture(gl.TEXTURE_2D,T.bullet);bind(quad);gl.disable(gl.CULL_FACE);gl.drawArrays(gl.TRIANGLES,0,quad.count);gl.enable(gl.CULL_FACE)}for(const q of particles)renderBill(q.x,q.y,q.z,q.s,q.s,q.t,vp,[1,1,1,Math.max(0,q.life/.35)]);// Tank charge telegraph: a small hot core forms in front of the cannon before launch.
 for(const e of enemies){
   if(!e.alive||e.kind!=='tank'||e.tankPhase!=='brace')continue;
   const cx=e.x+Math.sin(e.facing)*1.02,cz=e.z-Math.cos(e.facing)*1.02,cy=enemyEyeY(e)-.30;
@@ -8318,7 +8318,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.246 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.251 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -8850,7 +8850,7 @@ function startLevel2(entry=null,developer=false,checkpoint=null){
 }
 function b1In(x0,x1,z0,z1){return player.x>=x0&&player.x<=x1&&player.z>=z0&&player.z<=z1;}
 function b1CaptureCheckpoint(){return {inventory:b1Inventory(),taken:gameplayPickups.filter(p=>p.taken).map(p=>p.tag),cards:ndi20s.filter(c=>c.taken).map(c=>c.id),score,kills,pickups:gameplayPickups.map(p=>({...p})),secrets:secrets.filter(s=>s.found).map(s=>s.id),doors:doors.map(d=>({label:d.label,target:d.target,open:d.open,scriptLocked:d.scriptLocked})),secretDoors:secretDoors.map(d=>({secretId:d.secretId,revealed:d.revealed,target:d.target,open:d.open})),enemies:enemies.filter(e=>e.kind!=='boss').map(e=>({kind:e.kind,x:e.x,z:e.z,hp:e.hp,alive:e.alive,tag:e.encounterTag}))};}
-function b1Objective(){if(b1State?.arrival&&!b1State.arrival.done)return "B1 // SHIFT IC'S FLOOR · ARRIVING";if(missionDone)return 'LEVEL 2 COMPLETE // B2 COMMAND';if(b1State?.bossDead)return 'PRIMARY // SHIFT IC RELIEVED · ENTER B2 ELEVATOR';if(bossStarted)return bossShield?'PRIMARY // DISABLE BOTH COMMAND RELAYS · E INTERACT':'PRIMARY // NEUTRALIZE SHIFT IC';return b1State?.gold?'PRIMARY // RETURN TO LOBBY · ENTER SHIFT IC OFFICE':'PRIMARY // CINEMA PROJECTION BOOTH · RECOVER GOLD COMMAND CARD';}
+function b1Objective(){if(b1State?.arrival&&!b1State.arrival.done)return "B1 // SHIFT IC'S FLOOR · ARRIVING";if(missionDone)return 'LEVEL 2 COMPLETE // B2 COMMAND';if(b1State?.bossDead)return 'PRIMARY // SHIFT IC RELIEVED · ENTER B2 ELEVATOR';if(bossStarted)return bossShield?'PRIMARY // DISABLE BOTH COMMAND RELAYS · E INTERACT':'PRIMARY // NEUTRALIZE SHIFT IC';return b1State?.gold?'PRIMARY // RETURN TO LOBBY · ENTER SHIFT IC OFFICE':'PRIMARY // CINEMA PROJECTION BOOTH · USE GOLD COMMAND TERMINAL';}
 function b1Map(){
  const W=300,H=190,scale=3.3,c=mapCtx,mx=x=>150+(x-player.x)*scale,mz=z=>95+(z-player.z)*scale;c.fillStyle='#243741';c.fillRect(0,0,W,H);c.strokeStyle='#9ba9a8';c.lineWidth=1.3;
  for(const o of objects)if(o.solid&&o.sy>=3.35&&(o.sx<.5||o.sz<.5))c.strokeRect(mx(o.x-o.sx/2),mz(o.z-o.sz/2),Math.max(1,o.sx*scale),Math.max(1,o.sz*scale));
@@ -8860,18 +8860,18 @@ function b1Map(){
  c.save();c.translate(150,95);c.rotate(player.yaw);c.fillStyle='#87d5e9';c.beginPath();c.moveTo(0,-8);c.lineTo(-4,5);c.lineTo(0,2);c.lineTo(4,5);c.closePath();c.fill();c.restore();c.fillStyle='#081215';c.fillRect(4,4,136,17);c.fillStyle='#e0c57e';c.font='10px Consolas';c.fillText('B1 // SHIFT IC PALACE',9,16);
 }
 
-function checkB1Items(){for(const i of items){if(i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=1||!lineClear3D(player.x,playerChestY(),player.z,i.x,.9,i.z))continue;i.taken=true;b1State.gold=true;b1State.comms=true;score+=250;sPickupKeycard();b1State.arenaDoor.scriptLocked=false;message('GOLD COMMAND ACCESS ACQUIRED','Return through the cinema or bar to the main lobby. Shift IC office is authorized.',4);}}
+function checkB1Items(){for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;if(i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=(i.accessTerminal249?1.65:1)||!lineClear3D(player.x,playerChestY(),player.z,i.x,.9,i.z))continue;i.taken=true;b1State.gold=true;b1State.comms=true;score+=250;sPickupKeycard();b1State.arenaDoor.scriptLocked=false;message('GOLD COMMAND ACCESS ACQUIRED','Return through the cinema or bar to the main lobby. Shift IC office is authorized.',4);}}
 function updateB1Flow(){
  if(!b1State)return;const s=b1State;
  for(const r of s.relays){const state=bossRelays.find(q=>q.x===r.x);r.indicator.tint=state?.off?[.15,.9,.45,1]:bossShield?[1,.55,.12,1]:[.2,.3,.3,1];r.indicator.em=(state?.off||bossShield)?.7:.12;}
- if(!s.seen.arrival&&b1In(-12,22,9,18)){s.seen.arrival=true;message('SHIFT IC / PERSONAL NOTICE','Gold card is in the projection booth. The luau does not organize itself.',4);}
+ if(!s.seen.arrival&&b1In(-12,22,9,18)){s.seen.arrival=true;message('SHIFT IC / PERSONAL NOTICE','Gold authorization is at the projection-booth terminal. The luau does not organize itself.',4);}
  if(s.gold&&!bossStarted){s.arenaDoor.scriptLocked=false;if(!s.checkpointSeen&&b1In(12,22,-9,9)){s.checkpointSeen=true;b1Checkpoint=b1CaptureCheckpoint();document.getElementById('failureRestartBtn').textContent='RETRY CHECKPOINT';message('COMMAND VESTIBULE','Checkpoint reached. Shift IC is taking judgements.',3);}}
  if(s.gold&&!bossStarted&&b1In(-10.6,10.6,-8.7,8.7)){b1Checkpoint=b1CaptureCheckpoint();bossStarted=true;boss=spawn('boss',0,-2);boss.aware=true;boss.bossTransitionTimer=.85;boss.bossCooldown=1;s.arenaDoor.scriptLocked=true;s.arenaDoor.target=0;s.arenaDoor.lockReason='SHIFT IC LOCKDOWN';sBossIntro();bossPhaseFlash=.85;bossPhaseFlashKind=1;message('SHIFT IC','You missed the luau planning meeting. Explain yourself.',4);}
 }
 function useB1Control(p){
  if(b1State.exiting)return true;
  if(p.id==='b1_access_request'){
-  if(!blue){message('STAFF ACCESS REQUIRED','Recover the staff card from the Duty Office.',2.5);return true;}
+  if(!blue){message('STAFF ACCESS REQUIRED','Use the staff access terminal from the Duty Office.',2.5);return true;}
   if(!b1State.comms){b1State.comms=true;b1State.stage='incident';p.used=true;sEnvSwitch();message('COMMAND CHANNEL','Request delegated. Report to the Shift IC for judgement. Bring your own excuse.',4);}
   else message('REQUEST ACKNOWLEDGED','Proceed through Incident Coordination to Shift Control.',2.5);return true;
  }
@@ -9551,10 +9551,10 @@ startLevel2=fp2Start;
 function fp2Capture(){const cp=b1CaptureCheckpoint();return {...cp,blue,red,gold:b1State.gold,items:items.filter(i=>i.taken).map(i=>i.key),player:{x:player.x,z:player.z,y:1.62,yaw:player.yaw,pitch:0}};}
 checkB1Items=()=>{
  if(!b1State?.play)return;
- for(const i of items){if(i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=1||!lineClear3D(player.x,playerChestY(),player.z,i.x,.9,i.z))continue;
+ for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;if(i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=(i.accessTerminal249?1.65:1)||!lineClear3D(player.x,playerChestY(),player.z,i.x,.9,i.z))continue;
   i.taken=true;score+=150;sPickupKeycard();
   if(i.key==='blue'){blue=true;message('BLUE CHECKPOINT ACCESS','Both gallery exits are authorized. Find RED range access in the cinema projection booth.',4);}
-  if(i.key==='red'){red=true;message('RED RANGE ACCESS','Training annex authorized. Recover GOLD from the supervisor clipboard near the range targets.',4.5);}
+  if(i.key==='red'){red=true;message('RED RANGE ACCESS','Training annex authorized. Recover GOLD from the supervisor terminal near the range targets.',4.5);}
   if(i.key==='gold'){b1State.gold=true;message('GOLD COMMAND ACCESS','Shift IC office authorized. Return through Maintenance to the Lockdown Checkpoint.',4);}
  }
 };
@@ -9727,7 +9727,7 @@ const fp2CheckBeforeLockdowns=checkB1Items;checkB1Items=()=>{
 };
 const fp2InteractBeforeLockdowns=interact;interact=()=>{
  if(activeLevel===2&&b1State?.lockdown&&!nearSecretDoor()&&!nearUseInteractable()){
-  const d=nearDoor();if(d?.scriptLocked){message('LOCAL SECURITY LOCKDOWN','Clear all contacts. Access-card permissions will be restored afterward.',2);return;}
+  const d=nearDoor();if(d?.scriptLocked){message('LOCAL SECURITY LOCKDOWN','Clear all contacts. Access permissions will be restored afterward.',2);return;}
  }fp2InteractBeforeLockdowns();
 };
 const fp2Floor1BeforeLockdowns=startV14GreyboxMission;startV14GreyboxMission=()=>{fp2LockPanel().style.display='none';fp2Floor1BeforeLockdowns();};selectGreyboxBtnEl.onclick=startV14GreyboxMission;
@@ -9857,7 +9857,7 @@ const fp108ItemsBefore=checkB1Items;checkB1Items=()=>{
  if(activeLevel===2&&b1State?.play&&red&&!hadRed)message('RED RANGE ACCESS','Private screening lockdown activated. Clear the cinema, then return to the range annex.',4);
 };
 const fp108InteractBefore=interact;interact=()=>{
- if(activeLevel===2&&b1State?.play&&!b1State.lockdown){const d=nearDoor();if(d?.key==='red'&&!red){message('RED RANGE ACCESS REQUIRED','Find the borrowed card in the cinema projection booth, south of the gym and service loop.',4);return;}}
+ if(activeLevel===2&&b1State?.play&&!b1State.lockdown){const d=nearDoor();if(d?.key==='red'&&!red){message('RED RANGE ACCESS REQUIRED','Use the red access terminal in the cinema projection booth, south of the gym and service loop.',4);return;}}
  fp108InteractBefore();
 };
 
@@ -11206,11 +11206,11 @@ function f3Furnish(){
  for(const [x,z]of [[-30,-29.5],[-43,31],[-68,-4]]){addGameplayPickup('health_large',x,z,{authored:true,tag:'FLOOR3_SECRET'});}
  const cards=[[-11,-41],[-34.5,-29.5],[-13,-19],[-44,-15],[-20,13],[18,-33],[28,-18],[42.5,-9.5],[-37,26],[23,38]];cards.forEach(([x,z],i)=>ndi20s.push({id:'floor3_ndi_'+String(i+1).padStart(2,'0'),x,z,y:.12,taken:false,authored:true,tag:'RECORDS AND REVIEW'}));
 }
-function f3Objective(){if(!f3)return 'RECORDS AND REVIEW';if(!f3.registered)return 'USE THE RECORDS PROCESSING TERMINAL';if(!blue)return 'FIND BLUE ACCESS / ARCHIVES BAY C';if(!f3.pitCleared)return f3.pitStarted?'CLEAR THE REVIEW PIT':'ENTER THE BLUE REVIEW PIT';if(!f3.reviewed)return 'USE THE REVIEW TERMINAL / CORRECTIONS ACCESS';if(!f3.corrected)return 'USE THE CORRECTIONS TERMINAL';if(!f3.hazardOff)return 'VIA COURT BRIEFS / ISOLATE PRINTING LINE';if(!red)return 'COLLECT RED ACCESS / PRINTING';if(!f3.vaultCleared)return 'CLEAR CLASSIFIED RECORDS / OPEN EXHIBIT TRANSFER';if(!f3.green)return 'CLEAR EXHIBIT DISPATCH / FIND GREEN ACCESS';if(!f3.cleared)return 'USE GREEN DEPARTURE CONTROL';return 'SOUTH ELEVATOR / DESCEND TO FLOOR 4';}
+function f3Objective(){if(!f3)return 'RECORDS AND REVIEW';if(!f3.registered)return 'USE THE RECORDS PROCESSING TERMINAL';if(!blue)return 'FIND BLUE ACCESS / ARCHIVES BAY C';if(!f3.pitCleared)return f3.pitStarted?'CLEAR THE REVIEW PIT':'ENTER THE BLUE REVIEW PIT';if(!f3.reviewed)return 'USE THE REVIEW TERMINAL / CORRECTIONS ACCESS';if(!f3.corrected)return 'USE THE CORRECTIONS TERMINAL';if(!f3.hazardOff)return 'VIA COURT BRIEFS / ISOLATE PRINTING LINE';if(!red)return 'AUTHORIZE RED ACCESS / PRINTING';if(!f3.vaultCleared)return 'CLEAR CLASSIFIED RECORDS / OPEN EXHIBIT TRANSFER';if(!f3.green)return 'CLEAR EXHIBIT DISPATCH / FIND GREEN ACCESS';if(!f3.cleared)return 'USE GREEN DEPARTURE CONTROL';return 'SOUTH ELEVATOR / DESCEND TO FLOOR 4';}
 function f3Target(){if(!f3.registered)return [9,-34];if(!blue)return [-63,13.2];if(!f3.pitCleared)return [10,2];if(!f3.reviewed)return [10,-8];if(!f3.corrected)return [32,6];if(!f3.hazardOff)return [-22,38];if(!red)return [-20,37.2];if(!f3.vaultCleared)return [18,32];if(!f3.dispatchCleared)return [19,59];if(!f3.green)return [28,74.4];if(!f3.cleared)return [37,28];return [39.6,41.5];}
 function f3Control(p){const id=p.id.slice(3),s=f3;if(p.used){hudToast('OBJECTIVE',f3Objective(),'standard',3);return true;}
  const deny=(title,text)=>{message(title,text,3);return true;};
- if(id==='register'){s.registered=true;p.used=true;f3Card138('blue',-63,13.2);s.controls.credential.f3screen.t=b1Label(['BLUE ACCESS','READY FOR COLLECTION']);}
+ if(id==='register'){s.registered=true;p.used=true;f3Card138('blue',-63,13.2);s.controls.credential.f3screen.t=b1Label(['BLUE ACCESS','READY FOR AUTHORIZATION']);}
  else if(id==='review'){if(!s.pitCleared)return deny('REVIEW ROOM NOT SECURE','Clear the Review Pit first.');s.reviewed=true;p.used=true;s.gates.corrections.scriptLocked=false;}
  else if(id==='corrections'){if(!s.reviewed)return deny('REVIEW ACCESS REQUIRED','Use the Review Pit terminal first.');s.corrected=true;p.used=true;for(const key of ['disclosure_corrections','disclosure_north','disclosure_service'])s.gates[key].scriptLocked=false;for(const key of ['pit_east','east_north','printing','south_printing']){s.gates[key].scriptLocked=true;s.gates[key].target=0;s.gates[key].lockReason='CORRECTIONS ROUTE CLOSED / USE COURT BRIEFS AND SOUTH SERVICE';}}
  else if(id==='printing'){if(!s.corrected)return deny('CORRECTIONS REQUIRED','Use the Corrections terminal first.');p.used=true;s.hazardOff=true;f3Card138('red',-20,37.2);for(const key of ['pit_east','east_north','printing','south_printing'])s.gates[key].scriptLocked=false;}
@@ -11220,10 +11220,10 @@ function f3Control(p){const id=p.id.slice(3),s=f3;if(p.used){hudToast('OBJECTIVE
  if(p.used)p.f3screen.t=b1Label([p.label,'ACKNOWLEDGED']);sEnvSwitch();f3Notice138(id);return true;
 }
 function f3Card138(key,x,z){if(items.some(i=>i.key===key))return;items.push({key,x,z,t:key==='blue'?T.blueKey:key==='red'?T.redKey:T.greenKey,taken:false,phase:0,f3Card:true});}
-function f3CheckCards138(){for(const i of items){if(!i.f3Card||i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=1||!lineClear3D(player.x,player.y,player.z,i.x,.9,i.z))continue;i.taken=true;score+=150;sPickupKeycard();
- if(i.key==='blue'){blue=true;for(const key of ['archive_south','archive_maintenance']){f3.gates[key].scriptLocked=false;f3.gates[key].lockReason='';}f3.controls.credential.f3screen.t=b1Label(['BLUE ACCESS','COLLECTED']);hudToast('BLUE ACCESS ACQUIRED','Review Pit and archive return routes unlocked.','key',3);}
+function f3CheckCards138(){for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;if(!i.f3Card||i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=(i.accessTerminal249?1.65:1)||!lineClear3D(player.x,player.y,player.z,i.x,.9,i.z))continue;i.taken=true;score+=150;sPickupKeycard();
+ if(i.key==='blue'){blue=true;for(const key of ['archive_south','archive_maintenance']){f3.gates[key].scriptLocked=false;f3.gates[key].lockReason='';}f3.controls.credential.f3screen.t=b1Label(['BLUE ACCESS','AUTHORIZED']);hudToast('BLUE ACCESS ACQUIRED','Review Pit and archive return routes unlocked.','key',3);}
  if(i.key==='red'){red=true;hudToast('RED ACCESS ACQUIRED','Secure Records unlocked.','key',3);}
- if(i.key==='green'){f3.green=true;for(const key of ['secure_shortcut','departure_hall','clearance','departure_service','departure_return'])f3.gates[key].scriptLocked=false;f3.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','COLLECTED']);hudToast('GREEN ACCESS ACQUIRED','Authorize descent at the elevator release terminal.','key',3);}
+ if(i.key==='green'){f3.green=true;for(const key of ['secure_shortcut','departure_hall','clearance','departure_service','departure_return'])f3.gates[key].scriptLocked=false;f3.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','AUTHORIZED']);hudToast('GREEN ACCESS ACQUIRED','Authorize descent at the elevator release terminal.','key',3);}
 }}
 function f3Spawn(tag,specs){return requestEncounter192('f3_'+tag,specs);}
 function f3Flow(){if(!f3||missionDone)return;const s=f3,room=f3Room(player.x,player.z)?.[0];
@@ -11291,7 +11291,7 @@ document.addEventListener('mousedown',e=>{if(activeLevel===3&&(f3.map||f3.arriva
 const f3OldComplete=showB1Complete;showB1Complete=()=>{f3OldComplete();let b=document.getElementById('continueF3');if(!b){b=document.createElement('button');b.id='continueF3';b.className='retroButton primary';document.querySelector('#complete .completeActions').appendChild(b);}b.style.display='';b.textContent='CONTINUE TO FLOOR 3';const entry=b1Inventory(),dev=b1Developer;b.onclick=()=>startLevel3(entry,dev);document.querySelector('#summary .debriefQuip').textContent='RECORDS AND REVIEW IS AVAILABLE BELOW.';};
 const f3OldMenus=configureLevelMenus;configureLevelMenus=()=>{f3OldMenus();let b=document.getElementById('previewF3Btn');if(!b){b=document.createElement('button');b.id='previewF3Btn';b.className='retroButton';document.getElementById('previewB1Btn').parentNode.appendChild(b);}b.textContent='FLOOR 3 · RECORDS REVIEW BUILD';b.onclick=()=>startLevel3(campaignEntryLoadout(3),true);};configureLevelMenus();
 
-// Conventional keycard progression with brief Crime Reader returns.
+// Conventional access terminal progression with brief Crime Reader returns.
 const F3_NOTICES138={
  intro:['RECORDS AND REVIEW','Use Records Processing, then find BLUE access in Archives.'],
  register:['CCJS ERRORS PRESENT','BLUE card released in Archives / Bay C.'],
@@ -11402,7 +11402,7 @@ function f3ExpansionFlow140(){const s=f3,room=f3Room(player.x,player.z)?.[0];
  wave('disclosure','Disclosure Assembly',[['charger',60,-9],['shooter',52,0],['grenadier',65,-5]]);
  if(s.waves.disclosure&&!s.disclosureCleared&&!encounterAlive('f3_disclosure')){s.disclosureCleared=true;s.gates.brief_return_shutter.scriptLocked=false;hudToast('COURT BRIEFS CLEARED','Return shutter released.','standard',3);}
  if(s.vaultCleared)wave('dispatch','Exhibit Processing and Dispatch',[['charger',19,59],['shooter',29,53],['tank',9,62],['flanker',25,65]]);
- if(s.vaultCleared&&s.waves.dispatch&&!encounterAlive('f3_dispatch')){s.dispatchCleared=true;f3Card138('green',28,74.4);if(!s.green)s.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','READY FOR COLLECTION']);}
+ if(s.vaultCleared&&s.waves.dispatch&&!encounterAlive('f3_dispatch')){s.dispatchCleared=true;f3Card138('green',28,74.4);if(!s.green)s.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','READY FOR AUTHORIZATION']);}
 }
 const f3Furnish140=f3Furnish;f3Furnish=()=>{f3Furnish140();f3ExpansionFurnish140();};
 
@@ -12484,7 +12484,7 @@ function f4Use(p){if(p.id==='f4_exit'){if(f4.lift.mode!=='idle')return true;if(!
  if(p.relay){if(!bossShield){hudToast('CORRECTION TERMINAL',f4.shieldUsed?'CORRECTIONS ACKNOWLEDGED':'STANDBY / REVIEW NOT REQUESTED','standard',2);return true;}const r=bossRelays.find(r=>r.id===p.id);if(r&&!r.off){r.off=true;p.f4screen.t=b1Label(['CORRECTION ACCEPTED','RESUBMITTED']);sBossRelayDown();boss.bossStun=.5;if(bossRelays.every(r=>r.off)){bossShield=false;boss.bossTransitionTimer=.9;boss.bossCooldown=1.1;hudToast('CORRECTIONS ACCEPTED','The Crime Reader is vulnerable. Finish the review.','danger',3);sBossFinalPhase();}else hudToast('ONE CORRECTION REMAINS','Use the other terminal.','standard',2);}return true;}
  return false;
 }
-function f4CheckItems(){for(const i of items){if(!i.f4||i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=1||!lineClear3D(player.x,player.y,player.z,i.x,.9,i.z))continue;i.taken=true;score+=150;sPickupKeycard();if(i.key==='blue')blue=true;if(i.key==='red')red=true;if(i.key==='gold')f4.gold=true;hudToast(i.key.toUpperCase()+' ACCESS ACQUIRED',i.key==='blue'?'Quality Assurance / Corrections authorized.':i.key==='red'?'Conference and senior review authorized.':'Crime Reader office authorized.','key',3);}}
+function f4CheckItems(){for(const i of items){if(i.accessTerminal249&&!i.activating249)continue;if(!i.f4||i.taken||Math.hypot(player.x-i.x,player.z-i.z)>=(i.accessTerminal249?1.65:1)||!lineClear3D(player.x,player.y,player.z,i.x,.9,i.z))continue;i.taken=true;score+=150;sPickupKeycard();if(i.key==='blue')blue=true;if(i.key==='red')red=true;if(i.key==='gold')f4.gold=true;hudToast(i.key.toUpperCase()+' ACCESS ACQUIRED',i.key==='blue'?'Quality Assurance / Corrections authorized.':i.key==='red'?'Conference and senior review authorized.':'Crime Reader office authorized.','key',3);}}
 function f4Spawn(tag,specs){return requestEncounter192('f4_'+tag,specs.map(([k,x,z])=>[k,f4X(x),f4Z(z)]),tag==='review_return179'?{optional:true,stage:1}:{});}
 function f4Flow(){if(!f4||missionDone)return;const id=f4Room(player.x,player.z)?.[6],wave=(room,specs)=>{if(id!==room||f4.waves[room])return;f4.waves[room]=true;f4Spawn(room,specs);};
  wave('03',[['shooter',21.2,23.5],['flanker',29.4,28]]);wave('04',[['shooter',47.6,23],['flanker',39.2,28],['shield',45,31.8]]);wave('06',[['flanker',11.6,43.6]]);wave('05',[['shooter',47.3,42.5],['charger',41,47.6],['flanker',49.7,38]]);wave('07',[['grenadier',31.5,48],['shooter',21,39.8]]);wave('10a',[['shield',62,29.2]]);
@@ -12616,16 +12616,16 @@ const useBefore172=f4Use;f4Use=p=>{const r=cr172();if(!r)return useBefore172(p);
  if(id==='submit'){crSubmission172();return true;}
  if(id==='t1'){crNotice172('QUALITY CONTROL','Submit the GO in the Automation Plant for Crime Reader review.');return true;}
  if(['steps','coverage'].includes(id)){if(r.stage<1)return true;const room=id==='steps'?'N1':'N2';if(!crTaskClear172(room)){crNotice172('REVIEW INTERRUPTED','Clear the review station of hostile contacts.');return true;}if(!r.checks.has(id)){r.checks.add(id);p.f4screen.t=crText172(['CHECK COMPLETE','NO FURTHER ACTION']);sEnvSwitch();crNotice172('REVIEW CHECK COMPLETE',r.checks.size===2?'Collect the released review access card.':'Verify the remaining supervisory coverage.');crReviewDone172();}return true;}
- if(id==='exhibit'){if(r.stage!==2||r.package)return true;if(!crTaskClear172('S1a')){crNotice172('EXHIBIT AREA NOT SECURE','Clear the exhibit repository first.');return true;}r.package=true;p.f4screen.t=crText172(['EXHIBIT COLLECTED','ROUTE FOR DISCLOSURE']);sPickupKeycard();crNotice172('EXHIBIT PACKAGE COLLECTED','Route it at Disclosure Control.');return true;}
+ if(id==='exhibit'){if(r.stage!==2||r.package)return true;if(!crTaskClear172('S1a')){crNotice172('EXHIBIT AREA NOT SECURE','Clear the exhibit repository first.');return true;}r.package=true;p.f4screen.t=crText172(['EXHIBIT AUTHORIZED','ROUTE FOR DISCLOSURE']);sPickupKeycard();crNotice172('EXHIBIT PACKAGE AUTHORIZED','Route it at Disclosure Control.');return true;}
  if(id==='disclose'){if(r.stage!==2||r.disclosed)return true;if(!r.package){crNotice172('REFERENCED EXHIBIT MISSING','Collect the package in the sealed exhibit repository.');return true;}if(!crTaskClear172('S2a')){crNotice172('CONTROL NOT SECURE','Clear Disclosure Control first.');return true;}r.disclosed=true;r.package=false;p.f4screen.t=crText172(['DISCLOSURE LOGGED','ROUTED TO INVESTIGATOR']);crCard172('red',49,47.8);sEnvSwitch();crNotice172('DISCLOSURE COMPLETED','Collect RED access in Evidence Examination, then resubmit the GO.');return true;}
- if(id==='statement'){if(r.stage!==3||r.statement)return true;if(!crTaskClear172('W3')){crNotice172('STATEMENT RECORDS NOT SECURE','Clear the records office first.');return true;}r.statement=true;p.f4screen.t=crText172(['WILL SAY COLLECTED','ATTACH TO GO']);crGate172(['W_RETURN','W_BREAK']);sPickupKeycard();crNotice172('WILL SAY RECOVERED','Attach it at the Case Conference terminal. The staff return passage is open.');return true;}
+ if(id==='statement'){if(r.stage!==3||r.statement)return true;if(!crTaskClear172('W3')){crNotice172('STATEMENT RECORDS NOT SECURE','Clear the records office first.');return true;}r.statement=true;p.f4screen.t=crText172(['WILL SAY AUTHORIZED','ATTACH TO GO']);crGate172(['W_RETURN','W_BREAK']);sPickupKeycard();crNotice172('WILL SAY RECOVERED','Attach it at the Case Conference terminal. The staff return passage is open.');return true;}
  if(id==='attach'){if(r.stage!==3||r.attached)return true;if(!r.statement){crNotice172('WILL SAY NOT FOUND','Recover the missing statement in Case Preparation.');return true;}r.attached=true;p.f4screen.t=crText172(['WILL SAY ATTACHED','READY TO SUBMIT']);sEnvSwitch();crNotice172('STATEMENT ATTACHED','Return to the Automation Plant and resubmit the completed GO.');return true;}
- if(id==='tray'){if(!bossShield||!r.fileReady||r.fileHeld){crNotice172('RETURN TRAY',r.fileHeld?'File collected. Feed it into the review machine.':'No returned file awaiting collection.');return true;}r.fileHeld=true;r.fileReady=false;r.file.sy=0;sPickupKeycard();crNotice172('RETURNED FILE COLLECTED','Feed it back into the GO review machine.');return true;}
+ if(id==='tray'){if(!bossShield||!r.fileReady||r.fileHeld){crNotice172('RETURN TRAY',r.fileHeld?'File collected. Feed it into the review machine.':'No returned file awaiting collection.');return true;}r.fileHeld=true;r.fileReady=false;r.file.sy=0;sPickupKeycard();crNotice172('RETURNED FILE AUTHORIZED','Feed it back into the GO review machine.');return true;}
  if(id==='machine'){if(!bossShield){crNotice172('GO REVIEW MACHINE',r.shieldUsed?'JAMMED / REVIEW AUTHORITY LOST':'REVIEW NOT IN PROGRESS');return true;}if(!r.fileHeld){crNotice172('FILE REQUIRED','Collect the rejected file from the return tray across the office.');return true;}r.fileHeld=false;bossShield=false;r.machineJammed=true;r.cooldown=2.2;r.attack=null;boss.stun=1.1;r.projectiles.length=0;r.hazards.length=0;r.shockwaves.length=0;crStampSound172(p.x,p.z);crNotice172('REVIEW MACHINE JAMMED','The Crime Reader is exposed. Finish the review.');p.f4screen.t=crText172(['PAPER JAM / AUTHORITY ERROR','REVIEW SYSTEM OFFLINE'],'#352017','#efb37c');return true;}
  return useBefore172(p);
 };
 const cardsBefore172=f4CheckItems;f4CheckItems=()=>{const before=blue;cardsBefore172();if(cr172()&&!before&&blue){crGate172(['N_RETURN','N_SPINE']);crNotice172('REVIEW ACCESS RELEASED','Use the gallery return passage. Resubmit your GO in the Automation Plant.');}};
-const objectiveBefore172=f4Objective;f4Objective=()=>{const r=cr172();if(!r)return objectiveBefore172();if(f4.lift.mode!=='idle'||f4.bossDead)return objectiveBefore172();if(bossStarted)return bossShield?r.fileHeld?'RESUBMIT THE FILE / JAM THE REVIEW MACHINE':'COLLECT THE REJECTED FILE / RETURN TRAY':'DEFEAT THE CRIME READER';if(r.pending)return 'GO SUBMITTED / AWAIT CRIME READER REVIEW';if(r.stage===0)return 'AUTOMATION PLANT / SUBMIT GO FOR REVIEW';if(r.stage===1){if(!r.checks.has('steps'))return 'INVESTIGATION WING / VERIFY INVESTIGATIVE STEPS';if(!r.checks.has('coverage'))return 'SUPERVISORY REVIEW / VERIFY COVERAGE';if(!blue)return 'OBSERVATION GALLERY / COLLECT BLUE ACCESS';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}if(r.stage===2){if(!r.package&&!r.disclosed)return 'DISCLOSURE WING / COLLECT REFERENCED EXHIBIT';if(!r.disclosed)return 'DISCLOSURE CONTROL / ROUTE EXHIBIT';if(!red)return 'EVIDENCE EXAMINATION / COLLECT RED ACCESS';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}if(r.stage===3){if(!r.statement)return 'CASE PREPARATION / RECOVER MISSING WILL SAY';if(!r.attached)return 'CASE CONFERENCE / ATTACH WILL SAY TO GO';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}return !f4.gold?'FILE INTAKE / COLLECT GOLD BOSS AUTHORIZATION':'SENIOR REVIEW / REPORT TO CRIME READER IN PERSON';};
+const objectiveBefore172=f4Objective;f4Objective=()=>{const r=cr172();if(!r)return objectiveBefore172();if(f4.lift.mode!=='idle'||f4.bossDead)return objectiveBefore172();if(bossStarted)return bossShield?r.fileHeld?'RESUBMIT THE FILE / JAM THE REVIEW MACHINE':'COLLECT THE REJECTED FILE / RETURN TRAY':'DEFEAT THE CRIME READER';if(r.pending)return 'GO SUBMITTED / AWAIT CRIME READER REVIEW';if(r.stage===0)return 'AUTOMATION PLANT / SUBMIT GO FOR REVIEW';if(r.stage===1){if(!r.checks.has('steps'))return 'INVESTIGATION WING / VERIFY INVESTIGATIVE STEPS';if(!r.checks.has('coverage'))return 'SUPERVISORY REVIEW / VERIFY COVERAGE';if(!blue)return 'OBSERVATION GALLERY / COLLECT BLUE ACCESS';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}if(r.stage===2){if(!r.package&&!r.disclosed)return 'DISCLOSURE WING / COLLECT REFERENCED EXHIBIT';if(!r.disclosed)return 'DISCLOSURE CONTROL / ROUTE EXHIBIT';if(!red)return 'EVIDENCE EXAMINATION / AUTHORIZE RED ACCESS';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}if(r.stage===3){if(!r.statement)return 'CASE PREPARATION / RECOVER MISSING WILL SAY';if(!r.attached)return 'CASE CONFERENCE / ATTACH WILL SAY TO GO';return 'AUTOMATION PLANT / RESUBMIT CORRECTED GO';}return !f4.gold?'FILE INTAKE / COLLECT GOLD BOSS AUTHORIZATION':'SENIOR REVIEW / REPORT TO CRIME READER IN PERSON';};
 const targetBefore172=f4Target;f4Target=()=>{const r=cr172();if(!r||f4.bossDead||f4.lift.mode!=='idle')return targetBefore172();if(bossStarted){if(bossShield){const p=f4.controls[r.fileHeld?'machine':'tray'];return [p.x,p.z];}return [boss.x,boss.z];}let p;if(r.pending||r.stage===0||r.stage===1&&blue||r.stage===2&&r.disclosed&&red||r.stage===3&&r.attached)p=f4.controls.submit;else if(r.stage===1)p=!r.checks.has('steps')?f4.controls.steps:!r.checks.has('coverage')?f4.controls.coverage:null;else if(r.stage===2)p=!r.package&&!r.disclosed?f4.controls.exhibit:!r.disclosed?f4.controls.disclose:null;else if(r.stage===3)p=!r.statement?f4.controls.statement:f4.controls.attach;else if(r.stage===4&&f4.gold)return [f4X(55.4),f4Z(41.4)];if(p)return[p.x,p.z];const key=r.stage===1?'blue':r.stage===2?'red':'gold',card=items.find(i=>i.key===key&&!i.taken);return card?[card.x,card.z]:[f4.controls.submit.x,f4.controls.submit.z];};
 // New departments get distinct encounter footprints rather than repeated desk rooms.
 f4Flow=()=>{const r=cr172();if(!r||missionDone)return;const id=f4Room(player.x,player.z)?.[6];const wave=(room,specs)=>{if(id!==room||f4.waves[room])return;f4.waves[room]=true;requestEncounter192('cr172_'+room,specs.map(([k,x,z])=>[k,f4X(x),f4Z(z)]));};
@@ -14250,7 +14250,7 @@ function f5Dress207(){const a=f5Assets207();
 }
 function f5Cavern207(){const a=f5Assets207(),data=[],N=30,rings=[];
  for(let layer=0;layer<3;layer++){const ring=[];for(let i=0;i<N;i++){const t=i/N*Math.PI*2,r=1+Math.sin(i*5.7+layer*.8)*.075;ring.push([96+Math.cos(t)*(layer===2?35:40)*r,(layer===0?-24:layer===1?3:19)+Math.sin(i*3.17+layer)*2.0,Math.sin(t)*(layer===2?25:30)*r]);}rings.push(ring);}
- for(let layer=0;layer<2;layer++)for(let i=0;i<N;i++){const j=(i+1)%N,a=rings[layer][i],b=rings[layer][j],c=rings[layer+1][j],d=rings[layer+1][i];if((a[0]+b[0])/2<62&&Math.abs((a[2]+b[2])/2)<9)continue;if(layer===0&&(a[0]+b[0])/2<64&&(a[2]+b[2])/2>-25&&(a[2]+b[2])/2<-9){f5RockPortal209(data,a,b,c,d,[96-a[0],0,-a[2]]);continue;}if(layer===0&&(a[0]+b[0])/2>128&&Math.abs((a[2]+b[2])/2)<16){f5RockPortal209(data,a,b,c,d,[96-a[0],0,-a[2]]);continue;}f5Quad207(data,a,b,c,d,[96-a[0],0,-a[2]]);}
+ for(let layer=0;layer<2;layer++)for(let i=0;i<N;i++){const j=(i+1)%N,a=rings[layer][i],b=rings[layer][j],c=rings[layer+1][j],d=rings[layer+1][i];if((a[0]+b[0])/2<62&&Math.abs((a[2]+b[2])/2)<9){if(layer===0)f5RockPortal209(data,a,b,c,d,[96-a[0],0,-a[2]]);else f5Quad207(data,a,b,c,d,[96-a[0],0,-a[2]]);continue;}if(layer===0&&(a[0]+b[0])/2<64&&(a[2]+b[2])/2>-25&&(a[2]+b[2])/2<-9){f5RockPortal209(data,a,b,c,d,[96-a[0],0,-a[2]]);continue;}if(layer===0&&(a[0]+b[0])/2>128&&Math.abs((a[2]+b[2])/2)<16){f5RockPortal209(data,a,b,c,d,[96-a[0],0,-a[2]]);continue;}f5Quad207(data,a,b,c,d,[96-a[0],0,-a[2]]);}
  for(let i=0;i<N;i++){const j=(i+1)%N;f5Tri207(data,[96,24,0],rings[2][i],rings[2][j],[0,-1,0]);f5Tri207(data,[96,-25,0],rings[0][i],rings[0][j],[0,1,0]);}f5Mesh207(data,a.rock,[.90,.94,.95,1],.15);
  // Faceted rock spires give the lower chasm a visible depth reference.
  const spires=[];for(const [x,z,r,h]of [[78,-15,5,13],[91,18,6,10],[108,-19,7,15],[119,20,5,12],[64,15,6,9]]){const ring=[];for(let j=0;j<7;j++){const t=j/7*Math.PI*2;ring.push([x+Math.cos(t)*r,-24,z+Math.sin(t)*r]);}for(let j=0;j<7;j++)f5Tri207(spires,ring[j],ring[(j+1)%7],[x+r*.17,-24+h,z-r*.14],[ring[j][0]-x,.5,ring[j][2]-z]);}f5Mesh207(spires,a.rock,[.78,.83,.85,1],.22);
@@ -14278,7 +14278,7 @@ function f5Lift207(){const old=f4,first=objects.length;try{f4={controls:{}};f4Bu
 function f5Build207(){f5Shell207();f5Dress207();f5Cavern207();f5Lift207();
  const garrisons={dispatch:[['shooter',-6,1.5],['flanker',-11,4.7]],war:[['commander',23,3],['shield',20,3],['shooter',24,-1],['flanker',7,8],['shooter',25,-11]],geology:[['charger',35,-1]],bridge:[['shooter',69,-3.4],['shooter',114,-3.7],['grenadier',127,-1.5]],return:[['shooter',-8,15.8],['flanker',-4,16]]};
  for(const [tag,specs]of Object.entries(garrisons))for(const [kind,x,z]of specs){const e=spawn(kind,x,z);e.encounterTag='f5_'+tag;e.f5group=tag;e.y=groundHeight(x,z)+1.08;e.facing=-Math.PI/2;}
- for(const [type,x,z]of [['ammo_smg',-8.2,6.5],['b1_shells',-5,6.6],['health_large',-2,-6],['ammo_smg',4,11],['b1_shells',4,9],['health_large',28,-7],['ammo_smg',36,6],['health_large',70,4.5],['b1_shells',71,4.5],['ammo_smg',122,5],['health_large',130,5]])if(PICKUP_DEFS[type])addGameplayPickup(type,x,z,{authored:true,tag:'F5_'+type+'_'+x});
+ for(const [type,x,z]of [['ammo_smg',-8.2,6.5],['b1_shells',-5,6.6],['health_large',-2,-6],['ammo_smg',4,11],['b1_shells',4,9],['health_large',28,-7],['ammo_smg',36,6],['health_large',67,2.8],['b1_shells',71,4.5],['ammo_smg',122,5],['health_large',130,5]])if(PICKUP_DEFS[type])addGameplayPickup(type,x,z,{authored:true,tag:'F5_'+type+'_'+x});
 }
 function f5Alive207(tag){return enemies.some(e=>e.alive&&e.f5group===tag);}
 function f5Wake207(tag){if(f5.waves[tag])return;f5.waves[tag]=true;for(const e of enemies.filter(e=>e.alive&&e.f5group===tag)){e.aware=true;e.last={x:player.x,z:player.z};e.search=8;e.combatState='investigate';}}
@@ -15531,6 +15531,158 @@ function woTarget246(event){const e=sabotageWOPose246(event);return [e.x,e.y,e.z
 function renderWOSabotage246(event,vp){if(!polopsWO246.ready||event.time>3.25)return;const e=sabotageWOPose246(event);crawlerContacts227(e,vp);crawlerDraw226(e,eTex(e),vp);}
 const beginBefore246=beginSabotage241;beginSabotage241=()=>{if(!polopsWO246.ready)return;beginBefore246();if(f5.route241.event)sabotageWOPose246(f5.route241.event);};
 
+// Support-dependent remnants follow the destroyed span without awarding kills/drops again.
+function bridgeSupported247(x,z,y){return x>82&&x<102&&Math.abs(z)<2.65&&y> -5&&y<1;}
+const breakBefore247=bridgeBreak241;bridgeBreak241=()=>{const r=f5.route241;if(r.broken)return;
+ const falling=[];
+ for(const e of enemies)if(!e.alive&&!e.crawler226?.surface&&bridgeSupported247(e.x,e.z,e.y)){e.bridgeRemnant247=true;falling.push({o:e,offset:e.kind==='crawler'?.83:1.08,vy:0});}
+ for(const p of gameplayPickups)if(!p.taken){const y=p.y??groundHeight(p.x,p.z);if(bridgeSupported247(p.x,p.z,y)){p.y=y;falling.push({o:p,offset:0,vy:0});}}
+ breakBefore247();r.fallingRemnants247=falling;
+};
+const updateBefore247=update;update=dt=>{const active=activeLevel===5&&f5?.route241&&!uiPaused&&!missionDone&&!f5.map,out=updateBefore247(dt);
+ if(active){const r=f5.route241,step=Math.max(0,Math.min(.1,dt));for(let i=(r.fallingRemnants247?.length||0)-1;i>=0;i--){const f=r.fallingRemnants247[i],o=f.o;if(o.taken){r.fallingRemnants247.splice(i,1);continue;}f.vy-=16*step;o.y+=f.vy*step;if(o.lidarDeath217)o.lidarDeath217.y=o.y;const floor=groundHeight(o.x,o.z)+f.offset;if(o.y<=floor){o.y=floor;if(o.lidarDeath217)o.lidarDeath217.y=floor;delete o.bridgeRemnant247;r.fallingRemnants247.splice(i,1);}}}
+ return out;
+};
+
+const enemyBefore247=updateEnemy;updateEnemy=(e,dt)=>e.bridgeRemnant247?undefined:enemyBefore247(e,dt);
+
+// Keep sign metadata so placement can be checked against the finished room shell.
+const signBefore248=f5Sign207;f5Sign207=(...a)=>{const o=signBefore248(...a);o.sign248={text:a[3],axis:a[4]||'h'};return o;};
+function signPlacement248(){const signs=objects.filter(o=>o.sign248),controls=new Set(Object.values(f5.controls).map(p=>p.screen));
+ const remove=new Set(['LOGISTICS / EQUIPMENT STORAGE|OPERATIONS HOLD / LINK REQUIRED','SERVICE PARTITION|PLANNING ACCESS VIA MARKED DOOR','DELEGATION / TASKING OFFICE']);
+ for(const o of signs){const text=o.sign248.text;if(remove.has(text)){objects.splice(objects.indexOf(o),1);continue;}
+  if(text.startsWith('INCIDENT PRIORITIES|')){Object.assign(o,{x:.22,y:2.6,z:9.6,sx:.04,sy:1.8,sz:3.8});o.sign248.axis='v';}
+  if(text.startsWith('OPS NET / COMMS STATUS|'))Object.assign(o,{z:-5.9,y:2.0,sy:1.1});
+  if(text.startsWith('UNAUTHORIZED DESCENT CONSTITUTES|'))Object.assign(o,{y:-2.15,sy:.6});
+  if(text.startsWith('ADMINISTRATIVE COFFEE STATION|'))Object.assign(o,{y:-.8,sy:.6});
+  if(text.startsWith('WATCH DISPATCH / OPERATIONS|'))Object.assign(o,{x:-4,sx:9.4});
+  if(text.startsWith('OPERATIONAL BRIEFING|'))Object.assign(o,{x:173.4,sx:5.5});
+  if(text.startsWith('DISPATCH / COMMUNICATIONS|'))Object.assign(o,{x:-6,sx:4.8});
+  if(controls.has(o))continue;
+  const v=o.sign248.axis==='v';for(const d of Object.values(f5.gates)){
+   if(!!d.rot!==v||Math.abs((v?o.x:o.z)-(v?d.x:d.z))>.65)continue;
+   const width=v?o.sz:o.sx;if(Math.abs((v?o.z:o.x)-(v?d.z:d.x))>=width/2+d.openingWidth/2)continue;
+   const top=d.y+d.sy/2;if(o.y+o.sy/2<=d.y-d.sy/2||o.y-o.sy/2>=top+.14)continue;
+   // Leave a visible gap above the frame; large information boards were relocated above.
+   o.sy=Math.min(o.sy,.6);o.y=top+.14+o.sy/2;
+  }
+ }
+ f5Sign207(-12,4.96,-31.8,'OPERATIONS CROSS-PASSAGE','h',3.4,.4);
+}
+const buildBefore248=f5Build207;f5Build207=()=>{buildBefore248();signPlacement248();};
+
+// Shared mission-terminal identity. Existing handlers retain authority and encounter rules.
+const terminalColors249={blue:[.08,.55,1,1],red:[1,.12,.09,1],green:[.15,1,.35,1],gold:[1,.7,.08,1],objective:[.1,.9,.95,1]};
+function terminalTexture249(key,done=false){
+ terminalTexture249.cache??={};const id=key+done;if(terminalTexture249.cache[id])return terminalTexture249.cache[id];
+ const c=document.createElement('canvas');c.width=512;c.height=384;const q=c.getContext('2d'),col=terminalColors249[key];const css=`rgb(${col.slice(0,3).map(v=>Math.round(v*255)).join(',')})`;
+ q.fillStyle='#081219';q.fillRect(0,0,512,384);q.fillStyle=css;q.fillRect(0,0,512,66);q.fillStyle='#071117';q.font='bold 31px monospace';q.textAlign='center';q.fillText(key.toUpperCase()+' ACCESS',256,44);q.strokeStyle=css;q.lineWidth=5;q.strokeRect(5,5,502,374);q.fillStyle=css;q.font='bold 26px monospace';q.fillText(done?'AUTHORIZATION ACTIVE':'SECURE ACCESS TERMINAL',256,144);q.font='22px monospace';q.fillText(done?'PERMISSIONS STORED':'E / AUTHORIZE ACCESS',256,205);q.fillText(done?'LINK ESTABLISHED':'LOCAL SECURITY NETWORK',256,258);for(let i=0;i<7;i++)q.fillRect(70+i*54,315,36,8);
+ const flip=document.createElement('canvas');flip.width=512;flip.height=384;const f=flip.getContext('2d');f.translate(0,384);f.scale(1,-1);f.drawImage(c,0,0);return terminalTexture249.cache[id]=tex(flip);
+}
+function terminalPart249(x,y,z,sx,sy,sz,t,tint=[1,1,1,1],em=0){const o=box(x,y,z,sx,sy,sz,t,tint,false,em);o.terminal249=true;o.f5Moving=true;o.f4Moving=true;return o;}
+function frameTerminal249(screen,key='objective',owner=null){
+ if(!screen||screen.terminalFramed249)return;screen.terminalFramed249=true;
+ if(key!=='objective')screen.tint=terminalColors249[key].map((v,i)=>i===3?1:.3+.7*v);
+ const v=screen.sx<screen.sz,w=v?screen.sz:screen.sx,h=screen.sy,col=terminalColors249[key],parts=[];
+ const front=owner?Math.sign(v?owner.x-screen.x:owner.z-screen.z)||-1:-1;
+ const add=(u,y,n,a,b,d,t=T.light,color=[.07,.10,.13,1],em=0)=>{const o=terminalPart249(screen.x+(v?n:u),screen.y+y,screen.z+(v?u:n),v?d:a,b,v?a:d,t,color,em);parts.push(o);return o;};
+ // Monitor body sits behind the glass, with a rear cover and ventilation slots.
+ add(0,0,-front*.19,w+.18,h+.18,.32);
+ add(0,0,-front*.37,w*.82,h*.7,.055,T.light,[.12,.16,.19,1]);
+ for(let r=0;r<4;r++)add(0,-h*.22+r*h*.14,-front*.403,w*.56,.025,.012,T.light,[.025,.035,.045,1]);
+ const lamps=[];for(const u of [-1,1])lamps.push(add(u*(w/2+.055),0,0,.085,h+.14,.10,T.light,col,.75));
+ for(const y of [-1,1])add(0,y*(h/2+.055),0,w+.18,.085,.12);
+ // One keyboard on the interaction side, attached to a visible bracket and neck.
+ add(0,-h/2-.19,0,.20,.30,.20);
+ add(0,-h/2-.27,front*.16,Math.min(w,1.1),.12,.40);
+ add(0,-h/2-.19,front*.30,Math.min(w,1.1),.09,.38);
+ for(let r=0;r<3;r++)for(let c=0;c<9;c++)add((c-4)*Math.min(w*.08,.09),-h/2-.137,front*(.19+r*.09),Math.min(w*.064,.072),.018,.055,T.light,[.35,.43,.45,1],.08);
+ // Status and command prompt are integrated into the monitor glass.
+ screen.terminalParts249=parts;screen.terminal250={owner,key,lamps};
+}
+function installTerminals249(){
+ for(const i of items){if(i.accessTerminal249)continue;i.accessTerminal249=true;
+  const y=groundHeight(i.x,i.z),col=terminalColors249[i.key]||terminalColors249.gold;
+  terminalPart249(i.x,y+.53,i.z,.85,1.06,.65,T.metal,[.09,.14,.19,1]);
+  terminalPart249(i.x,y+.12,i.z,1.02,.24,.82,T.metal,[.18,.25,.3,1]);
+  terminalPart249(i.x,y+1.30,i.z,1.14,.84,.20,T.metal,[.06,.09,.12,1]);
+  i.screens249=[];for(const n of [-1,1])i.screens249.push(terminalPart249(i.x,y+1.30,i.z+n*.111,1.02,.72,.018,terminalTexture249(i.key,i.taken),[1,1,1,1],.85));
+  frameTerminal249(i.screens249[0],i.key);terminalPart249(i.x,y+.98,i.z,1.03,.09,.7,T.light,col,.4);
+ }
+ for(const p of worldInteractables){
+  if(/ext182_|lift|descent|exit/i.test(p.id))continue;
+  let screen=p.screen||p.f3screen||p.f4screen;
+  if(!screen&&(['v14_vault_code','v146_co_terminal','v146_mechanical_lift','fp2_command'].includes(p.id)||p.type==='f4control')){
+   const y=p.id==='v146_mechanical_lift'?groundHeight(p.x,p.z)+1.3:Math.max(groundHeight(p.x,p.z)+1.3,p.y+.35);
+   screen=terminalPart249(p.x,y,p.z,1.05,.66,.08,b1Label(['MISSION TERMINAL','E / INTERACT']),[1,1,1,1],.8);p.screen=screen;p.terminalScreen249=true;
+   p.label=p.id==='v14_vault_code'?'ARMOURY ACCESS TERMINAL':p.id==='v146_co_terminal'?'COMMAND TERMINAL / REVEAL ELEVATOR':p.label;
+  }
+  if(!screen||/lift|descent|exit/i.test(p.id)||!['terminal','switch','f3control','f4control','f5control'].includes(p.type))continue;
+  const key=activeLevel===5?(p.id==='f5_issue'?'blue':p.id==='f5_authorization'?'red':'objective'):/blue/i.test(p.label)?'blue':/green/i.test(p.label)?'green':/gold/i.test(p.label)?'gold':/red access/i.test(p.label)?'red':'objective';frameTerminal249(screen,key,p);
+ }
+}
+const checkBefore249=checkItems;checkItems=()=>{installTerminals249();checkBefore249();for(const i of items)if(i.screens249)for(const o of i.screens249)o.t=terminalTexture249(i.key,i.taken);};
+function nearAccess249(){let best=null,dist=1.6;for(const i of items){if(!i.accessTerminal249)continue;const d=Math.hypot(player.x-i.x,player.z-i.z);if(d<dist&&lineClear3D(player.x,player.y,player.z,i.x,groundHeight(i.x,i.z)+1.3,i.z)){best=i;dist=d;}}return best;}
+const interactBefore249=interact;interact=()=>{const i=nearAccess249();if(!i||uiPaused||missionDone)return interactBefore249();if(i.taken){sTerminalAccess();hudToast('ACCESS TERMINAL',i.key.toUpperCase()+' AUTHORIZATION ACTIVE','key',2);return;}i.activating249=true;try{checkItems();}finally{i.activating249=false;}if(i.taken)sTerminalAccess();else{sTerminalDenied();hudToast('AUTHORIZATION HELD','Complete the current security requirement first.','standard',3);}};
+const hudBefore249=updatePresentationHud;updatePresentationHud=()=>{hudBefore249();const i=nearAccess249();if(i&&!uiPaused)hintEl.textContent='E — '+i.key.toUpperCase()+' ACCESS TERMINAL / '+(i.taken?'AUTHORIZED':'AUTHORIZE');};
+for(const name of ['startV14GreyboxMission','startLevel2','startLevel3','startLevel4','startLevel5']){
+ const before=eval(name);const wrap=(...args)=>{const result=before(...args);installTerminals249();return result;};
+ if(name==='startV14GreyboxMission')startV14GreyboxMission=wrap;
+ if(name==='startLevel2')startLevel2=wrap;if(name==='startLevel3')startLevel3=wrap;if(name==='startLevel4')startLevel4=wrap;if(name==='startLevel5')startLevel5=wrap;
+}
+configureLevelMenus();
+
+selectGreyboxBtnEl.onclick=startV14GreyboxMission;
+
+function terminalTarget250(){
+ if(activeLevel===5)return f5Target207();if(activeLevel===4)return f4Target();if(activeLevel===3)return f3Target();
+ const i=items.find(i=>!i.taken);if(i)return[i.x,i.z];
+ const p=activeLevel===2?(b1State?.bossDead?worldInteractables.find(p=>p.id==='fp2_command'):null):worldInteractables.find(p=>p.id===(v14TestState?.elevatorPowered?'v146_co_terminal':'v146_mechanical_lift'));
+ return p?[p.x,p.z]:null;
+}
+function terminalState250(p,selected){
+ if(p.accessTerminal249){if(p.taken)return 'COMPLETE';if(selected&&activeLevel===2&&p.key==='gold'&&!b1State?.lockdownCompleted?.range)return 'SECURITY HOLD';return selected?'AWAITING INPUT':'STANDBY';}
+ if(activeLevel===5){const done={f5_communications:f5.communications,f5_ops:f5.reported||f5.authorized&&!selected,f5_field:f5.field,f5_issue:f5.issued,f5_authorization:f5.authority,f5_override:f5.overrideReady};
+  if(done[p.id])return 'COMPLETE';if(p.id==='f5_override'&&f5.overrideStarted)return 'PROCESSING';
+  const groups={f5_communications:['operations'],f5_ops:[f5.authority?'return':'war'],f5_field:['bridge'],f5_issue:['logistics','stores'],f5_authorization:['planning'],f5_override:['control']};
+  if(selected&&(groups[p.id]||[]).some(g=>f5Alive207(g)))return 'SECURITY HOLD';
+ }
+ if(activeLevel===2&&p.id==='fp2_command'&&b1State?.authorized)return 'COMPLETE';
+ if(activeLevel===4){const r=cr172();if(r){if(p.id==='f4_submit'&&r.pending)return 'PROCESSING';const done={f4_steps:r.checks.has('steps'),f4_coverage:r.checks.has('coverage'),f4_exhibit:r.package||r.disclosed,f4_disclose:r.disclosed,f4_statement:r.statement||r.attached,f4_attach:r.attached,f4_submit:r.stage>=4,f4_routing:plant176()?.routed,f4_diverter:plant176()?.diverted};if(done[p.id])return 'COMPLETE';}}
+ if(p.used)return 'COMPLETE';return selected?'AWAITING INPUT':'STANDBY';
+}
+function terminalStatusTexture250(key,state,blink,selected){
+ terminalStatusTexture250.cache??=new Map();const id=[key,state,blink,selected].join(':');if(terminalStatusTexture250.cache.has(id))return terminalStatusTexture250.cache.get(id);
+ const c=document.createElement('canvas');c.width=1024;c.height=160;const q=c.getContext('2d');q.fillStyle=selected?'#302510':state==='COMPLETE'?'#11291d':'#101d25';q.fillRect(0,0,1024,160);q.fillStyle=selected?'#ffe18a':state==='COMPLETE'?'#79da9b':'#8ba8b4';q.textAlign='center';q.font='bold 32px monospace';q.fillText(selected?'NEXT OBJECTIVE':'MISSION TERMINAL',512,45);q.font='bold 58px monospace';q.fillText(state+(state==='AWAITING INPUT'?(blink?' >_':' > '):''),512,118,990);const f=document.createElement('canvas');f.width=1024;f.height=160;const x=f.getContext('2d');x.translate(0,160);x.scale(1,-1);x.drawImage(c,0,0);const t=tex(f);terminalStatusTexture250.cache.set(id,t);return t;
+}
+function updateTerminals250(){
+ const target=terminalTarget250(),blink=Math.floor(performance.now()/550)%2===0;
+ for(const screen of objects){const s=screen.terminal250;if(!s)continue;const p=s.owner||items.find(i=>i.screens249?.includes(screen));if(!p)continue;
+  const selected=!!target&&Math.hypot(target[0]-p.x,target[1]-p.z)<2.5,state=terminalState250(p,selected);s.state=state;s.selected=selected;
+  screen.t=terminalDisplay251(p,s,screen,blink);screen.tint=[1,1,1,1];screen.em=.85;for(const lamp of s.lamps)lamp.em=selected?(blink?1:.45):state==='COMPLETE'?.3:.55;
+ }
+}
+const renderBefore250=render;render=()=>{updateTerminals250();return renderBefore250();};
+function terminalDisplay251(p,s,screen,blink){
+ const w=screen.sx<screen.sz?screen.sz:screen.sx,H=Math.max(320,Math.min(768,Math.round(1024*screen.sy/w))),state=s.state;
+ const title=p.accessTerminal249?p.key.toUpperCase()+' AUTHORIZATION':p.label||'OPERATIONS CONTROL';
+ const progress=activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
+ const id=JSON.stringify([activeLevel,title,s.key,state,s.selected,['AWAITING INPUT','PROCESSING'].includes(state)&&blink,H,progress]);terminalDisplay251.cache??=new Map();if(terminalDisplay251.cache.has(id))return terminalDisplay251.cache.get(id);
+ const c=document.createElement('canvas');c.width=1024;c.height=H;const q=c.getContext('2d'),col=terminalColors249[s.key],accent=`rgb(${col.slice(0,3).map(v=>Math.round(255*v)).join(',')})`,hot=s.selected?'#ffda78':accent;
+ const bg=q.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#101f2b');bg.addColorStop(1,'#030c13');q.fillStyle=bg;q.fillRect(0,0,1024,H);
+ q.fillStyle='#1b3544';q.fillRect(0,0,1024,42);q.fillStyle=accent;q.font='bold 25px monospace';q.fillText('MP/OS',22,29);q.fillStyle='#b4cbd6';q.font='19px monospace';q.fillText('SECURE WORKSTATION  //  FLOOR '+activeLevel,135,28);q.fillStyle='#7bc5a4';q.fillText('LINK ●',884,28);
+ q.fillStyle='#0c1c29';q.fillRect(0,44,1024,39);for(const [i,t]of ['CONTROL','NETWORK','EVENT LOG'].entries()){q.fillStyle=i===0?accent:'#6b899c';q.font='bold 19px monospace';q.fillText(t,24+i*185,70);}q.fillStyle=accent;q.fillRect(20,78,140,3);
+ q.fillStyle='#102330';q.fillRect(0,86,209,H-126);q.font='18px monospace';for(const [i,t]of ['01 / OVERVIEW','02 / AUTHORITY','03 / SERVICES','04 / DIAGNOSTICS'].entries()){q.fillStyle=i===1?accent:'#658498';q.fillText(t,15,120+i*34);}q.fillStyle='#7597aa';q.font='16px monospace';q.fillText('SESSION: LOCAL',15,H-62);
+ q.fillStyle=hot;q.font='bold 20px monospace';q.fillText(s.selected?'● CURRENT OBJECTIVE':state==='COMPLETE'?'✓ TRANSACTION COMPLETE':'LOCAL CONTROL SESSION',235,112);
+ const words=title.replaceAll(' / ',' · ').split(' '),lines=[];let line='';q.font='bold 26px monospace';for(const word of words){if(q.measureText(line+' '+word).width>755&&line){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);lines.slice(0,2).forEach((l,i)=>{q.fillStyle='#d1e6ec';q.fillText(l,235,149+i*30);});
+ const y=Math.max(210,H*.54);q.font='19px monospace';q.fillStyle='#759aaf';q.fillText('[OK] workstation authenticated',235,y);q.fillStyle=state==='SECURITY HOLD'?'#eea35e':state==='COMPLETE'?'#7cd4a0':accent;
+ const detail=state==='SECURITY HOLD'?'[HOLD] secure the area to release control':state==='PROCESSING'?'[RUN] authority transfer '+(progress===null?'in progress':progress+'%'):state==='COMPLETE'?'[OK] permissions committed to network':state==='STANDBY'?'[IDLE] awaiting mission assignment':'[READY] command available for execution';q.fillText(detail,235,y+29,765);
+ q.fillStyle='#061018';q.fillRect(226,H-86,782,42);q.fillStyle=hot;q.font='bold 23px monospace';const prompt=state==='AWAITING INPUT'?'> AWAITING INPUT'+(blink?' █':''):state==='SECURITY HOLD'?'> SECURITY INTERLOCK ACTIVE':state==='PROCESSING'?'> executing'+(blink?' █':''):state==='COMPLETE'?'> command completed':'> session idle';q.fillText(prompt,239,H-57,750);
+ q.fillStyle='#18303d';q.fillRect(0,H-37,1024,37);q.fillStyle=s.selected?'#ffda78':'#94b4c4';q.font='bold 19px monospace';q.fillText(state==='AWAITING INPUT'?'[ E ] EXECUTE COMMAND':state==='COMPLETE'?'AUTHORIZATION SAVED':'[ E ] INSPECT CONTROL',22,H-12);q.font='16px monospace';q.fillText('MP-NET / ENCRYPTED SESSION',680,H-12);
+ // Subtle phosphor lines keep the surface reading as an illuminated display.
+ q.fillStyle='rgba(0,0,0,.075)';for(let y=0;y<H;y+=4)q.fillRect(0,y,1024,1);
+ const f=document.createElement('canvas');f.width=1024;f.height=H;const x=f.getContext('2d');x.translate(0,H);x.scale(1,-1);x.drawImage(c,0,0);const t=tex(f);terminalDisplay251.cache.set(id,t);return t;
+}
 })();
 
 
