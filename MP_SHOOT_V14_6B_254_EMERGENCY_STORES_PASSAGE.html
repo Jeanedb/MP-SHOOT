@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.249 Mission Access Terminals</title>
+  <title>MP SHOOT — V14.6B.254 Emergency Stores Passage</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -310,7 +310,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.249 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.254 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -410,7 +410,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.249 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.254 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -8318,7 +8318,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.249 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.254 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -9659,7 +9659,7 @@ function fp2CanSeal(gates){return gates.every(d=>!colliderContains({...doorBox(d
 function fp2BeginLockdown(cfg){
  const gates=fp2LockDoors(cfg);if(!fp2CanSeal(gates))return false;
  const saved=gates.map(d=>({d,open:d.open,target:d.target,scriptLocked:d.scriptLocked,lockReason:d.lockReason}));
- for(const d of gates){d.scriptLocked=true;d.lockReason='LOCAL LOCKDOWN / CLEAR ALL CONTACTS';d.target=0;d.open=0;}
+ // Reinforcements remain active; ordinary encounter exits retain their access state.
  b1State.lockdown={cfg,saved,time:0,spawned:0,enemies:[],alarm:0,repair:0};
  tone(220,.22,'square',.04,-60);tone(440,.25,'sawtooth',.025,-100);message('SECURITY LOCKDOWN',cfg.notice+' · Stand clear of the vents.',3.5);return true;
 }
@@ -9718,12 +9718,12 @@ const fp2UpdateBeforeLockdowns=update;update=dt=>{
  if(uiPaused||fpMapOpen||missionDone||!b1State.arrival.done||b1State.exiting)return;
  fp2LockUpdate(dt);
 };
-const fp2ObjectiveBeforeLockdowns=b1Objective;b1Objective=()=>b1State?.lockdown?'PRIMARY // CLEAR LOCAL LOCKDOWN · '+b1State.lockdown.cfg.name:fp2ObjectiveBeforeLockdowns();
+const fp2ObjectiveBeforeLockdowns=b1Objective;b1Objective=()=>fp2ObjectiveBeforeLockdowns();
 const fp2CheckBeforeLockdowns=checkB1Items;checkB1Items=()=>{
  // Gold stays visibly present but cannot be snatched to skip the range encounter.
  const card=items.find(i=>i.key==='gold'),was=card?.taken;
- if(activeLevel===2&&b1State?.play&&card&&!b1State.lockdownCompleted?.range)card.taken=true;
- fp2CheckBeforeLockdowns();if(card&&!was&&!b1State?.lockdownCompleted?.range)card.taken=false;
+ 
+ fp2CheckBeforeLockdowns();
 };
 const fp2InteractBeforeLockdowns=interact;interact=()=>{
  if(activeLevel===2&&b1State?.lockdown&&!nearSecretDoor()&&!nearUseInteractable()){
@@ -11206,12 +11206,12 @@ function f3Furnish(){
  for(const [x,z]of [[-30,-29.5],[-43,31],[-68,-4]]){addGameplayPickup('health_large',x,z,{authored:true,tag:'FLOOR3_SECRET'});}
  const cards=[[-11,-41],[-34.5,-29.5],[-13,-19],[-44,-15],[-20,13],[18,-33],[28,-18],[42.5,-9.5],[-37,26],[23,38]];cards.forEach(([x,z],i)=>ndi20s.push({id:'floor3_ndi_'+String(i+1).padStart(2,'0'),x,z,y:.12,taken:false,authored:true,tag:'RECORDS AND REVIEW'}));
 }
-function f3Objective(){if(!f3)return 'RECORDS AND REVIEW';if(!f3.registered)return 'USE THE RECORDS PROCESSING TERMINAL';if(!blue)return 'FIND BLUE ACCESS / ARCHIVES BAY C';if(!f3.pitCleared)return f3.pitStarted?'CLEAR THE REVIEW PIT':'ENTER THE BLUE REVIEW PIT';if(!f3.reviewed)return 'USE THE REVIEW TERMINAL / CORRECTIONS ACCESS';if(!f3.corrected)return 'USE THE CORRECTIONS TERMINAL';if(!f3.hazardOff)return 'VIA COURT BRIEFS / ISOLATE PRINTING LINE';if(!red)return 'AUTHORIZE RED ACCESS / PRINTING';if(!f3.vaultCleared)return 'CLEAR CLASSIFIED RECORDS / OPEN EXHIBIT TRANSFER';if(!f3.green)return 'CLEAR EXHIBIT DISPATCH / FIND GREEN ACCESS';if(!f3.cleared)return 'USE GREEN DEPARTURE CONTROL';return 'SOUTH ELEVATOR / DESCEND TO FLOOR 4';}
+function f3Objective(){if(!f3)return 'RECORDS AND REVIEW';if(!f3.registered)return 'USE THE RECORDS PROCESSING TERMINAL';if(!blue)return 'FIND BLUE ACCESS / ARCHIVES BAY C';if(!f3.pitCleared)return f3.pitStarted?'USE THE REVIEW TERMINAL':'ENTER THE BLUE REVIEW PIT';if(!f3.reviewed)return 'USE THE REVIEW TERMINAL / CORRECTIONS ACCESS';if(!f3.corrected)return 'USE THE CORRECTIONS TERMINAL';if(!f3.hazardOff)return 'VIA COURT BRIEFS / ISOLATE PRINTING LINE';if(!red)return 'AUTHORIZE RED ACCESS / PRINTING';if(!f3.vaultCleared)return 'REACH CLASSIFIED RECORDS / EXHIBIT TRANSFER';if(!f3.green)return 'EXHIBIT DISPATCH / AUTHORIZE GREEN ACCESS';if(!f3.cleared)return 'USE GREEN DEPARTURE CONTROL';return 'SOUTH ELEVATOR / DESCEND TO FLOOR 4';}
 function f3Target(){if(!f3.registered)return [9,-34];if(!blue)return [-63,13.2];if(!f3.pitCleared)return [10,2];if(!f3.reviewed)return [10,-8];if(!f3.corrected)return [32,6];if(!f3.hazardOff)return [-22,38];if(!red)return [-20,37.2];if(!f3.vaultCleared)return [18,32];if(!f3.dispatchCleared)return [19,59];if(!f3.green)return [28,74.4];if(!f3.cleared)return [37,28];return [39.6,41.5];}
 function f3Control(p){const id=p.id.slice(3),s=f3;if(p.used){hudToast('OBJECTIVE',f3Objective(),'standard',3);return true;}
  const deny=(title,text)=>{message(title,text,3);return true;};
  if(id==='register'){s.registered=true;p.used=true;f3Card138('blue',-63,13.2);s.controls.credential.f3screen.t=b1Label(['BLUE ACCESS','READY FOR AUTHORIZATION']);}
- else if(id==='review'){if(!s.pitCleared)return deny('REVIEW ROOM NOT SECURE','Clear the Review Pit first.');s.reviewed=true;p.used=true;s.gates.corrections.scriptLocked=false;}
+ else if(id==='review'){if(!s.registered||!blue)return deny('BLUE ACCESS REQUIRED','Authorize archive access first.');s.pitCleared=true;for(const id of ['pit_west','pit_north','pit_east','pit_south']){s.gates[id].scriptLocked=false;s.gates[id].key=null;}s.reviewed=true;p.used=true;s.gates.corrections.scriptLocked=false;}
  else if(id==='corrections'){if(!s.reviewed)return deny('REVIEW ACCESS REQUIRED','Use the Review Pit terminal first.');s.corrected=true;p.used=true;for(const key of ['disclosure_corrections','disclosure_north','disclosure_service'])s.gates[key].scriptLocked=false;for(const key of ['pit_east','east_north','printing','south_printing']){s.gates[key].scriptLocked=true;s.gates[key].target=0;s.gates[key].lockReason='CORRECTIONS ROUTE CLOSED / USE COURT BRIEFS AND SOUTH SERVICE';}}
  else if(id==='printing'){if(!s.corrected)return deny('CORRECTIONS REQUIRED','Use the Corrections terminal first.');p.used=true;s.hazardOff=true;f3Card138('red',-20,37.2);for(const key of ['pit_east','east_north','printing','south_printing'])s.gates[key].scriptLocked=false;}
  else if(id==='clearance'){if(!s.green)return deny('GREEN ACCESS REQUIRED','Collect GREEN access in Secure Records.');s.cleared=true;p.used=true;for(const key of ['departure_airlock','departure_lift'])s.gates[key].scriptLocked=false;}
@@ -11230,9 +11230,9 @@ function f3Flow(){if(!f3||missionDone)return;const s=f3,room=f3Room(player.x,pla
  const wave=(key,name,specs)=>{if(room===name&&!s.waves[key]){s.waves[key]=true;f3Spawn(key,specs);}};
  wave('processing','Records Processing',[['shooter',16,-28],['flanker',4,-19]]);wave('archive','Main Archive Storage',[['shooter',-39,2],['flanker',-27,12],['charger',-11,-6]]);
  if(blue&&room==='Review Pit'&&!s.pitStarted&&player.x>0&&player.x<19&&player.z>-8&&player.z<13){s.pitStarted=true;for(const key of ['pit_west','pit_north','pit_east','pit_south']){s.gates[key].scriptLocked=true;s.gates[key].target=0;s.gates[key].lockReason='REVIEW IN PROGRESS · CLEAR CONTACTS';}f3Spawn('pit',[['charger',10,11],['shooter',3,9],['shooter',18,9],['grenadier',16,-6],['shield',4,-6]]);message('MANDATORY PEER REVIEW','Clear the room, then use the supervisory terminal.',4);}
- if(s.pitStarted&&!s.pitCleared&&!encounterAlive('f3_pit')){s.pitCleared=true;for(const key of ['pit_west','pit_north','pit_east','pit_south']){s.gates[key].scriptLocked=false;s.gates[key].key=null;}message('REVIEW COMPLETE','Use the supervisory terminal for Corrections access.',4);}
+ if(s.pitStarted&&!s.pitCleared){s.pitCleared=true;for(const key of ['pit_west','pit_north','pit_east','pit_south']){s.gates[key].scriptLocked=false;s.gates[key].key=null;}message('REVIEW COMPLETE','Use the supervisory terminal for Corrections access.',4);}
  wave('corrections','Corrections',[['shooter',29,3],['flanker',35,4]]);wave('printing','Printing and Reproduction',[['tank',-15,36],['shooter',1,24],['flanker',-28,32]]);wave('vault','Classified Records Vault',[['shield',23,36],['shooter',9,37],['flanker',19,29.5]]);
- if(s.waves.vault&&!s.vaultCleared&&!encounterAlive('f3_vault')){s.vaultCleared=true;for(const key of ['exhibit_transfer','dispatch_west','dispatch_east'])s.gates[key].scriptLocked=false;message('SECURE RECORDS CLEARED','Exhibit transfer released. Find GREEN access in Dispatch.',3);}
+ if(s.waves.vault&&!s.vaultCleared){s.vaultCleared=true;for(const key of ['exhibit_transfer','dispatch_west','dispatch_east'])s.gates[key].scriptLocked=false;message('SECURE RECORDS CLEARED','Exhibit transfer released. Find GREEN access in Dispatch.',3);}
  f3ExpansionFlow140();
 }
 function f3Finish(){
@@ -11400,9 +11400,9 @@ function f3ExpansionFlow140(){const s=f3,room=f3Room(player.x,player.z)?.[0];
  wave('digital','Digital Evidence',[['shooter',20,-59],['flanker',5,-52],['charger',18,-46]]);
  wave('service','South Service',[['shooter',3,46],['flanker',36,46]]);
  wave('disclosure','Disclosure Assembly',[['charger',60,-9],['shooter',52,0],['grenadier',65,-5]]);
- if(s.waves.disclosure&&!s.disclosureCleared&&!encounterAlive('f3_disclosure')){s.disclosureCleared=true;s.gates.brief_return_shutter.scriptLocked=false;hudToast('COURT BRIEFS CLEARED','Return shutter released.','standard',3);}
+ if(s.waves.disclosure&&!s.disclosureCleared){s.disclosureCleared=true;s.gates.brief_return_shutter.scriptLocked=false;hudToast('COURT BRIEFS CLEARED','Return shutter released.','standard',3);}
  if(s.vaultCleared)wave('dispatch','Exhibit Processing and Dispatch',[['charger',19,59],['shooter',29,53],['tank',9,62],['flanker',25,65]]);
- if(s.vaultCleared&&s.waves.dispatch&&!encounterAlive('f3_dispatch')){s.dispatchCleared=true;f3Card138('green',28,74.4);if(!s.green)s.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','READY FOR AUTHORIZATION']);}
+ if(s.vaultCleared&&s.waves.dispatch){s.dispatchCleared=true;f3Card138('green',28,74.4);if(!s.green)s.controls.green_reader.f3screen.t=b1Label(['GREEN ACCESS','READY FOR AUTHORIZATION']);}
 }
 const f3Furnish140=f3Furnish;f3Furnish=()=>{f3Furnish140();f3ExpansionFurnish140();};
 
@@ -12615,10 +12615,10 @@ const useBefore172=f4Use;f4Use=p=>{const r=cr172();if(!r)return useBefore172(p);
  if(id==='exit')return useBefore172(p);
  if(id==='submit'){crSubmission172();return true;}
  if(id==='t1'){crNotice172('QUALITY CONTROL','Submit the GO in the Automation Plant for Crime Reader review.');return true;}
- if(['steps','coverage'].includes(id)){if(r.stage<1)return true;const room=id==='steps'?'N1':'N2';if(!crTaskClear172(room)){crNotice172('REVIEW INTERRUPTED','Clear the review station of hostile contacts.');return true;}if(!r.checks.has(id)){r.checks.add(id);p.f4screen.t=crText172(['CHECK COMPLETE','NO FURTHER ACTION']);sEnvSwitch();crNotice172('REVIEW CHECK COMPLETE',r.checks.size===2?'Collect the released review access card.':'Verify the remaining supervisory coverage.');crReviewDone172();}return true;}
- if(id==='exhibit'){if(r.stage!==2||r.package)return true;if(!crTaskClear172('S1a')){crNotice172('EXHIBIT AREA NOT SECURE','Clear the exhibit repository first.');return true;}r.package=true;p.f4screen.t=crText172(['EXHIBIT AUTHORIZED','ROUTE FOR DISCLOSURE']);sPickupKeycard();crNotice172('EXHIBIT PACKAGE AUTHORIZED','Route it at Disclosure Control.');return true;}
- if(id==='disclose'){if(r.stage!==2||r.disclosed)return true;if(!r.package){crNotice172('REFERENCED EXHIBIT MISSING','Collect the package in the sealed exhibit repository.');return true;}if(!crTaskClear172('S2a')){crNotice172('CONTROL NOT SECURE','Clear Disclosure Control first.');return true;}r.disclosed=true;r.package=false;p.f4screen.t=crText172(['DISCLOSURE LOGGED','ROUTED TO INVESTIGATOR']);crCard172('red',49,47.8);sEnvSwitch();crNotice172('DISCLOSURE COMPLETED','Collect RED access in Evidence Examination, then resubmit the GO.');return true;}
- if(id==='statement'){if(r.stage!==3||r.statement)return true;if(!crTaskClear172('W3')){crNotice172('STATEMENT RECORDS NOT SECURE','Clear the records office first.');return true;}r.statement=true;p.f4screen.t=crText172(['WILL SAY AUTHORIZED','ATTACH TO GO']);crGate172(['W_RETURN','W_BREAK']);sPickupKeycard();crNotice172('WILL SAY RECOVERED','Attach it at the Case Conference terminal. The staff return passage is open.');return true;}
+ if(['steps','coverage'].includes(id)){if(r.stage<1)return true;const room=id==='steps'?'N1':'N2';if(!r.checks.has(id)){r.checks.add(id);p.f4screen.t=crText172(['CHECK COMPLETE','NO FURTHER ACTION']);sEnvSwitch();crNotice172('REVIEW CHECK COMPLETE',r.checks.size===2?'Collect the released review access card.':'Verify the remaining supervisory coverage.');crReviewDone172();}return true;}
+ if(id==='exhibit'){if(r.stage!==2||r.package)return true;r.package=true;p.f4screen.t=crText172(['EXHIBIT AUTHORIZED','ROUTE FOR DISCLOSURE']);sPickupKeycard();crNotice172('EXHIBIT PACKAGE AUTHORIZED','Route it at Disclosure Control.');return true;}
+ if(id==='disclose'){if(r.stage!==2||r.disclosed)return true;if(!r.package){crNotice172('REFERENCED EXHIBIT MISSING','Collect the package in the sealed exhibit repository.');return true;}r.disclosed=true;r.package=false;p.f4screen.t=crText172(['DISCLOSURE LOGGED','ROUTED TO INVESTIGATOR']);crCard172('red',49,47.8);sEnvSwitch();crNotice172('DISCLOSURE COMPLETED','Collect RED access in Evidence Examination, then resubmit the GO.');return true;}
+ if(id==='statement'){if(r.stage!==3||r.statement)return true;r.statement=true;p.f4screen.t=crText172(['WILL SAY AUTHORIZED','ATTACH TO GO']);crGate172(['W_RETURN','W_BREAK']);sPickupKeycard();crNotice172('WILL SAY RECOVERED','Attach it at the Case Conference terminal. The staff return passage is open.');return true;}
  if(id==='attach'){if(r.stage!==3||r.attached)return true;if(!r.statement){crNotice172('WILL SAY NOT FOUND','Recover the missing statement in Case Preparation.');return true;}r.attached=true;p.f4screen.t=crText172(['WILL SAY ATTACHED','READY TO SUBMIT']);sEnvSwitch();crNotice172('STATEMENT ATTACHED','Return to the Automation Plant and resubmit the completed GO.');return true;}
  if(id==='tray'){if(!bossShield||!r.fileReady||r.fileHeld){crNotice172('RETURN TRAY',r.fileHeld?'File collected. Feed it into the review machine.':'No returned file awaiting collection.');return true;}r.fileHeld=true;r.fileReady=false;r.file.sy=0;sPickupKeycard();crNotice172('RETURNED FILE AUTHORIZED','Feed it back into the GO review machine.');return true;}
  if(id==='machine'){if(!bossShield){crNotice172('GO REVIEW MACHINE',r.shieldUsed?'JAMMED / REVIEW AUTHORITY LOST':'REVIEW NOT IN PROGRESS');return true;}if(!r.fileHeld){crNotice172('FILE REQUIRED','Collect the rejected file from the return tray across the office.');return true;}r.fileHeld=false;bossShield=false;r.machineJammed=true;r.cooldown=2.2;r.attack=null;boss.stun=1.1;r.projectiles.length=0;r.hazards.length=0;r.shockwaves.length=0;crStampSound172(p.x,p.z);crNotice172('REVIEW MACHINE JAMMED','The Crime Reader is exposed. Finish the review.');p.f4screen.t=crText172(['PAPER JAM / AUTHORITY ERROR','REVIEW SYSTEM OFFLINE'],'#352017','#efb37c');return true;}
@@ -12944,7 +12944,7 @@ const furnishBefore176=f4Furnish;f4Furnish=()=>{furnishBefore176();plantBuild176
 const flowBefore176=f4Flow;f4Flow=()=>{flowBefore176();plantFlow176();};
 const returnPlantBefore176=crReturn172;crReturn172=()=>{returnPlantBefore176();const p=plant176();if(cr172().stage===3){f4.gates.PLANT_ACCESS.scriptLocked=false;crNotice172('WILL SAY MISSING / RESUBMIT','Recover and attach the statement. Manual return routing is required before resubmission.');}};
 const readyBefore176=crReady172;crReady172=()=>readyBefore176()&&(cr172()?.stage!==3||plant176()?.routed);
-const usePlantBefore176=f4Use;f4Use=p=>{const s=plant176(),r=cr172();if(!s)return usePlantBefore176(p);if(p.id==='f4_routing'){if(r.stage!==3||!r.attached){crNotice172('FILE NOT READY','Attach the recovered Will Say at Case Conference before routing the GO.');return true;}if(encounterAlive('route176')){crNotice172('ROUTING CONTROL NOT SECURE','Clear hostile contacts from the routing plant.');return true;}if(!s.started||!s.reinf){crNotice172('ROUTING CONTROL','Enter the plant and restore local control.');return true;}if(s.routed){crNotice172('RETURN ROUTE ONLINE','Use the return tunnel to the Automation Plant.');return true;}s.routed=true;for(const id of ['PLANT_RETURN','PLANT_INTAKE','PLANT_EAST_LINK']){f4.gates[id].scriptLocked=false;f4.gates[id].target=1;}p.f4screen.t=label175('RETURN ROUTE ONLINE',['SUBMIT AT AUTOMATION PLANT'],1.25,.58);sTerminalAccess();crNotice172('RETURN ROUTED / SHORTCUT OPEN','Use the intake return tunnel. Resubmit the corrected GO at the Automation Plant.');return true;}
+const usePlantBefore176=f4Use;f4Use=p=>{const s=plant176(),r=cr172();if(!s)return usePlantBefore176(p);if(p.id==='f4_routing'){if(r.stage!==3||!r.attached){crNotice172('FILE NOT READY','Attach the recovered Will Say at Case Conference before routing the GO.');return true;}if(!s.started||!s.reinf){crNotice172('ROUTING CONTROL','Enter the plant and restore local control.');return true;}if(s.routed){crNotice172('RETURN ROUTE ONLINE','Use the return tunnel to the Automation Plant.');return true;}s.routed=true;for(const id of ['PLANT_RETURN','PLANT_INTAKE','PLANT_EAST_LINK']){f4.gates[id].scriptLocked=false;f4.gates[id].target=1;}p.f4screen.t=label175('RETURN ROUTE ONLINE',['SUBMIT AT AUTOMATION PLANT'],1.25,.58);sTerminalAccess();crNotice172('RETURN ROUTED / SHORTCUT OPEN','Use the intake return tunnel. Resubmit the corrected GO at the Automation Plant.');return true;}
  const before=r.attached,result=usePlantBefore176(p);if(p.id==='f4_attach'&&!before&&r.attached)crNotice172('WILL SAY ATTACHED / RETURN ROUTING REQUIRED','Enter the west routing plant. Set the production-floor diverter, then release the file from the control booth.');return result;};
 const objectiveBefore176=f4Objective;f4Objective=()=>{const r=cr172();if(r&&plant176()&&f4.lift.mode==='idle'&&!bossStarted&&!f4.bossDead&&r.stage===3&&r.attached&&!plant176().routed)return 'RETURN ROUTING PLANT / REROUTE CORRECTED GO';return objectiveBefore176();};
 const targetBefore176=f4Target;f4Target=()=>{const r=cr172(),p=plant176();if(r&&p&&f4.lift.mode==='idle'&&!bossStarted&&!f4.bossDead&&r.stage===3&&r.attached&&!p.routed){const c=p.started?f4.controls.routing:f4.gates.PLANT_ACCESS;return[c.x,c.z];}return targetBefore176();};
@@ -14289,9 +14289,9 @@ function f5Flow207(){if(!f5||missionDone)return;if(player.x>-13)f5Wake207('dispa
  if(f5.authority&&player.x<29&&!f5.returnOpened){f5.returnOpened=true;f5.gates.dispatchReturn.scriptLocked=f5.gates.warReturn.scriptLocked=false;f5.gates.warReturn.target=1;f5Wake207('return');hudToast('POLICE OPERATIONS WO','Operational priorities have been amended. Stop that corporal.','danger',4);}
 }
 function f5Use207(p){if(p.id==='f5_lift'){hudToast('ELEVATOR HELD','Police Operations has retained the arrival car. Establish the service link.','standard',3);return;}
- if(p.id==='f5_ops'){if(f5Alive207('war')){hudToast('COMMAND DETAIL ACTIVE','Clear the War Room before using the operations console.','danger',3);return;}if(f5.field){if(f5Alive207('return')){hudToast('RESERVE DETAIL ACTIVE','Clear the returning detail, then report the service link.','danger',3);return;}f5.done=true;p.screen.t=f5Label207('SERVICE ROUTE VERIFIED|WAR ROOM / LINK ESTABLISHED');hudToast('FIRST SECTION COMPLETE','Arrival, War Room, descent and cavern crossing verified. Logistics and the rest of Floor 5 follow in the next build.','standard',8);f5Complete207();return;}
+ if(p.id==='f5_ops'){if(f5.field){f5.done=true;p.screen.t=f5Label207('SERVICE ROUTE VERIFIED|WAR ROOM / LINK ESTABLISHED');hudToast('FIRST SECTION COMPLETE','Arrival, War Room, descent and cavern crossing verified. Logistics and the rest of Floor 5 follow in the next build.','standard',8);f5Complete207();return;}
  f5.authorized=true;f5.gates.geology.scriptLocked=false;p.screen.t=f5Label207('GEOLOGICAL ACCESS / RELEASED|FIELD LINK / AWAITING CONTACT');p.label='OPERATIONS / REPORT SERVICE LINK';sEnvSwitch();hudToast('GEOLOGICAL ACCESS RELEASED','East passage authorized. Reach the field station across the cavern.','standard',4);return;}
- if(p.id==='f5_field'){if(f5Alive207('bridge')){hudToast('SERVICE ROUTE CONTESTED','Secure the bridge approaches and field station.','danger',3);return;}f5.field=true;p.screen.t=f5Label207('FIELD LINK / ONLINE|REPORT TO CENTRAL WAR ROOM');p.label='FIELD LINK / ONLINE';sEnvSwitch();hudToast('SERVICE LINK ESTABLISHED','Return to the War Room. Reserve detail has been redirected to your route.','standard',5);}
+ if(p.id==='f5_field'){f5.field=true;p.screen.t=f5Label207('FIELD LINK / ONLINE|REPORT TO CENTRAL WAR ROOM');p.label='FIELD LINK / ONLINE';sEnvSwitch();hudToast('SERVICE LINK ESTABLISHED','Return to the War Room. Reserve detail has been redirected to your route.','standard',5);}
 }
 function f5Complete207(){cancelC8Burst();for(const k in keys)keys[k]=false;uiPaused=true;document.exitPointerLock();const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 5 // FIRST PLAYABLE SECTION';el.querySelector('h1').textContent='SERVICE LINK ESTABLISHED';el.querySelector('.debriefMission').textContent='POLICE OPERATIONS — THE WAR ROOM';document.getElementById('summary').innerHTML='<div class="debriefStatus"><div class="debriefEndState"><b>FIRST SECTION COMPLETE</b>Arrival, War Room, geological descent and the cavern crossing. Logistics and Restricted Operations will extend this route in a later build.</div></div><div class="debriefStats"><div class="debriefStat"><span>SCORE</span><strong>'+score+'</strong></div><div class="debriefStat"><span>THREATS NEUTRALIZED</span><strong>'+kills+'</strong></div></div><div class="debriefQuip">Development playtest. This section does not mark the full floor complete or overwrite campaign progress.</div>';el.querySelectorAll('.completeActions button').forEach(b=>b.style.display='none');for(const [id,label,fn]of [['f5Explore207','KEEP EXPLORING',()=>{el.style.display='none';uiPaused=false;canvas.requestPointerLock();}],['f5Replay207','REPLAY FIRST SECTION',()=>startLevel5(f5Entry,true)],['f5Menu207','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=label;b.onclick=fn;b.style.display='';}el.style.display='flex';}
 function startLevel5(entry=null,developer=true){
@@ -14441,7 +14441,7 @@ function f5Dress209(){const a=f5Assets207();
  f5Box207(26,-1.85,50.5,2.2,1.1,1.1,T.metal,[.23,.31,.31,1],true);const override=f5Sign207(26,-.8,49.92,'DESCENT OVERRIDE|SECURITY DETAIL ACTIVE','h',2,.8);f5Control207('override',26,48.7,'CONTROL / BEGIN DESCENT OVERRIDE',override,-1.05);
  for(const x of [20,32])for(let z=32;z<53;z+=5)f5Box207(x,2.6,z,.16,.16,5.1,T.metal,[.22,.27,.26,1]);
  for(const [x,z]of [[41.78,47],[10.2,51]])f5Box207(x,-.5,z,.03,2.8,2.0,f4Assets().rift,[.65,.60,.55,1],false,.24);
- f5Sign207(44,-.3,53.8,'06 / LOWER OPERATIONS|COMMAND DESCENT / HELD','h',5,.7);
+ f5Sign207(44,-.3,53.8,'RESERVE LIFT / OUT OF SERVICE|USE THE ENTRANCE ELEVATOR','h',5,.7);
  const liftScreen=f5Sign207(49.78,-1.0,50,'06|DESCENT / LOCKED','v',1.1,.7);f5Control207('descent',48.6,50,'ELEVATOR / DESCEND TOWARD FLOOR 6',liftScreen,-1.15);
  f5Box207(46,-2.55,50,7.7,.3,7.7,a.steel,[.45,.51,.53,1]);f5Box207(46,.95,50,7.7,.15,7.7,T.metal,[.35,.41,.41,1]);f5Light207(46,50,.65,2.2);
  // Stable inspection notices and sparse abandoned documents establish activity.
@@ -14471,18 +14471,18 @@ const objectiveBefore209=f5Objective207;f5Objective207=()=>{if(f5.departing)retu
 const targetBefore209=f5Target207;f5Target207=()=>{if(f5.overrideReady)return [48.6,50];if(f5.overrideStarted){const e=enemies.find(e=>e.alive&&e.f5group==='response');return e?[e.x,e.z]:[26,48.7];}if(f5.reported)return [26,48.7];if(f5.authority){if(player.x>120)return [126,-8.5];if(player.x>31)return [31,-6.25];const e=f5.returnOpened&&enemies.find(e=>e.alive&&e.f5group==='return');return e?[e.x,e.z]:[27,5.7];}if(f5.issued)return [177,12.2];if(f5.field)return [155,5];return targetBefore209();};
 const flowBefore209=f5Flow207;f5Flow207=()=>{flowBefore209();if(player.x>134&&f5.field)f5Wake207('logistics');if(player.x>163&&f5.issued&&!f5.waves.planning){f5Wake207('planning');hudToast('POLICE OPERATIONS WO','Who authorized this member to proceed underground?','danger',4);}if(player.z>30&&player.x<48&&f5.reported&&!f5.waves.control){f5Wake207('control');hudToast('RESTRICTED OPERATIONS','Lower-sector access retained by the command detail.','danger',4);}};
 const useBefore209=f5Use207;f5Use207=p=>{
- if(p.id==='f5_ops'&&f5.field){if(!f5.authority){hudToast('RESTRICTED AUTHORITY REQUIRED','Recover the authorization in Operational Planning, beyond Logistics.','standard',4);return;}if(f5Alive207('return')){hudToast('RESERVE DETAIL ACTIVE','Secure the War Room return route before reporting.','danger',3);return;}f5.reported=true;f5.gates.restricted.scriptLocked=false;p.screen.t=f5Label207('RESTRICTED OPERATIONS / RELEASED|DESCENT OVERRIDE REQUIRED');p.label='OPERATIONS / RESTRICTED ACCESS RELEASED';sEnvSwitch();hudToast('RESTRICTED OPERATIONS RELEASED','South access ramp authorized. Reach Control and override the lower-sector lockdown.','standard',5);return;}
- if(p.id==='f5_field'){if(f5Alive207('bridge')){hudToast('SERVICE ROUTE CONTESTED','Secure the bridge approaches and the field station.','danger',3);return;}f5.field=true;f5.gates.logistics.scriptLocked=false;p.screen.t=f5Label207('FIELD LINK / ONLINE|LOGISTICS ACCESS RELEASED');p.label='FIELD LINK / ONLINE';sEnvSwitch();hudToast('LOGISTICS ACCESS RELEASED','Continue through the rear security door. Obtain movement authority at the issue desk.','standard',5);return;}
- if(p.id==='f5_issue'){if(!f5.field||f5Alive207('logistics')){hudToast('LOGISTICS DETAIL ACTIVE','Secure Logistics before issuing movement authority.','danger',3);return;}f5.issued=blue=true;f5.gates.planning.scriptLocked=false;p.screen.t=f5Label207('BLUE MOVEMENT AUTHORITY|PLANNING ACCESS RELEASED');p.label='MOVEMENT AUTHORITY / ISSUED';sEnvSwitch();hudToast('BLUE AUTHORITY ISSUED','Operational Planning is authorized. Recover the Restricted Operations release.','key',4);return;}
- if(p.id==='f5_authorization'){if(!f5.issued||f5Alive207('planning')){hudToast('PLANNING DETAIL ACTIVE','Break the planning command detail before recovering the authorization.','danger',3);return;}f5.authority=red=true;f5.gates.serviceEast.scriptLocked=f5.gates.serviceWest.scriptLocked=false;p.screen.t=f5Label207('RESTRICTED AUTHORITY / RECOVERED|SERVICE RETURN / OPEN');p.label='RESTRICTED AUTHORITY / RECOVERED';sEnvSwitch();hudToast('AUTHORITY RECOVERED','Return through the field station service door and report to the War Room.','key',5);return;}
- if(p.id==='f5_override'){if(!f5.reported||f5Alive207('control')){hudToast('COMMAND DETAIL ACTIVE','Secure Restricted Operations before starting the override.','danger',3);return;}if(f5.overrideReady){hudToast('DESCENT AUTHORIZED','Use the east elevator to descend toward Floor 6.','standard',3);return;}if(f5.overrideStarted)return;f5.overrideStarted=true;f5.overrideTime=0;f5.gates.controlEntry.target=0;f5.gates.controlEntry.scriptLocked=true;for(const id of ['reserveWest','reserveEast']){f5.gates[id].scriptLocked=false;f5.gates[id].target=1;}f5Wake207('response');p.screen.t=f5Label207('AUTHORITY TRANSFER / 0%|RESPONSE DETAIL / DEPLOYING');p.label='OVERRIDE / TRANSFER IN PROGRESS';sEnvSwitch();hudToast('POLICE OPERATIONS WO','Operational priorities have been amended. All response personnel, stop that corporal.','danger',5);return;}
+ if(p.id==='f5_ops'&&f5.field){if(!f5.authority){hudToast('RESTRICTED AUTHORITY REQUIRED','Recover the authorization in Operational Planning, beyond Logistics.','standard',4);return;}f5.reported=true;f5.gates.restricted.scriptLocked=false;p.screen.t=f5Label207('RESTRICTED OPERATIONS / RELEASED|DESCENT OVERRIDE REQUIRED');p.label='OPERATIONS / RESTRICTED ACCESS RELEASED';sEnvSwitch();hudToast('RESTRICTED OPERATIONS RELEASED','South access ramp authorized. Reach Control and override the lower-sector lockdown.','standard',5);return;}
+ if(p.id==='f5_field'){f5.field=true;f5.gates.logistics.scriptLocked=false;p.screen.t=f5Label207('FIELD LINK / ONLINE|LOGISTICS ACCESS RELEASED');p.label='FIELD LINK / ONLINE';sEnvSwitch();hudToast('LOGISTICS ACCESS RELEASED','Continue through the rear security door. Obtain movement authority at the issue desk.','standard',5);return;}
+ if(p.id==='f5_issue'){if(!f5.field){hudToast('LOGISTICS DETAIL ACTIVE','Secure Logistics before issuing movement authority.','danger',3);return;}f5.issued=blue=true;f5.gates.planning.scriptLocked=false;p.screen.t=f5Label207('BLUE MOVEMENT AUTHORITY|PLANNING ACCESS RELEASED');p.label='MOVEMENT AUTHORITY / ISSUED';sEnvSwitch();hudToast('BLUE AUTHORITY ISSUED','Operational Planning is authorized. Recover the Restricted Operations release.','key',4);return;}
+ if(p.id==='f5_authorization'){if(!f5.issued){hudToast('PLANNING DETAIL ACTIVE','Break the planning command detail before recovering the authorization.','danger',3);return;}f5.authority=red=true;f5.gates.serviceEast.scriptLocked=f5.gates.serviceWest.scriptLocked=false;p.screen.t=f5Label207('RESTRICTED AUTHORITY / RECOVERED|SERVICE RETURN / OPEN');p.label='RESTRICTED AUTHORITY / RECOVERED';sEnvSwitch();hudToast('AUTHORITY RECOVERED','Return through the field station service door and report to the War Room.','key',5);return;}
+ if(p.id==='f5_override'){if(!f5.reported){hudToast('COMMAND DETAIL ACTIVE','Secure Restricted Operations before starting the override.','danger',3);return;}if(f5.overrideReady){hudToast('DESCENT AUTHORIZED','Use the east elevator to descend toward Floor 6.','standard',3);return;}if(f5.overrideStarted)return;f5.overrideStarted=true;f5.overrideTime=0;f5.gates.controlEntry.target=0;f5.gates.controlEntry.scriptLocked=true;for(const id of ['reserveWest','reserveEast']){f5.gates[id].scriptLocked=false;f5.gates[id].target=1;}f5Wake207('response');p.screen.t=f5Label207('AUTHORITY TRANSFER / 0%|RESPONSE DETAIL / DEPLOYING');p.label='OVERRIDE / TRANSFER IN PROGRESS';sEnvSwitch();hudToast('POLICE OPERATIONS WO','Operational priorities have been amended. All response personnel, stop that corporal.','danger',5);return;}
  if(p.id==='f5_descent'){if(!f5.overrideReady){hudToast('DESCENT HELD','Complete the Restricted Operations override.','standard',3);return;}if(!(player.x>43&&player.x<49.5&&player.z>46.4&&player.z<53.6)){hudToast('ENTER THE ELEVATOR','Use the control from inside the cabin.','standard',3);return;}if(f5.departing)return;f5.departing=true;f5.exitTime=0;f5.gates.descent.target=0;f5.gates.descent.scriptLocked=true;cancelC8Burst();c6Held=lidarHeld=chainsawHeld=adsHeld=false;for(const k in keys)keys[k]=false;tone(68,1.8,'triangle',.035,-10);p.screen.t=f5Label207('06|DESCENDING');return;}
  return useBefore209(p);
 };
 const updateBefore209=update;update=dt=>{if(activeLevel!==5)return updateBefore209(dt);if(uiPaused||missionDone||f5.map)return;if(f5.departing){f5.exitTime+=dt;const d=f5.gates.descent;d.open+=(d.target-d.open)*Math.min(1,dt*6);player.y=groundHeight(player.x,player.z)+1.62-Math.min(.22,Math.max(0,f5.exitTime-.8)*.12);b1Fade(Math.max(0,Math.min(1,(f5.exitTime-.8)/.8)));updatePresentationHud();drawWeapon();if(f5.exitTime>=3.2)f5Complete209();return;}
- updateBefore209(dt);if(uiPaused||missionDone||f5.map)return;if(f5.overrideStarted&&!f5.overrideReady){f5.overrideTime=Math.min(f5Alive207('response')?7:8,f5.overrideTime+dt);const percent=Math.floor(f5.overrideTime/8*100);if(percent!==f5.lastOverride209){f5.lastOverride209=percent;f5.controls.override.screen.t=f5Label207('AUTHORITY TRANSFER / '+percent+'%|'+(f5Alive207('response')?'RESPONSE DETAIL / ACTIVE':'CONTROL / SECURE'));}if(f5.overrideTime>=8&&!f5Alive207('response')){f5.overrideReady=true;f5.gates.controlEntry.scriptLocked=f5.gates.descent.scriptLocked=false;f5.gates.controlEntry.target=f5.gates.descent.target=1;f5.controls.override.screen.t=f5Label207('LOWER OPERATIONS / RELEASED|DESCENT TO FLOOR 6 AUTHORIZED');f5.controls.descent.screen.t=f5Label207('06|DESCENT AUTHORIZED');f5.controls.override.label='CONTROL / DESCENT AUTHORIZED';sEnvSwitch();hudToast('DESCENT TO FLOOR 6 AUTHORIZED','Enter the east elevator. The WO has withdrawn to the lower sections.','standard',5);}}
+ updateBefore209(dt);if(uiPaused||missionDone||f5.map)return;if(f5.overrideStarted&&!f5.overrideReady){f5.overrideTime=Math.min(8,f5.overrideTime+dt);const percent=Math.floor(f5.overrideTime/8*100);if(percent!==f5.lastOverride209){f5.lastOverride209=percent;f5.controls.override.screen.t=f5Label207('AUTHORITY TRANSFER / '+percent+'%|'+(f5Alive207('response')?'RESPONSE DETAIL / ACTIVE':'CONTROL / SECURE'));}if(f5.overrideTime>=8){f5.overrideReady=true;f5.gates.controlEntry.scriptLocked=f5.gates.descent.scriptLocked=false;f5.gates.controlEntry.target=f5.gates.descent.target=1;f5.controls.override.screen.t=f5Label207('LOWER OPERATIONS / RELEASED|DESCENT TO FLOOR 6 AUTHORIZED');f5.controls.descent.screen.t=f5Label207('06|DESCENT AUTHORIZED');f5.controls.override.label='CONTROL / DESCENT AUTHORIZED';sEnvSwitch();hudToast('DESCENT TO FLOOR 6 AUTHORIZED','Return to the entrance elevator. The WO has withdrawn to the lower sections.','standard',5);}}
 };
-function f5Complete209(){if(missionDone)return;f5.done=true;missionDone=true;completeCampaignLevel();uiPaused=true;for(const k in keys)keys[k]=false;document.exitPointerLock();b1Fade(0);const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 5 // POLICE OPERATIONS SECURED';el.querySelector('h1').textContent='LOWER OPERATIONS RELEASED';el.querySelector('.debriefMission').textContent='THE WAR ROOM / DESCENT AUTHORIZED';document.getElementById('summary').innerHTML='<div class="debriefStatus"><div class="debriefEndState"><b>DESCENT TO FLOOR 6 AUTHORIZED</b>Logistics secured. Restricted authority recovered. Command lockdown overridden. The Police Operations WO remains below.</div></div><div class="debriefStats"><div class="debriefStat"><span>SCORE</span><strong>'+score+'</strong></div><div class="debriefStat"><span>THREATS NEUTRALIZED</span><strong>'+kills+'</strong></div><div class="debriefStat"><span>LOST IDs</span><strong>'+ndiFound+'/10</strong></div><div class="debriefStat"><span>SECRETS</span><strong>'+secretsFound+'/2</strong></div></div><div class="debriefQuip">'+(detachmentDeveloperLoadout?'Developer playtest — campaign progress was not saved.':'Weapons, ammunition and recovered IDs recorded for the next floor.')+' Floor 6 is not built yet; this is the current campaign endpoint.</div>';el.querySelectorAll('.completeActions button').forEach(b=>b.style.display='none');for(const [id,label,fn]of [['f5Replay209','REPLAY FLOOR 5',()=>startLevel5(f5Entry,f5Dev209)],['f5Ops209','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=label;b.onclick=fn;b.style.display='';}el.style.display='flex';}
+function f5Complete209(){if(missionDone)return;f5.done=true;missionDone=true;completeCampaignLevel();uiPaused=true;for(const k in keys)keys[k]=false;document.exitPointerLock();b1Fade(0);const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 5 // POLICE OPERATIONS SECURED';el.querySelector('h1').textContent='LOWER OPERATIONS RELEASED';el.querySelector('.debriefMission').textContent='THE WAR ROOM / DESCENT AUTHORIZED';document.getElementById('summary').innerHTML='<div class="debriefStatus"><div class="debriefEndState"><b>DESCENT TO FLOOR 6 AUTHORIZED</b>Backup network restored. Restricted authority recovered. Command lockdown overridden. The Police Operations WO remains below.</div></div><div class="debriefStats"><div class="debriefStat"><span>SCORE</span><strong>'+score+'</strong></div><div class="debriefStat"><span>THREATS NEUTRALIZED</span><strong>'+kills+'</strong></div><div class="debriefStat"><span>LOST IDs</span><strong>'+ndiFound+'/10</strong></div><div class="debriefStat"><span>SECRETS</span><strong>'+secretsFound+'/2</strong></div></div><div class="debriefQuip">'+(detachmentDeveloperLoadout?'Developer playtest — campaign progress was not saved.':'Weapons, ammunition and recovered IDs recorded for the next floor.')+' Floor 6 is not built yet; this is the current campaign endpoint.</div>';el.querySelectorAll('.completeActions button').forEach(b=>b.style.display='none');for(const [id,label,fn]of [['f5Replay209','REPLAY FLOOR 5',()=>startLevel5(f5Entry,f5Dev209)],['f5Ops209','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=label;b.onclick=fn;b.style.display='';}el.style.display='flex';}
 const startBefore209=startLevel5;startLevel5=(entry=null,developer=true)=>{f5Dev209=developer;const result=startBefore209(entry,developer);restoreCampaignCards();recordEntry191();return result;};
 const restartBefore209=restartCurrentMission;restartCurrentMission=()=>activeLevel===5?startLevel5(f5Entry,f5Dev209):restartBefore209();restartBtnEl.onclick=restartCurrentMission;const failureBefore209=failureRestartBtnEl.onclick;failureRestartBtnEl.onclick=()=>activeLevel===5?startLevel5(f5Entry,f5Dev209):failureBefore209();
 // Show specific access feedback for the added operational gates.
@@ -14491,7 +14491,7 @@ const buildWithGates209=f5Build207;f5Build207=()=>{buildWithGates209();for(const
 // Shared lighting atlas extended over the new wings; original cavern colors retained.
 f5LightMap207=()=>{const N=256,bounds=[-36,-52,232,110],pixels=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=bounds[0]+(i+.5)*bounds[2]/N,z=bounds[1]+(j+.5)*bounds[3]/N,r=f5Room207(x,z),name=r?.[0]||'',cave=x>=64&&x<120||/catwalk|ledge|Field service return/.test(name),base=r?.[0]==='Server Farm' ? .055 : f5InCave211(x,z)?.23:cave?.38:r?/Restricted Operations/.test(name)?.26:/Pristine/.test(name)?.38:/ramp|descent|Inspection/.test(name)?.28:.32:.10;let v=base;for(const l of f5.lights){const dx=x-l.x;if(Math.abs(dx)>l.rad)continue;const q=(dx*dx+(z-l.z)**2)/(l.rad*l.rad);if(q<1)v+=l.gain*(1-q)**2;}const k=(j*N+i)*4;pixels[k]=Math.min(215,v*(cave?.83:.98)*255);pixels[k+1]=Math.min(225,v*255);pixels[k+2]=Math.min(235,v*1.06*255);pixels[k+3]=255;}
  if(fp115LightTexture)gl.deleteTexture(fp115LightTexture);fp115LightTexture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,fp115LightTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,pixels);for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);fp115Stats={floor:5,bounds,lightMapSize:N,fixtures:f5.lights.length};};
-f5Map207=(ctx,W,H,full=false)=>{ctx.fillStyle='#122127';ctx.fillRect(0,0,W,H);const view=full?[-34,-52,230,110]:[player.x-34,player.z-21,68,42],s=Math.min((W-24)/view[2],(H-(full?100:34))/view[3]),ox=(W-view[2]*s)/2-view[0]*s,oy=(H-view[3]*s)/2-view[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.save();ctx.beginPath();ctx.rect(6,full?42:20,W-12,H-(full?100:30));ctx.clip();ctx.fillStyle='#283b40';ctx.beginPath();ctx.ellipse(X(96),Z(0),39*s,29*s,0,0,7);ctx.fill();for(const r of F5_ROOMS207){ctx.fillStyle=/catwalk|bridge/.test(r[0])?'#847647':/Restricted|response/.test(r[0])?'#5c5553':/Pristine/.test(r[0])?'#7a806e':'#4b6365';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);ctx.strokeStyle='#a1b2a8';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);}for(const d of Object.values(f5.gates)){ctx.strokeStyle=d.scriptLocked?'#a65245':'#d1ac52';ctx.lineWidth=2;ctx.beginPath();if(d.rot){ctx.moveTo(X(d.x),Z(d.z-1.5));ctx.lineTo(X(d.x),Z(d.z+1.5));}else{ctx.moveTo(X(d.x-1.5),Z(d.z));ctx.lineTo(X(d.x+1.5),Z(d.z));}ctx.stroke();}for(const p of gameplayPickups)if(!p.taken&&p.type==='health_large'){ctx.fillStyle='#7db996';ctx.fillRect(X(p.x)-2,Z(p.z)-2,4,4);}ctx.restore();const t=f5Target207(),tx=Math.max(10,Math.min(W-10,X(t[0]))),tz=Math.max(full?46:24,Math.min(H-(full?65:12),Z(t[1])));ctx.fillStyle='#efc65e';ctx.fillRect(tx-3,tz-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#9bdfdf';ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(3,4);ctx.lineTo(0,2);ctx.lineTo(-3,4);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='#e8d99d';ctx.font=full?'bold 17px monospace':'bold 8px monospace';ctx.fillText('FLOOR 5 / POLICE OPERATIONS',12,full?28:12);if(full){ctx.font='12px monospace';for(const [text,x,z]of [['TRIAGE',7,-45],['PERSONNEL',9,18],['DELEGATION',23,-45],['SERVER FARM',147,-28],['WELFARE',167,25],['TRAINING',179,28],['OPS WING',-15,-34],['WORKSHOP',148,30],['TEMP CAVE',42,-22],['ARRIVAL',-30,-5],['WAR ROOM',5,6],['CAVERN / BRIDGE',77,8],['SERVICE RETURN',77,-18],['LOGISTICS',135,4],['PLANNING',165,2],['CONTROL',16,46],['06',45,51]])ctx.fillText(text,X(x),Z(z));ctx.fillText(f5Objective207(),12,H-32);ctx.fillText('M / ESC: CLOSE · GOLD: OBJECTIVE · RED: ACCESS HELD',12,H-12);}};
+f5Map207=(ctx,W,H,full=false)=>{ctx.fillStyle='#122127';ctx.fillRect(0,0,W,H);const view=full?[-34,-52,230,110]:[player.x-34,player.z-21,68,42],s=Math.min((W-24)/view[2],(H-(full?100:34))/view[3]),ox=(W-view[2]*s)/2-view[0]*s,oy=(H-view[3]*s)/2-view[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.save();ctx.beginPath();ctx.rect(6,full?42:20,W-12,H-(full?100:30));ctx.clip();ctx.fillStyle='#283b40';ctx.beginPath();ctx.ellipse(X(96),Z(0),39*s,29*s,0,0,7);ctx.fill();for(const r of F5_ROOMS207){ctx.fillStyle=/catwalk|bridge/.test(r[0])?'#847647':/Restricted|response/.test(r[0])?'#5c5553':/Pristine/.test(r[0])?'#7a806e':'#4b6365';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);ctx.strokeStyle='#a1b2a8';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);}for(const d of Object.values(f5.gates)){ctx.strokeStyle=d.scriptLocked?'#a65245':'#d1ac52';ctx.lineWidth=2;ctx.beginPath();if(d.rot){ctx.moveTo(X(d.x),Z(d.z-1.5));ctx.lineTo(X(d.x),Z(d.z+1.5));}else{ctx.moveTo(X(d.x-1.5),Z(d.z));ctx.lineTo(X(d.x+1.5),Z(d.z));}ctx.stroke();}for(const p of gameplayPickups)if(!p.taken&&p.type==='health_large'){ctx.fillStyle='#7db996';ctx.fillRect(X(p.x)-2,Z(p.z)-2,4,4);}ctx.restore();const t=f5Target207(),tx=Math.max(10,Math.min(W-10,X(t[0]))),tz=Math.max(full?46:24,Math.min(H-(full?65:12),Z(t[1])));ctx.fillStyle='#efc65e';ctx.fillRect(tx-3,tz-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#9bdfdf';ctx.beginPath();ctx.moveTo(0,-5);ctx.lineTo(3,4);ctx.lineTo(0,2);ctx.lineTo(-3,4);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='#e8d99d';ctx.font=full?'bold 17px monospace':'bold 8px monospace';ctx.fillText('FLOOR 5 / POLICE OPERATIONS',12,full?28:12);if(full){ctx.font='12px monospace';for(const [text,x,z]of [['TRIAGE',7,-45],['PERSONNEL',9,18],['DELEGATION',23,-45],['SERVER FARM',147,-28],['WELFARE',167,25],['TRAINING',179,28],['OPS WING',-15,-34],['WORKSHOP',148,30],['TEMP CAVE',42,-22],['STORES',-8,17],['ARRIVAL / EXIT',-30,-5],['WAR ROOM',5,6],['CAVERN / BRIDGE',77,8],['SERVICE RETURN',77,-18],['LOGISTICS',135,4],['PLANNING',165,2],['CONTROL',16,46],['OFFLINE',45,51]])ctx.fillText(text,X(x),Z(z));ctx.fillText(f5Objective207(),12,H-32);ctx.fillText('M / ESC: CLOSE · GOLD: OBJECTIVE · RED: ACCESS HELD',12,H-12);}};
 // Promote the completed route to normal campaign play, without exposing an unbuilt Floor 6.
 FLOOR_NAMES191.push('Police Operations');const floors209=[1,2,3,4,5];
 const inferredBefore209=inferredFloor191;inferredFloor191=()=>{const f=inferredBefore209();return campaign.levels.floor4?.completed||campaign.levels.floor5?.completed||campaign.levels.floor5?.ndi20Ids?.length?5:f;};
@@ -14595,16 +14595,16 @@ const buildBefore210=f5Build207;f5Build207=()=>{buildBefore210();f5.communicatio
  for(const [id,msg]of Object.entries({planningService:'Obtain blue movement authority at the workshop issue counter.',maintenanceWest:'Recover Restricted Operations authority in Planning.',maintenanceEast:'Recover Restricted Operations authority in Planning.',maintenanceEntry:'Recover Restricted Operations authority in Planning.'}))f5.gates[id].lockReason209=msg;
 };
 const useBefore210=f5Use207;f5Use207=p=>{
- if(p.id==='f5_communications'){if(f5Alive207('operations')){hudToast('OPERATIONS NET CONTESTED','Disrupt the Operations officer and secure the watch wing.','danger',4);return;}f5.communications=true;p.screen.t=f5Label207('OPERATIONS NET / RESTORED|GEOLOGICAL RELEASE / AVAILABLE');p.label='COMMUNICATIONS / NET RESTORED';sEnvSwitch();hudToast('OPERATIONS NET RESTORED','Return through Duty Briefing to the War Room gallery. Geological release is now available.','standard',5);return;}
+ if(p.id==='f5_communications'){f5.communications=true;p.screen.t=f5Label207('OPERATIONS NET / RESTORED|GEOLOGICAL RELEASE / AVAILABLE');p.label='COMMUNICATIONS / NET RESTORED';sEnvSwitch();hudToast('OPERATIONS NET RESTORED','Return through Duty Briefing to the War Room gallery. Geological release is now available.','standard',5);return;}
  if(p.id==='f5_ops'&&!f5.field&&!f5.communications){hudToast('OPERATIONS NET OFFLINE','Restore Communications in the watch wing. Access is through Dispatch or the observation gallery.','standard',5);return;}
- if(p.id==='f5_issue'&&f5Alive207('stores')){hudToast('LOADING / WORKSHOP CONTESTED','Secure the loading bay and maintenance workshop before issuing authority.','danger',4);return;}
+ 
  const result=useBefore210(p);
  if(p.id==='f5_issue'&&f5.issued)f5.gates.planningService.scriptLocked=false;
  if(p.id==='f5_authorization'&&f5.authority)for(const id of ['maintenanceWest','maintenanceEast','maintenanceEntry']){f5.gates[id].scriptLocked=false;f5.gates[id].target=1;}
  return result;
 };
 const flowBefore210=f5Flow207;f5Flow207=()=>{flowBefore210();if(player.z<-14&&player.x<34)f5Wake207('operations');if(f5.field&&player.x>=130&&player.z>12)f5Wake207('stores');if(f5.authority&&player.x<65&&player.z<-8&&!f5.maintenanceOpened){f5.maintenanceOpened=true;f5Wake207('maintenance');hudToast('MAINTENANCE ACCESS RELEASED','Maintenance is released. Cross the service bridge and enter the temporary cave; the finished service tunnel has collapsed.','standard',6);}};
-const objectiveBefore210=f5Objective207;f5Objective207=()=>{if(!f5.authorized&&!f5.communications)return 'OPERATIONS NET OFFLINE / RESTORE COMMUNICATIONS';if(f5.field&&!f5.issued)return f5Alive207('logistics')||f5Alive207('stores')?'LOGISTICS / SECURE STORES AND EQUIPMENT MAINTENANCE':'WORKSHOP ISSUE / OBTAIN BLUE MOVEMENT AUTHORITY';return objectiveBefore210();};
+const objectiveBefore210=f5Objective207;f5Objective207=()=>{if(!f5.authorized&&!f5.communications)return 'OPERATIONS NET OFFLINE / RESTORE COMMUNICATIONS';if(f5.field&&!f5.issued)return f5Alive207('logistics')?'LOGISTICS / SECURE STORES AND EQUIPMENT MAINTENANCE':'WORKSHOP ISSUE / OBTAIN BLUE MOVEMENT AUTHORITY';return objectiveBefore210();};
 const targetBefore210=f5Target207;f5Target207=()=>{if(!f5.authorized&&!f5.communications)return player.x>=0&&player.z>-14?[26,-15.5]:[13,-26.2];if(f5.field&&!f5.issued)return [161,31];if(f5.authority&&!f5.reported&&player.x>=34&&player.x<65&&player.z<-8)return player.x<54?[33,-22]:player.z>-19?[58,-22]:[52,-22];if(f5.authority&&!f5.reported&&player.z<-14&&player.x<38)return [26,-15.5];return targetBefore210();};
 
 // Compact natural return passage inside the existing maintenance route footprint.
@@ -15327,7 +15327,7 @@ f5Objective207=()=>{
  if(f5.reported)return f5Alive207('control')?'CONTROL / CLEAR THE COMMAND DETAIL, THEN START OVERRIDE':'CONTROL / START THE DESCENT OVERRIDE';
  if(f5.authority)return f5Alive207('return')?'WAR ROOM / CLEAR RETURN DETAIL, THEN REPORT AUTHORITY':'WAR ROOM / REPORT RESTRICTED AUTHORITY';
  if(f5.issued)return f5Alive207('planning')?'PLANNING / CLEAR DETAIL, THEN RECOVER RESTRICTED AUTHORITY':'PLANNING / RECOVER RESTRICTED AUTHORITY';
- if(f5.field)return f5Alive207('logistics')||f5Alive207('stores')?'WORKSHOP ISSUE / SECURE LOGISTICS AND STORES, THEN OBTAIN BLUE AUTHORITY':'WORKSHOP ISSUE / OBTAIN BLUE MOVEMENT AUTHORITY';
+ if(f5.field)return f5Alive207('logistics')?'WORKSHOP ISSUE / SECURE LOGISTICS AND STORES, THEN OBTAIN BLUE AUTHORITY':'WORKSHOP ISSUE / OBTAIN BLUE MOVEMENT AUTHORITY';
  if(f5.authorized)return f5Alive207('bridge')?'FIELD STATION / SECURE BRIDGE APPROACHES, THEN ESTABLISH LINK':'FIELD STATION / ESTABLISH THE FIELD LINK';
  if(!f5.communications)return f5Alive207('operations')?'COMMUNICATIONS / SECURE OPERATIONS WING, THEN RESTORE THE NET':'COMMUNICATIONS / RESTORE OPERATIONS NET';
  return f5Alive207('war')?'WAR ROOM / CLEAR COMMAND DETAIL, THEN AUTHORIZE ACCESS':'WAR ROOM / AUTHORIZE GEOLOGICAL ACCESS';
@@ -15580,16 +15580,25 @@ function terminalTexture249(key,done=false){
  const flip=document.createElement('canvas');flip.width=512;flip.height=384;const f=flip.getContext('2d');f.translate(0,384);f.scale(1,-1);f.drawImage(c,0,0);return terminalTexture249.cache[id]=tex(flip);
 }
 function terminalPart249(x,y,z,sx,sy,sz,t,tint=[1,1,1,1],em=0){const o=box(x,y,z,sx,sy,sz,t,tint,false,em);o.terminal249=true;o.f5Moving=true;o.f4Moving=true;return o;}
-function frameTerminal249(screen,key='objective'){
+function frameTerminal249(screen,key='objective',owner=null){
  if(!screen||screen.terminalFramed249)return;screen.terminalFramed249=true;
  if(key!=='objective')screen.tint=terminalColors249[key].map((v,i)=>i===3?1:.3+.7*v);
  const v=screen.sx<screen.sz,w=v?screen.sz:screen.sx,h=screen.sy,col=terminalColors249[key],parts=[];
- const add=(u,y,n,a,b,d,t=T.metal,color=[.09,.14,.19,1],em=0)=>{const o=terminalPart249(screen.x+(v?n:u),screen.y+y,screen.z+(v?u:n),v?d:a,b,v?a:d,t,color,em);parts.push(o);return o;};
- for(const u of [-1,1])add(u*(w/2+.06),0,0,.10,h+.20,.17,T.light,col,.85);
- for(const y of [-1,1])add(0,y*(h/2+.06),0,w+.22,.10,.17,T.metal,[.12,.2,.25,1]);
- // Keyboards on both sides avoid camera-dependent facing on wall-mounted consoles.
- for(const n of [-1,1]){add(0,-h/2-.17,n*.20,Math.min(w,1.1),.10,.40);for(let r=0;r<3;r++)add(0,-h/2-.11,n*(.10+r*.09),Math.min(w*.8,.9),.015,.035,T.light,[.35,.48,.5,1],.15);}
- screen.terminalParts249=parts;
+ const front=owner?Math.sign(v?owner.x-screen.x:owner.z-screen.z)||-1:-1;
+ const add=(u,y,n,a,b,d,t=T.light,color=[.07,.10,.13,1],em=0)=>{const o=terminalPart249(screen.x+(v?n:u),screen.y+y,screen.z+(v?u:n),v?d:a,b,v?a:d,t,color,em);parts.push(o);return o;};
+ // Monitor body sits behind the glass, with a rear cover and ventilation slots.
+ add(0,0,-front*.19,w+.18,h+.18,.32);
+ add(0,0,-front*.37,w*.82,h*.7,.055,T.light,[.12,.16,.19,1]);
+ for(let r=0;r<4;r++)add(0,-h*.22+r*h*.14,-front*.403,w*.56,.025,.012,T.light,[.025,.035,.045,1]);
+ const lamps=[];for(const u of [-1,1])lamps.push(add(u*(w/2+.055),0,0,.085,h+.14,.10,T.light,col,.75));
+ for(const y of [-1,1])add(0,y*(h/2+.055),0,w+.18,.085,.12);
+ // One keyboard on the interaction side, attached to a visible bracket and neck.
+ add(0,-h/2-.19,0,.20,.30,.20);
+ add(0,-h/2-.27,front*.16,Math.min(w,1.1),.12,.40);
+ add(0,-h/2-.19,front*.30,Math.min(w,1.1),.09,.38);
+ for(let r=0;r<3;r++)for(let c=0;c<9;c++)add((c-4)*Math.min(w*.08,.09),-h/2-.137,front*(.19+r*.09),Math.min(w*.064,.072),.018,.055,T.light,[.35,.43,.45,1],.08);
+ // Status and command prompt are integrated into the monitor glass.
+ screen.terminalParts249=parts;screen.terminal250={owner,key,lamps};
 }
 function installTerminals249(){
  for(const i of items){if(i.accessTerminal249)continue;i.accessTerminal249=true;
@@ -15609,7 +15618,7 @@ function installTerminals249(){
    p.label=p.id==='v14_vault_code'?'ARMOURY ACCESS TERMINAL':p.id==='v146_co_terminal'?'COMMAND TERMINAL / REVEAL ELEVATOR':p.label;
   }
   if(!screen||/lift|descent|exit/i.test(p.id)||!['terminal','switch','f3control','f4control','f5control'].includes(p.type))continue;
-  const key=activeLevel===5?(p.id==='f5_issue'?'blue':p.id==='f5_authorization'?'red':'objective'):/blue/i.test(p.label)?'blue':/green/i.test(p.label)?'green':/gold/i.test(p.label)?'gold':/red access/i.test(p.label)?'red':'objective';frameTerminal249(screen,key);
+  const key=activeLevel===5?(p.id==='f5_issue'?'blue':p.id==='f5_authorization'?'red':'objective'):/blue/i.test(p.label)?'blue':/green/i.test(p.label)?'green':/gold/i.test(p.label)?'gold':/red access/i.test(p.label)?'red':'objective';frameTerminal249(screen,key,p);
  }
 }
 const checkBefore249=checkItems;checkItems=()=>{installTerminals249();checkBefore249();for(const i of items)if(i.screens249)for(const o of i.screens249)o.t=terminalTexture249(i.key,i.taken);};
@@ -15625,6 +15634,153 @@ configureLevelMenus();
 
 selectGreyboxBtnEl.onclick=startV14GreyboxMission;
 
+function terminalTarget250(){
+ if(activeLevel===5)return f5Target207();if(activeLevel===4)return f4Target();if(activeLevel===3)return f3Target();
+ const i=items.find(i=>!i.taken);if(i)return[i.x,i.z];
+ const p=activeLevel===2?(b1State?.bossDead?worldInteractables.find(p=>p.id==='fp2_command'):null):worldInteractables.find(p=>p.id===(v14TestState?.elevatorPowered?'v146_co_terminal':'v146_mechanical_lift'));
+ return p?[p.x,p.z]:null;
+}
+function terminalState250(p,selected){
+ if(p.accessTerminal249){if(p.taken)return 'COMPLETE';return selected?'AWAITING INPUT':'STANDBY';}
+ if(activeLevel===5){const done={f5_communications:f5.communications,f5_ops:f5.reported||f5.authorized&&!selected,f5_field:f5.field,f5_issue:f5.issued,f5_authorization:f5.authority,f5_override:f5.overrideReady};
+  if(done[p.id])return 'COMPLETE';if(p.id==='f5_override'&&f5.overrideStarted)return 'PROCESSING';
+  const groups={f5_communications:['operations'],f5_ops:[f5.authority?'return':'war'],f5_field:['bridge'],f5_issue:['logistics','stores'],f5_authorization:['planning'],f5_override:['control']};
+  
+ }
+ if(activeLevel===2&&p.id==='fp2_command'&&b1State?.authorized)return 'COMPLETE';
+ if(activeLevel===4){const r=cr172();if(r){if(p.id==='f4_submit'&&r.pending)return 'PROCESSING';const done={f4_steps:r.checks.has('steps'),f4_coverage:r.checks.has('coverage'),f4_exhibit:r.package||r.disclosed,f4_disclose:r.disclosed,f4_statement:r.statement||r.attached,f4_attach:r.attached,f4_submit:r.stage>=4,f4_routing:plant176()?.routed,f4_diverter:plant176()?.diverted};if(done[p.id])return 'COMPLETE';}}
+ if(p.used)return 'COMPLETE';return selected?'AWAITING INPUT':'STANDBY';
+}
+function terminalStatusTexture250(key,state,blink,selected){
+ terminalStatusTexture250.cache??=new Map();const id=[key,state,blink,selected].join(':');if(terminalStatusTexture250.cache.has(id))return terminalStatusTexture250.cache.get(id);
+ const c=document.createElement('canvas');c.width=1024;c.height=160;const q=c.getContext('2d');q.fillStyle=selected?'#302510':state==='COMPLETE'?'#11291d':'#101d25';q.fillRect(0,0,1024,160);q.fillStyle=selected?'#ffe18a':state==='COMPLETE'?'#79da9b':'#8ba8b4';q.textAlign='center';q.font='bold 32px monospace';q.fillText(selected?'NEXT OBJECTIVE':'MISSION TERMINAL',512,45);q.font='bold 58px monospace';q.fillText(state+(state==='AWAITING INPUT'?(blink?' >_':' > '):''),512,118,990);const f=document.createElement('canvas');f.width=1024;f.height=160;const x=f.getContext('2d');x.translate(0,160);x.scale(1,-1);x.drawImage(c,0,0);const t=tex(f);terminalStatusTexture250.cache.set(id,t);return t;
+}
+function updateTerminals250(){
+ const target=terminalTarget250(),blink=Math.floor(performance.now()/550)%2===0;
+ for(const screen of objects){const s=screen.terminal250;if(!s)continue;const p=s.owner||items.find(i=>i.screens249?.includes(screen));if(!p)continue;
+  const selected=!!target&&Math.hypot(target[0]-p.x,target[1]-p.z)<2.5,state=terminalState250(p,selected);s.state=state;s.selected=selected;
+  screen.t=terminalDisplay251(p,s,screen,blink);screen.tint=[1,1,1,1];screen.em=.85;for(const lamp of s.lamps)lamp.em=selected?(blink?1:.45):state==='COMPLETE'?.3:.55;
+ }
+}
+const renderBefore250=render;render=()=>{updateTerminals250();return renderBefore250();};
+function terminalDisplay251(p,s,screen,blink){
+ const w=screen.sx<screen.sz?screen.sz:screen.sx,H=Math.max(320,Math.min(768,Math.round(1024*screen.sy/w))),state=s.state;
+ const title=p.accessTerminal249?p.key.toUpperCase()+' AUTHORIZATION':p.label||'OPERATIONS CONTROL';
+ const progress=activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
+ const id=JSON.stringify([activeLevel,title,s.key,state,s.selected,['AWAITING INPUT','PROCESSING'].includes(state)&&blink,H,progress]);terminalDisplay251.cache??=new Map();if(terminalDisplay251.cache.has(id))return terminalDisplay251.cache.get(id);
+ const c=document.createElement('canvas');c.width=1024;c.height=H;const q=c.getContext('2d'),col=terminalColors249[s.key],accent=`rgb(${col.slice(0,3).map(v=>Math.round(255*v)).join(',')})`,hot=s.selected?'#ffda78':accent;
+ const bg=q.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#101f2b');bg.addColorStop(1,'#030c13');q.fillStyle=bg;q.fillRect(0,0,1024,H);
+ q.fillStyle='#1b3544';q.fillRect(0,0,1024,42);q.fillStyle=accent;q.font='bold 25px monospace';q.fillText('MP/OS',22,29);q.fillStyle='#b4cbd6';q.font='19px monospace';q.fillText('SECURE WORKSTATION  //  FLOOR '+activeLevel,135,28);q.fillStyle='#7bc5a4';q.fillText('LINK ●',884,28);
+ q.fillStyle='#0c1c29';q.fillRect(0,44,1024,39);for(const [i,t]of ['CONTROL','NETWORK','EVENT LOG'].entries()){q.fillStyle=i===0?accent:'#6b899c';q.font='bold 19px monospace';q.fillText(t,24+i*185,70);}q.fillStyle=accent;q.fillRect(20,78,140,3);
+ q.fillStyle='#102330';q.fillRect(0,86,209,H-126);q.font='18px monospace';for(const [i,t]of ['01 / OVERVIEW','02 / AUTHORITY','03 / SERVICES','04 / DIAGNOSTICS'].entries()){q.fillStyle=i===1?accent:'#658498';q.fillText(t,15,120+i*34);}q.fillStyle='#7597aa';q.font='16px monospace';q.fillText('SESSION: LOCAL',15,H-62);
+ q.fillStyle=hot;q.font='bold 20px monospace';q.fillText(s.selected?'● CURRENT OBJECTIVE':state==='COMPLETE'?'✓ TRANSACTION COMPLETE':'LOCAL CONTROL SESSION',235,112);
+ const words=title.replaceAll(' / ',' · ').split(' '),lines=[];let line='';q.font='bold 26px monospace';for(const word of words){if(q.measureText(line+' '+word).width>755&&line){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);lines.slice(0,2).forEach((l,i)=>{q.fillStyle='#d1e6ec';q.fillText(l,235,149+i*30);});
+ const y=Math.max(210,H*.54);q.font='19px monospace';q.fillStyle='#759aaf';q.fillText('[OK] workstation authenticated',235,y);q.fillStyle=state==='SECURITY HOLD'?'#eea35e':state==='COMPLETE'?'#7cd4a0':accent;
+ const detail=state==='SECURITY HOLD'?'[HOLD] prerequisite authorization required':state==='PROCESSING'?'[RUN] authority transfer '+(progress===null?'in progress':progress+'%'):state==='COMPLETE'?'[OK] permissions committed to network':state==='STANDBY'?'[IDLE] awaiting mission assignment':'[READY] command available for execution';q.fillText(detail,235,y+29,765);
+ q.fillStyle='#061018';q.fillRect(226,H-86,782,42);q.fillStyle=hot;q.font='bold 23px monospace';const prompt=state==='AWAITING INPUT'?'> AWAITING INPUT'+(blink?' █':''):state==='SECURITY HOLD'?'> SECURITY INTERLOCK ACTIVE':state==='PROCESSING'?'> executing'+(blink?' █':''):state==='COMPLETE'?'> command completed':'> session idle';q.fillText(prompt,239,H-57,750);
+ q.fillStyle='#18303d';q.fillRect(0,H-37,1024,37);q.fillStyle=s.selected?'#ffda78':'#94b4c4';q.font='bold 19px monospace';q.fillText(state==='AWAITING INPUT'?'[ E ] EXECUTE COMMAND':state==='COMPLETE'?'AUTHORIZATION SAVED':'[ E ] INSPECT CONTROL',22,H-12);q.font='16px monospace';q.fillText('MP-NET / ENCRYPTED SESSION',680,H-12);
+ // Subtle phosphor lines keep the surface reading as an illuminated display.
+ q.fillStyle='rgba(0,0,0,.075)';for(let y=0;y<H;y+=4)q.fillRect(0,y,1024,1);
+ const f=document.createElement('canvas');f.width=1024;f.height=H;const x=f.getContext('2d');x.translate(0,H);x.scale(1,-1);x.drawImage(c,0,0);const t=tex(f);terminalDisplay251.cache.set(id,t);return t;
+}
+function livedIn252(){
+ const a=f5Assets207();
+ // Interrupted shifts: papers, mugs and personal storage around work surfaces.
+ for(const [x,z,y]of [[-10,-5,1.02],[-4,5,1.02],[24,10,1.02],[13,-27.7,2.74],[161,32.5,-2.88],[177,13.6,-2.87]]){
+  f5Mug210(x-.65,z+.1,y+.12);for(let n=0;n<3;n++){const o=f5Box207(x+.35+n*.13,y+.015+n*.006,z-.1+n*.08,.36,.009,.46,b1Assets().paper,[.85,.85,.78,1]);o.rot=n*.32-.2;}
+ }
+ for(const [x,z]of [[5,10],[23,-7],[138,12],[169,27],[151,-28]]){
+  const y=f5Floor207(x,z);f5Box207(x,y+.22,z,.65,.44,.40,T.metal,[.24,.30,.27,1]);f5Box207(x,y+.46,z,.17,.06,.07,T.metal,[.55,.57,.49,1]);
+ }
+ // Overturned chairs and a displaced keyboard: people left in a hurry.
+ for(const [x,z]of [[8,-6],[21,8],[140,9],[175,24]]){
+  const y=f5Floor207(x,z);f5Box207(x,y+.20,z,.70,.12,.65,T.metal,[.16,.23,.28,1]);f5Box207(x,y+.43,z+.32,.70,.58,.09,T.metal,[.18,.25,.28,1]);for(const d of [-.26,.26]){const o=f5Box207(x+d,y+.13,z-.38,.06,.06,.85,T.metal,[.32,.37,.39,1]);o.rot=.28;}
+ }
+ // Localized crossfire: scorched wall patches with clustered impact scars.
+ const scorch=tex(tc(128,(q,n)=>{q.fillStyle='#35424a';q.fillRect(0,0,n,n);const g=q.createRadialGradient(64,64,4,64,64,62);g.addColorStop(0,'#080c0e');g.addColorStop(.5,'#151d22');g.addColorStop(1,'#35424a');q.fillStyle=g;q.fillRect(0,0,n,n);}));
+ for(const [x,z,y]of [[9,-13.72,1.7],[24,13.72,1.9],[140,-9.74,-2.2],[177,15.72,-2.1],[155,-29.72,-2.3]]){
+  f5Box207(x,y,z,1.2,.9,.016,scorch,[.7,.75,.75,1]);for(let n=0;n<7;n++)f5Box207(x+Math.sin(n*3.7)*.43,y+Math.cos(n*2.3)*.32,z-.012,.055,.05,.025,a.plain,[.035,.045,.05,1]);
+ }
+ // Brass and fragments stay out of movement collision and clear door thresholds.
+ for(const [x,z]of [[8,-7],[22,7],[138,3],[172,11],[155,-27]]){const y=f5Floor207(x,z);for(let n=0;n<9;n++){const o=f5Box207(x+Math.sin(n*2.7)*.65,y+.025,z+Math.cos(n*4.1)*.6,.07,.035,.025,a.plain,[.58,.43,.19,1]);o.rot=n*.8;}}
+ for(const [x,z]of [[6,-8],[25,8],[140,4],[171,12]]){const y=f5Floor207(x,z);for(let n=0;n<4;n++)f5Box207(x+n*.22,y+.035,z+Math.sin(n)*.25,.16,.06,.11,T.metal,[.19,.23,.25,1]);}
+ // Floor scrape trails lead away from overturned furniture and improvised positions.
+ for(const [x,z]of [[8,-5],[21,7],[140,10],[175,23]]){const y=f5Floor207(x,z);for(const d of [-.22,.22]){const o=f5Box207(x+d,y+.012,z,.035,.012,1.4,a.plain,[.12,.17,.20,1]);o.rot=.2;}}
+}
+const buildBefore252=f5Build207;f5Build207=()=>{buildBefore252();f5.serverRestored252=false;livedIn252();
+ f5Box207(155,-3.45,-29.05,1.6,1.1,.65,T.metal,[.13,.20,.24,1]);const screen=f5Sign207(155,-2.5,-28.69,'BACKUP NETWORK / OFFLINE|LOCAL RECOVERY REQUIRED','h',1.4,.7);
+ f5Control207('server252',155,-27.8,'SERVER FARM / RESTORE BACKUP NETWORK',screen,-2.5);
+};
+const useBefore252=f5Use207;f5Use207=p=>{
+ if(p.id==='f5_authorization'&&!f5.serverRestored252){sTerminalDenied();hudToast('BACKUP NETWORK OFFLINE','Restore the server farm backup link before Planning can validate restricted authority.','standard',4);return;}
+ if(p.id==='f5_server252'){
+  if(!f5.issued){sTerminalDenied();hudToast('BLUE AUTHORITY REQUIRED','Obtain workshop movement authority first.','key',3);return;}
+  f5Wake207('server237');
+  if(f5.serverRestored252){hudToast('BACKUP NETWORK ONLINE','Planning authorization service is available.','standard',3);return;}
+  f5.serverRestored252=true;p.used=true;sTerminalAccess();p.label='SERVER FARM / BACKUP NETWORK ONLINE';hudToast('BACKUP NETWORK RESTORED','Restricted authority can now be validated at the Planning terminal.','standard',5);return;
+ }
+ const was=f5.issued,result=useBefore252(p);if(p.id==='f5_issue'&&!was&&f5.issued)hudToast('BLUE AUTHORITY ISSUED','Enter the server farm and restore the backup network before requesting Planning authority.','key',5);return result;
+};
+const targetBefore252=f5Target207;f5Target207=()=>f5.issued&&!f5.serverRestored252?[155,-27.8]:targetBefore252();
+const objectiveBefore252=f5Objective207;f5Objective207=()=>f5.issued&&!f5.serverRestored252?(f5Alive207('server237')?'SERVER FARM / SECURE RACK AISLES, THEN RESTORE BACKUP NETWORK':'SERVER FARM / RESTORE BACKUP NETWORK'):objectiveBefore252();
+const stateBefore252=terminalState250;terminalState250=(p,selected)=>p.id==='f5_server252'?(f5.serverRestored252?'COMPLETE':!f5.issued?'SECURITY HOLD':selected?'AWAITING INPUT':'STANDBY'):stateBefore252(p,selected);
+function doorReaderTexture253(key,state){
+ doorReaderTexture253.cache??=new Map();const id=key+state;if(doorReaderTexture253.cache.has(id))return doorReaderTexture253.cache.get(id);const c=document.createElement('canvas');c.width=256;c.height=320;const q=c.getContext('2d'),color=terminalColors249[key],fg='rgb('+color.slice(0,3).map(v=>Math.round(255*(.25+.75*v))).join(',')+')';q.fillStyle='#06121b';q.fillRect(0,0,256,320);q.strokeStyle=fg;q.lineWidth=7;q.strokeRect(5,5,246,310);q.fillStyle=fg;q.textAlign='center';q.font='bold 42px monospace';q.fillText(key.toUpperCase(),128,68,234);q.fillRect(30,91,196,4);q.font='bold 30px monospace';state.split(' ').forEach((t,i)=>q.fillText(t,128,169+i*44,238));q.font='18px monospace';q.fillText('SECURE ACCESS',128,293);const f=document.createElement('canvas');f.width=256;f.height=320;const x=f.getContext('2d');x.translate(0,320);x.scale(1,-1);x.drawImage(c,0,0);const t=tex(f);doorReaderTexture253.cache.set(id,t);return t;
+}
+// Access identity belongs to the doorway, independent of the moving leaf.
+function accessColor253(d){return d.accessColor253||d.key||(activeLevel===5?({planning:'blue',serverIn237:'blue',serverOut237:'blue',serviceEast:'red',serviceWest:'red',restricted:'red',controlEntry:'red'})[d.f5id]:null);}
+function hasAccess253(key){return key==='blue'?blue:key==='red'?red:key==='green'?!!f3?.green:key==='gold'?activeLevel===4?!!f4?.gold:!!b1State?.gold:false;}
+function decorateDoors253(){for(const d of doors){const key=accessColor253(d);if(!terminalColors249[key]||d.decorated253)continue;d.accessColor253=key;d.decorated253=true;const col=terminalColors249[key],v=!!d.rot,w=d.openingWidth||(v?d.sz:d.sx),h=d.sy,parts=[];
+ const add=(u,y,n,a,b,c,t=T.light,tint=col,em=.6)=>{const o=terminalPart249(d.x+(v?n:u),y,d.z+(v?u:n),v?c:a,b,v?a:c,t,tint,em);parts.push(o);return o;};
+ for(const n of [-1,1]){for(const side of [-1,1])add(side*(w/2+.065),d.y,n*.20,.11,h*.93,.045);
+ add(0,d.y+h/2+.04,n*.20,w+.14,.075,.04);
+ const side=d.readerSide??1;add(side*(w/2+.32),d.y,n*.23,.48,.72,.10,T.metal,[.09,.15,.2,1],0);
+ const panel=add(side*(w/2+.32),d.y,n*.29,.40,.62,.018,T.screen,[1,1,1,1],.8);(d.readers253??=[]).push(panel);
+ }d.parts253=parts;}}
+function updateDoors253(){decorateDoors253();for(const d of doors){if(!d.readers253)continue;const has=hasAccess253(d.accessColor253),state=d.scriptLocked?'SYSTEM HOLD':has?'ACCESS GRANTED':'ACCESS REQUIRED',id=d.accessColor253+state;if(d.lastReader253===id)continue;d.lastReader253=id;const col=terminalColors249[d.accessColor253],fg='#'+col.slice(0,3).map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('');const t=doorReaderTexture253(d.accessColor253,state);for(const o of d.readers253)o.t=t;}}
+const objectiveBefore253=f5Objective207;f5Objective207=()=>{
+ if(f5.departing)return 'DESCENDING / LOWER OPERATIONS';if(f5.overrideReady)return 'RETURN TO ENTRANCE ELEVATOR / DESCEND TO FLOOR 6';if(f5.overrideStarted)return 'CONTROL / AUTHORITY TRANSFER IN PROGRESS';if(f5.reported)return 'CONTROL / START DESCENT OVERRIDE';if(f5.authority)return 'WAR ROOM / REPORT RESTRICTED AUTHORITY';if(f5.issued&&!f5.serverRestored252)return 'SERVER FARM / RESTORE BACKUP NETWORK';if(f5.issued)return 'PLANNING / OBTAIN RESTRICTED AUTHORITY';if(f5.field)return 'WORKSHOP / OBTAIN BLUE MOVEMENT AUTHORITY';if(f5.authorized)return 'FIELD STATION / ESTABLISH LINK';if(!f5.communications)return 'COMMUNICATIONS / RESTORE OPERATIONS NET';return 'WAR ROOM / AUTHORIZE GEOLOGICAL ACCESS';};
+const targetBefore253=f5Target207;f5Target207=()=>f5.overrideReady?[f5.controls.lift.x,f5.controls.lift.z]:targetBefore253();
+const buildBefore253=f5Build207;f5Build207=()=>{buildBefore253();f5.controls.lift.label='ENTRANCE ELEVATOR / RELEASE REQUIRED';f5.controls.descent.label='RESERVE LIFT / OUT OF SERVICE';f5.controls.descent.screen.t=f5Label207('RESERVE LIFT|OUT OF SERVICE');};
+const useBefore253=f5Use207;f5Use207=p=>{
+ if(p.id==='f5_descent'){hudToast('RESERVE LIFT OFFLINE','Use the entrance elevator after Control releases it.','standard',3);return;}
+ if(p.id==='f5_lift'){
+  if(!f5.overrideReady){hudToast('ELEVATOR RELEASE REQUIRED','Restore the backup network, report authority, then authorize descent at Control.','standard',4);return;}
+  if(!(player.x>-31&&player.x< -25&&Math.abs(player.z)<2.5)){hudToast('ENTER THE ELEVATOR','Operate the entrance control from inside the cabin.','standard',3);return;}
+  if(f5.departing)return;f5.departing=true;f5.departure253=true;f5.exitTime=0;cancelC8Burst();for(const k in keys)keys[k]=false;sEnvSwitch();return;
+ }
+ return useBefore253(p);
+};
+const updateBefore253=update;update=dt=>{
+ if(activeLevel===5&&f5?.departure253&&!uiPaused&&!missionDone){f5.exitTime+=dt;const a=f5.lift,v=Math.max(0,1-f5.exitTime/.8);for(const o of a.doors)o.z=a.originZ+o.arrivalSide*(a.closed+(a.opened-a.closed)*v);a.display.t=f5Label207('06|DESCENDING');b1Fade(Math.max(0,Math.min(1,(f5.exitTime-.8)/.8)));if(f5.exitTime>=3.2)f5Complete209();return;}
+ updateBefore253(dt);
+ if(activeLevel===5&&f5?.overrideReady&&!f5.releaseShown253){f5.releaseShown253=true;f5.controls.lift.label='ENTRANCE ELEVATOR / DESCEND TO FLOOR 6';f5.lift.face.t=f5Label207('06|DESCENT AUTHORIZED');f5.lift.display.t=f5Label207('06|RETURN TO CAR');f5.controls.descent.screen.t=f5Label207('RESERVE LIFT|OUT OF SERVICE');}
+};
+const renderBefore253=render;render=()=>{updateDoors253();return renderBefore253();};
+// The former reserve passage now offers a useful resupply stop on the return route.
+const buildBefore254=f5Build207;f5Build207=()=>{buildBefore254();
+ const a=f5Assets207();for(const r of F5_ROOMS207)if(r[0]==='Return passage')r[0]='Emergency stores / staff return';
+ // A shallow issue shelf leaves the full inside corner and walking lane clear.
+ f5Box207(-9.46,1.05,13.4,.55,2.1,2.7,T.metal,[.18,.25,.28,1],true);
+ for(const y of [.36,1.03,1.70])f5Box207(-9.12,y,13.4,.65,.07,2.8,T.metal,[.34,.41,.43,1]);
+ for(const z of [12.65,13.45,14.15])f5Box207(-9.08,.66,z,.43,.48,.55,T.crate,[.42,.45,.31,1]);
+ f5Sign207(-8.9,2.34,13.4,'EMERGENCY ISSUE|RETURNING PERSONNEL / RESERVE STOCK','v',2.7,.58);
+ // First-aid cabinet sits at the elbow; it is equipment, not another mission screen.
+ f5Box207(-6.92,1.55,17.53,1.0,1.18,.32,T.metal,[.72,.76,.72,1],true);
+ f5Box207(-6.92,1.55,17.35,.20,.72,.04,T.light,[.22,.85,.46,1],false,.55);
+ f5Box207(-6.92,1.55,17.32,.65,.20,.04,T.light,[.22,.85,.46,1],false,.55);
+ f5Sign207(-6.92,2.42,17.5,'FIRST AID','h',1.7,.36);
+ // A bench, used mug and open paperwork explain its everyday staff use.
+ f5Box207(1,.45,17.42,3.0,.16,.66,T.metal,[.25,.31,.33,1],true);
+ for(const x of [-.1,2.1])f5Box207(x,.20,17.42,.10,.40,.48,T.metal,[.17,.23,.25,1],true);
+ f5Mug210(1.95,17.35,.66);f5Papers209(.35,17.40,.55,.45,.32);
+ f5Sign207(.8,2.25,17.73,'STAFF RETURN / EMERGENCY STORES|ENTRANCE ELEVATOR VIA DISPATCH','h',5.2,.62);
+ f5Sign207(-9.78,2.3,10.2,'DISPATCH / ELEVATOR RETURN','v',3.0,.38);
+ f5Sign207(6,3.45,14.22,'STAFF RETURN / RESUPPLY','h',3.2,.44);
+ f5Light207(-8,13,3.25,1.1);f5Light207(1,16,3.25,1.1);
+ for(const [type,x,z]of [['health_large',-7.0,16.7],['b1_armour',-8.55,14.25],['ammo_smg',-8.55,12.55],['ammo_lidar',-1.8,16.95]])addGameplayPickup(type,x,z,{authored:true,tag:'F5_RETURN_STORES_'+type});
+ f5.gates.dispatchReturn.label='STAFF RETURN / DISPATCH AND ENTRANCE ELEVATOR';f5.gates.warReturn.label='EMERGENCY STORES / STAFF RETURN';
+};
 })();
 
 
