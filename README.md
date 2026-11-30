@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V254: Emergency Stores Passage](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_254_EMERGENCY_STORES_PASSAGE.html)
+[Download the latest build — V255: Operations Clarity and Visibility](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_255_OPERATIONS_CLARITY_AND_VISIBILITY.html)
 
 Download the HTML file and open it in your browser to play.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play.
 
 | Version | Build |
 | --- | --- |
+| V255 | [Operations Clarity and Visibility](MP_SHOOT_V14_6B_255_OPERATIONS_CLARITY_AND_VISIBILITY.html) |
 | V254 | [Emergency Stores Passage](MP_SHOOT_V14_6B_254_EMERGENCY_STORES_PASSAGE.html) |
 | V253 | [Access and Objective Freedom](MP_SHOOT_V14_6B_253_ACCESS_AND_OBJECTIVE_FREEDOM.html) |
 | V252 | [Occupied Operations](MP_SHOOT_V14_6B_252_OCCUPIED_OPERATIONS.html) |
 | V251 | [Integrated Terminal Interface](MP_SHOOT_V14_6B_251_INTEGRATED_TERMINAL_INTERFACE.html) |
-| V250 | [Terminal Readability](MP_SHOOT_V14_6B_250_TERMINAL_READABILITY.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
