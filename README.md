@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V256: Lower Operations / Generator Blackout](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_256_LOWER_OPERATIONS_GENERATOR_BLACKOUT.html)
+[Download the latest build — V257: Biological Cavern / Brood Breach](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_257_BIOLOGICAL_CAVERN_BROOD_BREACH.html)
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 6 · Lower Operations. Campaign continuation from Floor 5 is also supported.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play. For the new first-pl
 
 | Version | Build |
 | --- | --- |
+| V257 | [Biological Cavern / Brood Breach](MP_SHOOT_V14_6B_257_BIOLOGICAL_CAVERN_BROOD_BREACH.html) |
 | V256 | [Lower Operations / Generator Blackout](MP_SHOOT_V14_6B_256_LOWER_OPERATIONS_GENERATOR_BLACKOUT.html) |
 | V255 | [Operations Clarity and Visibility](MP_SHOOT_V14_6B_255_OPERATIONS_CLARITY_AND_VISIBILITY.html) |
 | V254 | [Emergency Stores Passage](MP_SHOOT_V14_6B_254_EMERGENCY_STORES_PASSAGE.html) |
 | V253 | [Access and Objective Freedom](MP_SHOOT_V14_6B_253_ACCESS_AND_OBJECTIVE_FREEDOM.html) |
-| V252 | [Occupied Operations](MP_SHOOT_V14_6B_252_OCCUPIED_OPERATIONS.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
