@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V263: Expanded Combat Ranges](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_263_EXPANDED_COMBAT_RANGES.html)
+[Download the latest build — V264: Cavern Structures / Organic Growth](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_264_CAVERN_STRUCTURES_ORGANIC_GROWTH.html)
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 6 · Lower Operations. Campaign continuation from Floor 5 is also supported.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play. For the new first-pl
 
 | Version | Build |
 | --- | --- |
+| V264 | [Cavern Structures / Organic Growth](MP_SHOOT_V14_6B_264_CAVERN_STRUCTURES_ORGANIC_GROWTH.html) |
 | V263 | [Expanded Combat Ranges](MP_SHOOT_V14_6B_263_EXPANDED_COMBAT_RANGES.html) |
 | V262 | [Cavern Flow / Elevated Combat](MP_SHOOT_V14_6B_262_CAVERN_FLOW_ELEVATED_COMBAT.html) |
 | V261 | [Volcanic Cavern / Operations Annex](MP_SHOOT_V14_6B_261_VOLCANIC_CAVERN_OPERATIONS_ANNEX.html) |
 | V260 | [Crawler Agility / Blackout Sequence](MP_SHOOT_V14_6B_260_CRAWLER_AGILITY_BLACKOUT_SEQUENCE.html) |
-| V259 | [Excavation Lighting / Reveal Timing](MP_SHOOT_V14_6B_259_EXCAVATION_LIGHTING_REVEAL_TIMING.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
