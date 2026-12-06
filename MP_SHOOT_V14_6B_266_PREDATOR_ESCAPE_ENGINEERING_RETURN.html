@@ -16324,8 +16324,8 @@ function f6Infection266(x,y,z,nx,nz,size=1){const v=[],roots=[],p=(u,h,d)=>[x+nz
  const o=f6Mesh257(v,f6Tissue264(),[.90,.72,.60,1],.40);o.fp112Material=8;o.f5Moving=true;f6.growth264.push({o,base:new Float32Array(o.mesh.data),center:[x,y,z]});f6Mesh257(roots,f6CaveAssets257().flesh,[.65,.34,.29,1],.20);}
 function f6LostStaff266(x,z,angle=0){const e=spawn('shooter',x,z);Object.assign(e,{alive:false,hp:0,y:groundHeight(x,z)+1.08,deathTime:performance.now()-4000,state:'dead',facing:angle,f6Staff266:true});f6Stain265(x,z,1.5);return e;}
 function f6Purpose266(){const a=f6Assets256(),art=f6Art265();
- 
- 
+
+
  f6Sign256(110,3.6,16.20,'ENGINEERING OPERATIONS ANNEX|WORK ORDERS / DISPATCH / ACCESS CONTROL','h',12,.7);
  f6Readable266('radio',29,30.3,1.2,'RADIO WORKSHOP / REPAIR LOG','Duty radios and spare batteries were repaired, tested and charged here. The last entry reports staff falling back from the excavation; the evacuation channel then went silent.');
  f6Readable266('geology',130,18.6,1.4,'GEOLOGICAL WATCH / ENTRY LOG','This watch monitored rock stability and heat below the excavation, and issued safe-entry permits. Three instability warnings were acknowledged. The work order remained open.');
