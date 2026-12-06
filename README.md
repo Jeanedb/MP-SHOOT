@@ -2,7 +2,7 @@
 
 A military police FPS.
 
-[Download the latest build — V265: Lower Operations / Environmental Detail](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_265_LOWER_OPERATIONS_ENVIRONMENTAL_DETAIL.html)
+[Download the latest build — V266: Predator Escape / Engineering Return](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_266_PREDATOR_ESCAPE_ENGINEERING_RETURN.html)
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 6 · Lower Operations. Campaign continuation from Floor 5 is also supported.
 
@@ -10,11 +10,11 @@ Download the HTML file and open it in your browser to play. For the new first-pl
 
 | Version | Build |
 | --- | --- |
+| V266 | [Predator Escape / Engineering Return](MP_SHOOT_V14_6B_266_PREDATOR_ESCAPE_ENGINEERING_RETURN.html) |
 | V265 | [Lower Operations / Environmental Detail](MP_SHOOT_V14_6B_265_LOWER_OPERATIONS_ENVIRONMENTAL_DETAIL.html) |
 | V264 | [Cavern Structures / Organic Growth](MP_SHOOT_V14_6B_264_CAVERN_STRUCTURES_ORGANIC_GROWTH.html) |
 | V263 | [Expanded Combat Ranges](MP_SHOOT_V14_6B_263_EXPANDED_COMBAT_RANGES.html) |
 | V262 | [Cavern Flow / Elevated Combat](MP_SHOOT_V14_6B_262_CAVERN_FLOW_ELEVATED_COMBAT.html) |
-| V261 | [Volcanic Cavern / Operations Annex](MP_SHOOT_V14_6B_261_VOLCANIC_CAVERN_OPERATIONS_ANNEX.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
