@@ -1,0 +1,226 @@
+{
+  "baseline": "V267",
+  "build": "V268",
+  "conditions": "One 40-s simulated stationary-target trial per phase; target at (184,24), inflated health to measure pressure, no player firing; live AI/collision in headless Chromium, 25ms steps. Not a human difficulty evaluation.",
+  "baselineTrials": [
+    {
+      "phase": 1,
+      "attacks": 5,
+      "slams": 0,
+      "melee": 0,
+      "groundSeconds": 8.92500000000006,
+      "idleSeconds": 15.525000000000153,
+      "relocateSeconds": 15.95000000000016,
+      "detailAttacks": 0,
+      "details": 0,
+      "firstAttack": 4.525,
+      "maxAttackGap": 8.475000000000001,
+      "firstDetailAttack": null,
+      "damageTaken": 55,
+      "modes": {
+        "stalk": 5.525000000000011,
+        "relocate": 15.95000000000016,
+        "recover": 10.000000000000075,
+        "tell": 4.4999999999999964,
+        "pounce": 4.02499999999999
+      }
+    },
+    {
+      "phase": 2,
+      "attacks": 5,
+      "slams": 0,
+      "melee": 0,
+      "groundSeconds": 8.525000000000054,
+      "idleSeconds": 15.525000000000153,
+      "relocateSeconds": 15.95000000000016,
+      "detailAttacks": 9,
+      "details": 2,
+      "firstAttack": 4.925000000000001,
+      "maxAttackGap": 8.475000000000001,
+      "firstDetailAttack": 3.1750000000000003,
+      "damageTaken": 154,
+      "modes": {
+        "recover": 10.800000000000086,
+        "stalk": 4.725,
+        "relocate": 15.95000000000016,
+        "tell": 4.4999999999999964,
+        "pounce": 4.02499999999999
+      }
+    },
+    {
+      "phase": 3,
+      "attacks": 11,
+      "slams": 0,
+      "melee": 0,
+      "groundSeconds": 35.99999999999903,
+      "idleSeconds": 24.049999999999702,
+      "relocateSeconds": 2.024999999999997,
+      "detailAttacks": 7,
+      "details": 4,
+      "firstAttack": 5.6000000000000005,
+      "maxAttackGap": 5.6000000000000005,
+      "firstDetailAttack": 3.1750000000000003,
+      "damageTaken": 220,
+      "modes": {
+        "recover": 15.35000000000015,
+        "stalk": 8.700000000000056,
+        "relocate": 2.024999999999997,
+        "tell": 10.050000000000075,
+        "pounce": 3.8749999999999902
+      }
+    }
+  ],
+  "revisedTrials": [
+    {
+      "phase": 1,
+      "attacks": 16,
+      "slams": 3,
+      "melee": 10,
+      "groundSeconds": 24.79999999999966,
+      "idleSeconds": 11.07500000000009,
+      "relocateSeconds": 6.87500000000003,
+      "detailAttacks": 0,
+      "details": 0,
+      "firstAttack": 1.075,
+      "maxAttackGap": 3.700000000000003,
+      "firstDetailAttack": null,
+      "damageTaken": 162,
+      "modes": {
+        "hunt": 1.8249999999999975,
+        "tell": 15.025000000000146,
+        "slam": 1.424999999999999,
+        "recover": 11.07500000000009,
+        "melee": 1.7499999999999978,
+        "relocate": 6.87500000000003,
+        "pounce": 2.024999999999997
+      }
+    },
+    {
+      "phase": 2,
+      "attacks": 14,
+      "slams": 4,
+      "melee": 8,
+      "groundSeconds": 21.349999999999856,
+      "idleSeconds": 9.800000000000072,
+      "relocateSeconds": 10.000000000000075,
+      "detailAttacks": 43,
+      "details": 2,
+      "firstAttack": 1.075,
+      "maxAttackGap": 4.625000000000002,
+      "firstDetailAttack": 1.25,
+      "damageTaken": 375,
+      "modes": {
+        "hunt": 2.3499999999999956,
+        "tell": 13.20000000000012,
+        "slam": 1.8999999999999972,
+        "recover": 9.800000000000072,
+        "relocate": 10.000000000000075,
+        "pounce": 1.3499999999999992,
+        "melee": 1.399999999999999
+      }
+    },
+    {
+      "phase": 3,
+      "attacks": 19,
+      "slams": 1,
+      "melee": 18,
+      "groundSeconds": 38.474999999998886,
+      "idleSeconds": 14.725000000000142,
+      "relocateSeconds": 0,
+      "detailAttacks": 48,
+      "details": 4,
+      "firstAttack": 1.075,
+      "maxAttackGap": 2.4499999999999993,
+      "firstDetailAttack": 1.25,
+      "damageTaken": 387,
+      "modes": {
+        "hunt": 2.6499999999999946,
+        "tell": 18.99999999999999,
+        "slam": 0.47500000000000014,
+        "recover": 14.725000000000142,
+        "melee": 3.149999999999993
+      }
+    }
+  ],
+  "scriptedCombatTrials": [
+    {
+      "mode": "boss_focus",
+      "seconds": 22.17499999999981,
+      "won": true,
+      "hp": 100,
+      "armor": 50,
+      "rounds": 115,
+      "reloads": 3,
+      "remainingAmmo": 95,
+      "assaultSurvivors": 3,
+      "position": [
+        164.9699403587569,
+        32.6232809129584
+      ]
+    },
+    {
+      "mode": "detail_focus",
+      "seconds": 27.399999999999512,
+      "won": true,
+      "hp": 100,
+      "armor": 50,
+      "rounds": 141,
+      "reloads": 4,
+      "remainingAmmo": 69,
+      "assaultSurvivors": 0,
+      "position": [
+        182.4759727963357,
+        19.456313722085497
+      ]
+    },
+    {
+      "mode": "limited_ammo",
+      "seconds": 22.2999999999998,
+      "won": true,
+      "hp": 100,
+      "armor": 25,
+      "rounds": 110,
+      "reloads": 4,
+      "remainingAmmo": 55,
+      "assaultSurvivors": 3,
+      "position": [
+        162.9019210757854,
+        6.802655980313366
+      ]
+    }
+  ],
+  "performanceSample": {
+    "meanUpdateMs": 2.1287499999813737,
+    "p95UpdateMs": 2.600000001490116,
+    "maxParticles": 23,
+    "maxAssault": 4,
+    "pods": 4,
+    "gl": 0,
+    "meshes": 332,
+    "objects": 2216
+  },
+  "fileBytes": {
+    "V267": 49310175,
+    "V268": 49332205,
+    "delta": 22030
+  },
+  "sha256": "9dc3177b820aff39febd16a3ebe6aecb766101e14eb6ca53aee543b800be0d40",
+  "checkpoints": [
+    {
+      "stage": "stage1-ai.html",
+      "commit": "1b569b6176f22c44915ca3a82fceaee10bf21847"
+    },
+    {
+      "stage": "stage2-architecture.html",
+      "commit": "393d282f17501b3f1627c62990e1509ddf4b2c23"
+    },
+    {
+      "stage": "stage3-coordination.html",
+      "commit": "74bd2fbd3e2406b771f63291966ff61eda6a3c00"
+    },
+    {
+      "stage": "stage4-presentation.html",
+      "commit": "2a785f2eccda8a053290701ddeff9baa2188d454"
+    }
+  ]
+}
