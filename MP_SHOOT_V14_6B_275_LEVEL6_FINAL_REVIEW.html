@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.270 Exit Release / Paper Readability</title>
+  <title>MP SHOOT — V14.6B.275 Level 6 Final Review</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -310,7 +310,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.270 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.275 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -410,7 +410,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.270 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.275 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -8318,7 +8318,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.270 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.275 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -15872,7 +15872,7 @@ function startLevel6(entry=null,developer=true){
  boss=null;bossStarted=bossShield=missionDone=false;bossRelays=[];blue=red=false;score=kills=ndiFound=secretsFound=0;for(const k in missionFlow)delete missionFlow[k];for(const k in activeEffects)activeEffects[k]=0;for(const k in keys)keys[k]=false;beginArrivals192();arrivals192.building=false;
  cancelC8Burst();c6Held=lidarHeld=chainsawHeld=adsHeld=false;adsAmount=0;reload=smgReload=c6Reload=cgReload=lidarReload=cewReload=0;stopShotgunReload();fireCooldown=weaponKick=muzzle=hitMark=damageFlash=bossPhaseFlash=0;smgSpread=c6Heat=c6Spread=0;lidarCharge=0;
  applyB1Inventory(f6Entry256,true);if(developer&&document.getElementById('devLoadoutToggle')?.checked){ownedWeapons=new Set(DETACHMENT_WEAPONS);hp=100;armor=70;smgReserve=240;shotgunReserve=36;lidarCell=100;lidarReserve=150;cgReserve=3;c6Ammo=100;c6Reserve=200;}
- f6Build256();makeFurnitureCollision();navigationBounds={minX:-16,maxX:196,minZ:-28,maxZ:108};Object.assign(player,{x:-10,z:0,y:1.84,yaw:Math.PI/2,pitch:0});bob=0;updateMissionFlow=f6Flow256;maybeBoss=()=>{};
+ f6Build256();makeFurnitureCollision();navigationBounds={minX:-16,maxX:196,minZ:-60,maxZ:108};Object.assign(player,{x:-10,z:0,y:1.84,yaw:Math.PI/2,pitch:0});bob=0;updateMissionFlow=f6Flow256;maybeBoss=()=>{};
  document.body.classList.remove('floorplanReview');fpMapOpen=false;for(const id of ['fpFullMap','f3FullMap','f4FullMap','f5FullMap207','f6Map256','overlay','pauseScreen','failureScreen','complete']){const e=document.getElementById(id);if(e)e.style.display='none';}mainMenu.style.display='none';document.querySelectorAll('.subScreen').forEach(e=>e.style.display='none');gameHud.style.display='block';uiGameStarted=true;failureRestartBtnEl.textContent='RESTART FLOOR 6';uiPaused=false;simulationRemainder=0;last=performance.now();b1Fade(0);audio();syncTitleMusic();canvas.requestPointerLock();recordEntry191();updatePresentationHud();drawMap();
 }
 const groundBefore256=groundHeight;groundHeight=(x,z)=>activeLevel===6?f6Floor261(x,z):groundBefore256(x,z);
@@ -15994,7 +15994,7 @@ function f6BroodStep257(e,dt){const b=e.f6brood257,c=e.crawler226;b.age+=dt;c.ag
  const ny=e.y+Math.max(-2.4*dt,Math.min(2.4*dt,ty-e.y));if(lineClear3D(e.x,e.y,e.z,nx,ny,nz)&&!blocked(nx,nz,.24)&&f6Room256(nx,nz)){e.x=nx;e.z=nz;e.y=ny;}else {if(lineClear3D(e.x,e.y,e.z,e.x,ny,e.z))e.y=ny;if(!(closed&&behind))enemyDirectMove(e,tx,tz,dt);}
  const actualWall=b.lane===0?(e.z>91?.8:6.75):(e.z>91?19.2:11.25);if(surface&&(surface.type==='ceiling'?Math.abs(e.y-ty)>.16:Math.abs(e.x-actualWall)>.2))surface=null;c.surface=surface;c.phase=surface?'perch':'ground';e.facing=Math.atan2(player.x-e.x,-(player.z-e.z));e.combatState='engage';
 }
-function f6LightMap256(){if(!f6)return;const N=256,b=[-20,-30,220,144];for(const t of f6.lightTextures257||[])if(t!==fp115LightTexture)gl.deleteTexture(t);if(fp115LightTexture)gl.deleteTexture(fp115LightTexture);f6.lightTextures257=[];
+function f6LightMap256(){if(!f6)return;const N=256,b=[-20,-62,220,176];for(const t of f6.lightTextures257||[])if(t!==fp115LightTexture)gl.deleteTexture(t);if(fp115LightTexture)gl.deleteTexture(fp115LightTexture);f6.lightTextures257=[];
  for(let state=0;state<4;state++){const px=new Uint8Array(N*N*4),gain=[.22,.6,1,.42][state];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=b[0]+(i+.5)*b[2]/N,z=b[1]+(j+.5)*b[3]/N,r=f6Room256(x,z),cave=r&&f6CaveRoom257(r);let v=r?(cave?.21*gain:.25):(x>59&&x<169&&z>-3&&z<91?.18:.05);if(r?.[0]==='Forward refuge')v=.38;if(state===3&&r)v=cave?.11:.075;for(const l of f6.lamps){if(l.failed257)continue;const rad=l.worklight258?7:9,d=((x-l.x)**2+(z-l.z)**2)/(rad*rad);if(d<1)v+=(state===3?(l.worklight258?.48:l.emergency258?.23:l.cave257&&l.flicker257?.055:.0):l.cave257?.38*gain:.25)*(1-d)**2;}let R=v,G=v*.98,B=v*.87;if(x>18&&z<88){R=v*.89;G=v*.98;B=v*1.04;for(const p of f6.lightPools265||[]){const d=((x-p.x)**2+(z-p.z)**2)/(p.r*p.r);if(d<1){const g=p.g*(1-d)**2*(state===3?.06:state===0?.25:state===1?.7:1);R+=p.c[0]*g;G+=p.c[1]*g;B+=p.c[2]*g;}}}const k=(j*N+i)*4;px[k]=Math.min(240,R*255);px[k+1]=Math.min(240,G*255);px[k+2]=Math.min(240,B*255);px[k+3]=255;}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);f6.lightTextures257.push(t);}fp115LightTexture=f6.lightTextures257[f6.outage258&&!f6.power?3:2];fp115Stats={floor:6,bounds:b,fixtures:f6.lamps.length};}
 function f6Flicker257(){const t=f6.clock,emergency=f6.outage258&&!f6.power,restore=(f6.revealed&&f6.revealAge257<1.1)||(f6.quiet259>.35),state=emergency?3:restore?(Math.floor(t*13)%3):Math.sin(t*3.1)>.96?1:2;if(f6.lightTextures257)fp115LightTexture=f6.lightTextures257[state];for(const [i,l]of f6.lamps.entries()){const blink=l.flicker257&&(Math.sin(t*17+i)*Math.sin(t*7+i)>.35),on=!l.failed257&&!blink&&state!==0&&(!emergency||l.emergency258||l.flicker257&&Math.sin(t*2.5+i)>.7);l.o.em=on?(l.emergency258?.65:.85):.01;l.o.tint=on?(l.emergency258?[.35,.62,.67,1]:[.79,.85,.82,1]):[.09,.12,.13,1];}}
 
@@ -16126,7 +16126,7 @@ function f6Boundary261(axis,p,a,b,r){const kind=r[7];if(!kind){f6Wall256(axis,p,
 function f6Foundation261(out,x,z,rx,rz,top,slope=false){const v=[];f5Growth231(v,x,(top-20)/2,z,rx,(top+20)/2,rz);for(let i=0;i<v.length;i+=8){const cap=slope?-4*Math.max(0,Math.min(1,(v[i]-68)/22)):f6Room256(v[i],v[i+2])?Math.min(top,f6Floor261(v[i],v[i+2])):top;v[i+1]=Math.min(cap-.12,v[i+1]);}out.push(...v);}
 function f6Cavern261(){const c=f6CaveAssets257(),a=f6Assets256(),rock=[],floor=[];
  const wall=(axis,p,a,b,portal=false)=>{for(let q=a;q<b;q+=6){const end=Math.min(b,q+6),j=.45*Math.sin(q*.43),pt=(s,y)=>axis==='v'?[p+j,y,s]:[s,y,p+j],normal=axis==='v'?[p<100?1:-1,0,0]:[0,0,p<40?1:-1];if(portal){f5Quad207(rock,pt(q,-20),pt(end,-20),pt(end,-.15),pt(q,-.15),normal);f5Quad207(rock,pt(q,8),pt(end,8),pt(end,15),pt(q,15),normal);}else f5Quad207(rock,pt(q,-20),pt(end,-20),pt(end,15),pt(q,15),normal);}};
- wall('v',60,-4,8,true);wall('v',60,8,24,true);wall('v',60,24,90);wall('v',168,-2,40,true);wall('v',168,40,90);wall('h',-2,60,98);wall('h',-2,98,122,true);wall('h',-2,122,166);wall('h',-2,166,168,true);wall('h',90,60,168);
+ wall('v',60,-4,8,true);wall('v',60,8,24,true);wall('v',60,24,90);wall('v',168,-2,40,true);wall('v',168,40,90);wall('h',-2,60,68,true);wall('h',-2,68,98);wall('h',-2,98,122,true);wall('h',-2,122,124);wall('h',-2,124,132,true);wall('h',-2,132,166);wall('h',-2,166,168,true);wall('h',90,60,168);
  for(let x=60;x<168;x+=9)for(let z=-2;z<90;z+=8){const X=Math.min(168,x+9),Z=Math.min(90,z+8),h=14+.7*Math.sin(x*.21+z*.12);f5Quad207(rock,[x,h,z],[X,h+.3,z],[X,h+.3,Z],[x,h,Z],[0,-1,0]);f5Quad207(floor,[x,-20,z],[X,-20,z],[X,-20,Z],[x,-20,Z],[0,1,0]);}
  f6Mesh257(rock,c.rock,[.61,.64,.61,1]);f6Mesh257(floor,c.gravel,[.40,.35,.30,1],.07);
  f6River262();
@@ -16140,7 +16140,7 @@ const buildBefore261=f6Build256;f6Build256=()=>{buildBefore261();const a=f6Asset
  f6Window261('v',158,0,16,0,6.5);
  f6Sign256(17.82,3.72,12,'LOWER OPERATIONS|AUXILIARY POWER REQUIRED','v',4,.60);
  f6Sign256(35,3.70,23.82,'RADIO EQUIPMENT WORKSHOP','h',5,.5);f6Sign256(119.82,3.70,23,'GEOLOGICAL MONITORING','v',5,.5);f6Sign256(148,3.70,16.18,'POLICE OPERATIONS WO / OFFICE','h',5,.5);
- f6Sign256(60,3.5,8.18,'CAVERN TRANSIT|PUMPS → LOWER CROSSING → ANNEX','h',8,.7);f6Sign256(90.2,-1.4,36,'PUMP STATION →|FOLLOW LOWER SHELF','v',5,.65);
+ f6Sign256(60,3.85,8.18,'CAVERN TRANSIT|PUMPS → LOWER CROSSING → ANNEX','h',8,.7);f6Sign256(90.2,-1.4,36,'PUMP STATION →|FOLLOW LOWER SHELF','v',5,.65);
  f6Sign256(109.82,-.4,67,'ANNEX / EAST CROSSING →','v',5,.5);f6Sign256(120.18,3.6,41,'OPERATIONS ANNEX','v',5,.5);f6Box256(120,3.2,41,.28,.3,6.2,T.metal,[.25,.32,.33,1]);
  f6Sign256(99.84,3.7,30,'POLICE OPERATIONS|AUXILIARY ANNEX','v',15,.7);f6Sign256(110,3.7,44.16,'POLICE OPERATIONS / AUXILIARY ANNEX','h',15,.7);f6Sign256(164,3.8,37.82,'COMMAND REMNANT / WO AUTHORITY','h',10,.6);
  // Hub and repair workshop: charging racks, radios and a service bench.
@@ -16201,10 +16201,11 @@ const navigateBefore262=enemyNavigate;enemyNavigate=(e,x,z,dt)=>{if(activeLevel=
 // Overwatch shots need enough lifetime to cross the wider cavern sightline.
 const projectileBefore262=spawnEnemyProjectile;spawnEnemyProjectile=(e,opt={})=>projectileBefore262(e,activeLevel===6&&e.overwatch262?{...opt,life:Math.max(opt.life||3.2,Math.min(5.5,Math.hypot(player.x-e.x,player.z-e.z)/(opt.speed||6.4)+.6))}:opt);
 
-function f6Map256(ctx,W,H,full=false){const b=full?[-16,-28,214,138]:[player.x-27,player.z-18,54,36],s=Math.min((W-24)/b[2],(H-(full?94:30))/b[3]),ox=(W-b[2]*s)/2-b[0]*s,oy=(full?45:20)-b[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.fillStyle='#101e25';ctx.fillRect(0,0,W,H);ctx.fillStyle='#263739';ctx.beginPath();ctx.ellipse(X(113),Z(44),55*s,46*s,0,0,7);ctx.fill();ctx.strokeStyle='#e17e33';ctx.lineWidth=4*s;ctx.beginPath();F6_LAVA262.forEach(([x,z],i)=>i?ctx.lineTo(X(x),Z(z)):ctx.moveTo(X(x),Z(z)));ctx.stroke();if(full){ctx.fillStyle='#ffc16b';ctx.font='bold 11px monospace';ctx.fillText('LAVA FALL',X(132),Z(87));}
- for(const r of F6_ROOMS256){if(r[6]&&!secretById(r[6])?.found)continue;ctx.fillStyle=r[0].includes('tunnel')?(f6.revealed?'#5b3534':'#58635c'):r[0].includes('Command')?'#665749':r[0].includes('refuge')?'#416d64':'#425963';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);ctx.strokeStyle='#9fb4b6';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(full){ctx.fillStyle='#e4d7ab';ctx.font='bold 12px monospace';const names={'Arrival / exit elevator':'LIFT','Arrival foyer':'FOYER','Generator access tunnel':'BIOLOGICAL CAVERN / 70 M','Service shortcut':'SERVICE SHORTCUT','Observation service bay':'OBSERVATION BAY','Maintenance hub':'HUB','Cavern overlook':'OVERLOOK','Radio workshop':'RADIO','Descending rock shelf':'DESCENT 0 → -4','Lower cliff shelf':'LOWER SHELF -4','Pump and cooling station':'PUMPS -4','Lower crossing':'LOWER CROSSING','Eastern rock ledge':'EAST LEDGE -2','Rising catwalk':'RISING CATWALK','Annex firing balcony':'OVERWATCH','Operations annex':'ANNEX','Geological monitoring':'GEOLOGY','Command approach':'WO ACCESS','WO working office':'WO OFFICE','Command remnant':'WO ENCOUNTER','Exit release':'RELEASE','Service return':'RETURN','Dispatch recovery':'DISPATCH','Technical stores':'TECH STORES','Cable distribution':'CABLE ROOM','Engineering control':'ENGINEERING','North service catwalk':'RETURN CATWALK','Lift maintenance':'LIFT SERVICES'};const text=(names[r[0]]||r[0]).toUpperCase();if(r[3]-r[1]<10){ctx.save();ctx.translate(X((r[1]+r[3])/2),Z((r[2]+r[4])/2));ctx.rotate(-Math.PI/2);ctx.textAlign='center';ctx.fillText(text,0,0);ctx.restore();}else ctx.fillText(text,X(r[1])+4,Z((r[2]+r[4])/2));}}
+function f6Map256(ctx,W,H,full=false){const b=full?[-16,-60,214,170]:[player.x-27,player.z-18,54,36],s=Math.min((W-24)/b[2],(H-(full?94:30))/b[3]),ox=(W-b[2]*s)/2-b[0]*s,oy=(full?45:20)-b[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.fillStyle='#101e25';ctx.fillRect(0,0,W,H);ctx.fillStyle='#263739';ctx.beginPath();ctx.ellipse(X(113),Z(44),55*s,46*s,0,0,7);ctx.fill();ctx.strokeStyle='#e17e33';ctx.lineWidth=4*s;ctx.beginPath();F6_LAVA262.forEach(([x,z],i)=>i?ctx.lineTo(X(x),Z(z)):ctx.moveTo(X(x),Z(z)));ctx.stroke();if(full){ctx.fillStyle='#ffc16b';ctx.font='bold 11px monospace';ctx.fillText('LAVA FALL',X(132),Z(87));}
+ for(const r of F6_ROOMS256){if(r[6]&&!secretById(r[6])?.found)continue;ctx.fillStyle=r[0].includes('tunnel')?(f6.revealed?'#5b3534':'#58635c'):r[0].includes('Command')?'#665749':r[0].includes('refuge')?'#416d64':'#425963';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);ctx.strokeStyle='#9fb4b6';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(full)f6RoomMapLabel275(ctx,r,X,Z,s);}
+ f6MapPoints275(ctx,X,Z,full);
  for(const d of Object.values(f6.gates)){ctx.strokeStyle=d.scriptLocked?'#db755d':d.key==='blue'?'#4eb9f4':d.key==='gold'?'#efc75e':'#9dc6b7';ctx.lineWidth=full?3:2;ctx.beginPath();ctx.moveTo(X(d.x-(d.rot?0:d.openingWidth/2)),Z(d.z-(d.rot?d.openingWidth/2:0)));ctx.lineTo(X(d.x+(d.rot?0:d.openingWidth/2)),Z(d.z+(d.rot?d.openingWidth/2:0)));ctx.stroke();}
- const t=f6Target256();ctx.fillStyle='#ffdb76';ctx.fillRect(Math.max(6,Math.min(W-10,X(t[0])))-3,Math.max(22,Math.min(H-20,Z(t[1])))-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#aff7ef';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='#e4d7ab';ctx.textAlign='left';ctx.font=full?'bold 20px monospace':'bold 9px monospace';ctx.fillText('FLOOR 6 / LOWER OPERATIONS',12,full?27:12);if(full){ctx.font='14px monospace';ctx.fillText(f6Objective256(),14,H-38);ctx.fillText('M / ESC: CLOSE · GOLD: OBJECTIVE · RED: ACCESS HELD · SEAL BLAST DOORS AFTER RETREAT',14,H-15);}}
+ const t=f6Target256();ctx.fillStyle='#ffdb76';ctx.fillRect(Math.max(6,Math.min(W-10,X(t[0])))-3,Math.max(22,Math.min(H-20,Z(t[1])))-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#aff7ef';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.closePath();ctx.fill();ctx.restore();ctx.fillStyle='#e4d7ab';ctx.textAlign='left';ctx.font=full?'bold 20px monospace':'bold 9px monospace';ctx.fillText('FLOOR 6 / LOWER OPERATIONS',12,full?27:12);if(full){ctx.font='14px monospace';ctx.fillText(f6Objective256(),14,H-38);ctx.fillText('M / ESC: CLOSE · GOLD: OBJECTIVE · CYAN: DUTY TERMINAL · GREEN: USED · RED: ACCESS HELD',14,H-15);}}
 function f6FullMap256(){let el=document.getElementById('f6Map256');if(!el){el=document.createElement('div');el.id='f6Map256';el.style.cssText='display:none;position:fixed;inset:0;z-index:31;background:rgba(0,0,0,.9);align-items:center;justify-content:center';const c=document.createElement('canvas');c.width=1250;c.height=850;c.style.cssText='max-width:96vw;max-height:94vh;border:2px solid #a18d55';el.append(c);document.body.append(el);}el.style.display=f6.map?'flex':'none';if(f6.map)f6Map256(el.firstChild.getContext('2d'),1250,850,true);}
 const mapBefore256=drawMap;drawMap=()=>activeLevel===6?f6Map256(mapCtx,300,190):mapBefore256();
 window.addEventListener('keydown',e=>{if(activeLevel!==6||!f6||uiPaused||missionDone)return;if(e.code==='KeyM'||f6.map&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;f6.map=!f6.map;for(const k in keys)keys[k]=false;cancelC8Burst();c6Held=lidarHeld=chainsawHeld=adsHeld=false;f6FullMap256();return;}if(f6.map){e.preventDefault();e.stopImmediatePropagation();return;}if(e.code==='KeyO'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)hudToast('OBJECTIVE',f6Objective256(),'standard',4);}},true);
@@ -16506,7 +16507,7 @@ function hiveArt268(){if(hiveArtCache268)return hiveArtCache268;const texture=(d
  return hiveArtCache268={bone,ready:texture(),task:texture(false,true),dead:texture(true)};}
 function hiveHigh268(...args){const o=f6Box256(...args,false);f6Ray261({...o});return o;}
 const floorBefore268=f6FloorBuild261;f6FloorBuild261=r=>{if(r[0]!=='Command remnant')return floorBefore268(r);const start=objects.length;floorBefore268(r);for(const o of objects.slice(start))if(o.y>9&&o.sy<.3){o.envHidden173=true;o.fpInvisiblePortal=true;o.f5Moving=true;o.polishNoCollision159=true;}
- const rock=[];for(let x=158;x<194;x+=3)for(let z=0;z<38;z+=3){const X=Math.min(194,x+3),Z=Math.min(38,z+3);f5Quad207(rock,[x,hiveRoof268(x,z),z],[x,hiveRoof268(x,Z),Z],[X,hiveRoof268(X,Z),Z],[X,hiveRoof268(X,z),z],[0,-1,0]);}const vault=f6Mesh257(rock,f6CaveAssets257().rock,[.65,.62,.52,1],.11);vault.fp112Material=8;
+ const rock=[];for(let x=158;x<194;x+=2)for(let z=0;z<38;z+=2){const X=Math.min(194,x+2),Z=Math.min(38,z+2);if([[166,9],[188,31],[188,9],[166,31]].some(p=>Math.hypot((x+X)/2-p[0],(z+Z)/2-p[1])<1.8))continue;f5Quad207(rock,[x,hiveRoof268(x,z),z],[x,hiveRoof268(x,Z),Z],[X,hiveRoof268(X,Z),Z],[X,hiveRoof268(X,z),z],[0,-1,0]);}const vault=f6Mesh257(rock,lairAssets271().skin,[.76,.68,.48,1],.17);vault.fp112Material=8;
  // Surviving institutional ceiling tiles frame the rupture rather than hiding the playable overhead space.
  for(let z=2;z<38;z+=4)for(const x of [160,192]){if(Math.round(z)%3===0)continue;f6Box256(x,6.45+(z%3)*.08,z,3.8,.16,3.8,T.metal,[.47,.48,.40,1]);}
  for(let x=165;x<190;x+=4)for(const z of [2,36])if(Math.round(x)%3)f6Box256(x,6.5,z,3.8,.16,3.6,T.metal,[.52,.50,.42,1]);
@@ -16577,6 +16578,169 @@ f6Terminal256=(id,...args)=>{const start=objects.length,p=terminalBefore270(id,.
 let loosePaperTexture270=null;
 function loosePaper270(){if(loosePaperTexture270)return loosePaperTexture270;const c=tc(128,(q,n)=>{q.fillStyle='#d4cfb8';q.fillRect(0,0,n,n);q.strokeStyle='#aaa38b';q.lineWidth=1;q.strokeRect(5,5,118,118);q.fillStyle='#354a45';q.font='bold 10px monospace';q.fillText('INCIDENT REPORT',10,17);q.fillStyle='#8b8a77';q.fillRect(10,22,108,1);q.font='6px monospace';q.fillText('POLICE OPERATIONS',10,31);for(const y of [42,49,56,63,70,77,84,91])q.fillRect(10,y,80+(y%13),1);q.strokeStyle='#888c78';for(const x of [10,45,80])q.strokeRect(x,101,29,12);q.strokeStyle='#815746';q.lineWidth=2;q.strokeRect(82,30,33,13);q.fillStyle='#815746';q.font='6px monospace';q.fillText('FILE COPY',84,39);});return loosePaperTexture270=f6Readable257(c);}
 const buildBefore270=f6Build256;f6Build256=()=>{buildBefore270();const ream=f6Assets256().paper;for(const o of objects)if(o.t===ream&&o.sy<=.06)o.t=loosePaper270();};
+
+// V271 — the command centre has become a communal nesting chamber.
+let lairAssetsCache271=null;
+function lairAssets271(){if(lairAssetsCache271)return lairAssetsCache271;const skin=f6Readable257(tc(256,(q,n)=>{q.fillStyle='#51472f';q.fillRect(0,0,n,n);let seed=271;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);for(let j=-1;j<5;j++)for(let i=-1;i<6;i++){const x=i*55+(j%2)*24+(rnd()-.5)*17,y=j*65+(rnd()-.5)*18,r=25+rnd()*14,g=q.createRadialGradient(x-8,y-10,2,x,y,r);g.addColorStop(0,'#a08a55');g.addColorStop(.55,'#70613c');g.addColorStop(1,'#302d1d');q.fillStyle=g;q.beginPath();for(let k=0;k<9;k++){const t=k*Math.PI*2/9,R=r*(.82+rnd()*.25),X=x+Math.cos(t)*R,Y=y+Math.sin(t)*R*1.2;k?q.lineTo(X,Y):q.moveTo(X,Y);}q.closePath();q.fill();q.strokeStyle='#25251a';q.lineWidth=3;q.stroke();q.strokeStyle='#b1a16a80';q.lineWidth=1;q.stroke();}for(let i=0;i<1200;i++){q.fillStyle=i%3?'#b5a46a20':'#171b1428';q.fillRect(rnd()*n,rnd()*n,1+rnd()*4,1+rnd()*3);}}));const resin=tex(tc(128,(q,n)=>{q.clearRect(0,0,n,n);const g=q.createRadialGradient(64,64,10,64,64,62);g.addColorStop(0,'#443a23c0');g.addColorStop(.65,'#5e4c2860');g.addColorStop(1,'#4a402000');q.fillStyle=g;q.fillRect(0,0,n,n);}));return lairAssetsCache271={skin,resin};}
+function lairPanel271(out,A,B,C,D,n,uv){f5Tri207(out,A,B,C,n,uv.slice(0,3));f5Tri207(out,A,C,D,n,[uv[0],uv[2],uv[3]]);}
+function lairEgg271(out,x,y,z,r,h){const p=(i,j)=>{const a=i*Math.PI/5,b=j*Math.PI/8,rr=Math.sin(b)*(.82+.20*(1-Math.cos(b)))*(1+.045*Math.sin(a*5+b*11));return[x+Math.cos(a)*rr*r,y+Math.cos(b)*h*.5,z+Math.sin(a)*rr*r*.83];};for(let i=0;i<10;i++)for(let j=0;j<8;j++){const A=p(i,j),B=p(i+1,j),C=p(i+1,j+1),D=p(i,j+1);f5Quad207(out,A,B,C,D,[(A[0]+C[0])/2-x,(A[1]+C[1])/2-y,(A[2]+C[2])/2-z]);}}
+function lairMoving271(data,x,y,z,tint){const o=f6Mesh257(data,lairAssets271().skin,tint,.18);Object.assign(o,{x,y,z,f5Moving:true});f6.hive268.pods.push(o);return o;}
+// Same four emergence positions and heights; larger organic lips surround the usable openings.
+hiveNest268=(x,z,id)=>{const h=f6.hive268,a=lairAssets271(),roof=hiveRoof268(x,z),lip=[],lining=[],cap=[],ribs=[],point=(r,q,y)=>[x+Math.cos(q)*r,y,z+Math.sin(q)*r*.75];
+ for(let i=0;i<20;i++){const q=i*Math.PI/10,Q=(i+1)*Math.PI/10,outer=3.25+.18*Math.sin(i*2.3+id),Outer=3.25+.18*Math.sin((i+1)*2.3+id);f5Quad207(lip,point(outer,q,roof-.12),point(Outer,Q,roof-.12),point(1.38,Q,roof-.35),point(1.38,q,roof-.35),[0,-1,0]);f5Quad207(lining,point(1.38,q,roof-.35),point(1.38,Q,roof-.35),point(.85,Q,roof+.58),point(.85,q,roof+.58),[0,-1,0]);f5Tri207(cap,point(.85,q,roof+.59),point(.85,Q,roof+.59),[x,roof+.59,z],[0,-1,0]);if(i%2===0)f6Taper258(ribs,[point(3.2,q,roof-.13),point(2.3,q+.04,roof-.32),point(1.4,q,roof-.39)],.11);}
+ f6Mesh257(lip,a.skin,[.87,.76,.49,1],.22);f6Mesh257(lining,hiveArt268().bone,[.43,.36,.24,1],.12);f6Mesh257(cap,f6Assets256().plain,[.028,.025,.017,1]);f6Mesh257(ribs,hiveArt268().bone,[.82,.75,.50,1],.20);
+ const brood=[];for(let i=0;i<8;i++){const q=i*Math.PI/4;lairEgg271(brood,Math.cos(q)*2.45,.02,Math.sin(q)*1.85,.43+(i%3)*.08,.65+(i%3)*.17);}lairMoving271(brood,x,roof-.11,z,[.79,.66,.39,1]);h.nests.push({x,z,roof:roof-.07});h.nestHot[id]=0;
+ const glow=[];f6Lobe264(glow,0,0,0,.18,.09,.14);const o=f6Mesh257(glow,f6Assets256().plain,[.42,.32,.13,1],.25);Object.assign(o,{x:x-2.55,y:roof-.34,z,f5Moving:true});h.nestLights.push(o);
+};
+const buildBefore271=f6Build256;f6Build256=()=>{buildBefore271();const a=lairAssets271(),bone=[],roots=[],silk=[],membrane=[];
+ // A shallow living mat covers the east wall without entering the crawler's wall lanes.
+ for(let z=14;z<37;z+=1.5)for(let y=2.35;y<8.3;y+=1.2){const Z=Math.min(37,z+1.5),Y=Math.min(8.3,y+1.2),x=(q,t)=>193.83-.035*Math.sin(q*1.6+t*2.1);lairPanel271(membrane,[x(z,y),y,z],[x(Z,y),y,Z],[x(Z,Y),Y,Z],[x(z,Y),Y,z],[-1,0,0],[[(z-14)/23,(y-2.35)/5.95],[(Z-14)/23,(y-2.35)/5.95],[(Z-14)/23,(Y-2.35)/5.95],[(z-14)/23,(Y-2.35)/5.95]]);}
+ f6Mesh257(membrane,a.skin,[.69,.60,.40,1],.20);
+ // Brood nursery on the far wall: large clustered cells and a dark central nesting recess.
+ const mound=[];for(let i=0;i<47;i++){const x=161.2+(Math.sin(i*127.1)*43758.5%1+1)%1*31,y=2.2+((Math.sin(i*311.7)*19341.3%1+1)%1)*5.5;if(Math.hypot((x-179)/4.6,(y-5.8)/2.7)<1)continue;f6Lobe264(mound,x,y,37.73,.5+.5*(1+Math.sin(i*3.1)),.38+.37*(1+Math.cos(i*2.7)),.13);}
+ f6Mesh257(mound,a.skin,[.74,.62,.38,1],.20);
+ const mouth=[],dark=[],inner=[];const wall=(r,q,d)=>[179+Math.cos(q)*r*1.65,5.8+Math.sin(q)*r,37.65+d];for(let i=0;i<18;i++){const q=i*Math.PI/9,Q=(i+1)*Math.PI/9;f5Quad207(mouth,wall(2.5,q,0),wall(2.5,Q,0),wall(1.65,Q,-.15),wall(1.65,q,-.15),[0,0,-1]);f5Quad207(inner,wall(1.65,q,-.15),wall(1.65,Q,-.15),wall(1.2,Q,.17),wall(1.2,q,.17),[0,0,-1]);f5Tri207(dark,wall(1.2,q,.18),wall(1.2,Q,.18),[179,5.8,37.83],[0,0,-1]);}
+ f6Mesh257(mouth,hiveArt268().bone,[.78,.69,.44,1],.20);f6Mesh257(inner,a.skin,[.38,.31,.19,1],.12);f6Mesh257(dark,f6Assets256().plain,[.022,.022,.015,1]);
+ // Hanging brood sacs occupy peripheral upper corners, clear of the playable floor and ceiling routes.
+ for(const [x,z]of [[160.5,2.2],[191.2,2.4],[160.5,35.7],[191.2,35.6]]){const eggs=[],roof=hiveRoof268(x,z);for(let i=0;i<3;i++){const X=(i-1)*.57,Z=(i%2)*.30,Y=(i%2)*.32;lairEgg271(eggs,X,Y,Z,.43,1.5+(i%2)*.35);f6Taper258(roots,[[x+X,roof-.12,z+Z],[x+X+.13,7.5,z+Z],[x+X,6.5+Y,z+Z]],.07);}lairMoving271(eggs,x,5.75,z,[.76,.63,.37,1]);}
+ // Thick calcified growth climbs the far wall; fine connective strands tie the four nests into one hive.
+ for(const x of [161.5,168.5,188.5,192]){const path=[];for(let i=0;i<7;i++)path.push([x+.25*Math.sin(i*1.3),2.6+i*.95,37.55+.10*Math.sin(i)]);f5Tube231(bone,path,.15);}
+ const nests=f6.hive268.nests;for(const [i,j]of [[0,2],[0,3],[1,2],[1,3]]){const A=nests[i],B=nests[j];for(let strand=0;strand<4;strand++){const path=[];for(let k=0;k<=8;k++){const u=k/8,x=A.x+(B.x-A.x)*u+.22*Math.sin(u*6+strand),z=A.z+(B.z-A.z)*u+strand*.16,y=hiveRoof268(x,z)-.16-.05*Math.sin(u*Math.PI);path.push([x,y,z]);}f5Tube231(silk,path,.018+strand*.004);}}
+ f6Mesh257(bone,hiveArt268().bone,[.72,.64,.43,1],.16);f6Mesh257(roots,a.skin,[.51,.43,.28,1],.13);f6Mesh257(silk,f6Assets256().plain,[.63,.61,.42,1],.20);
+ for(const [x,z]of [[160.5,35.7],[191.2,35.6],[188.3,37.1],[166,37.1]])f6Box256(x,.016,z,2.3,.008,1.4,a.resin,[1,1,1,1]);
+ for(const [x,z]of [[178,29],[187,28]])f6Pool265(x,z,7,.19,[1,.76,.39]);
+};
+// V272: irregular fibrous tissue replaces the tiled cellular pattern.
+const assetsBefore272=lairAssets271;
+lairAssets271=()=>{const a=assetsBefore272();if(a.detail272)return a;a.detail272=true;a.skin=f6Readable257(tc(512,(q,n)=>{let seed=272;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);q.fillStyle='#352a25';q.fillRect(0,0,n,n);for(let i=0;i<180;i++){const x=rnd()*n,y=rnd()*n,r=12+rnd()*95,g=q.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,i%3?'#76533b90':'#27252eaa');g.addColorStop(1,'#34262300');q.fillStyle=g;q.fillRect(x-r,y-r,r*2,r*2);}for(let i=0;i<380;i++){const x=rnd()*n,y=rnd()*n;q.beginPath();q.moveTo(x,y);q.bezierCurveTo(x+30,y-35,x-25,y-80,x+15,y-130);q.strokeStyle=i%4?'#ad826b32':'#171b22aa';q.lineWidth=1+rnd()*4;q.stroke();}for(let i=0;i<5000;i++){q.fillStyle=i%2?'#d2b58c19':'#100f1629';q.fillRect(rnd()*n,rnd()*n,1+rnd()*3,1+rnd()*3);}}));return a;};
+const buildBefore272=f6Build256;f6Build256=()=>{buildBefore272();const a=lairAssets271(),tissue=[],veins=[],ridges=[],wet=[];
+// Branching shallow wall roots establish contiguous colonies rather than rows of separate props.
+for(const side of [0,1])for(let k=0;k<9;k++){const z=4+k*3.6,x=side?193.80:158.20,path=[];for(let j=0;j<8;j++){const y=.35+j*1.08,Z=z+.48*Math.sin(j*.8+k*1.7);path.push([x,y,Z]);if(j>1&&j%2===0)f6Taper258(veins,[[x,y,Z],[x,y+.38,Z+.65],[x,y+.55,Z+1.3]],.07);}f6Taper258(tissue,path,.18+.06*Math.sin(k));}
+// Organic collars grow from the two surviving structural columns; no new collision volumes.
+for(const [x,z]of [[166,10],[184,28]])for(let k=0;k<4;k++){const path=[];for(let j=0;j<10;j++){const y=.12+j*.88,q=k*Math.PI/2+j*.27;path.push([x+Math.cos(q)*.68,y,z+Math.sin(q)*.68]);}f6Taper258(tissue,path,.17);}
+// Peripheral floor mats and tangled roots leave the arena's centre and entrances open.
+for(const [x,z,sgn]of [[158.32,16,1],[193.68,24,-1],[164,37.65,1],[188,37.65,-1]]){for(let k=0;k<7;k++){const X=x+(k%3)*.19*sgn,Z=z+(k-3)*.44;f6Lobe264(wet,X,.055,Z,.25+.12*(k%3),.055,.38);const path=[[X,.035,Z],[X+sgn*.45,.04,Z+.28],[X+sgn*.9,.03,Z+.12],[X+sgn*1.3,.02,Z+.5]];f6Taper258(veins,path,.055);}}
+// Upper wall ridges blend nests into their surroundings, kept behind wall-running enemies.
+for(let k=0;k<11;k++){const x=160.5+k*2.9,path=[];for(let j=0;j<7;j++)path.push([x+.35*Math.sin(j+k),1.4+j*.98,37.69]);f6Taper258(ridges,path,.19+.05*Math.cos(k));}
+f6Mesh257(tissue,a.skin,[.72,.49,.40,1],.09);f6Mesh257(veins,a.skin,[.43,.26,.28,1],.06);f6Mesh257(ridges,a.skin,[.64,.43,.34,1],.10);f6Mesh257(wet,a.skin,[.36,.25,.23,1],.12);
+// Small amber brood organs sit within the upper colonies, with restrained coloured light.
+const organs=[];for(let k=0;k<13;k++){const x=161.8+k*2.35,y=3.5+1.2*Math.sin(k*2.3);f6Lobe264(organs,x,y,37.51,.12,.24,.08);}f6Mesh257(organs,f6Assets256().plain,[.56,.22,.055,1],.55);
+for(const [x,z]of [[162,30],[189,33],[190,12]])f6Pool265(x,z,6,.15,[1,.38,.18]);
+};
+// V273 — the annex becomes an interconnected working facility.
+F6_ROOMS256.push(
+ ['Annex service spine',124,-14,132,16,4.8,null,'facility'],
+ ['Incident records',132,2,140,12,4.8,null,'facility'],
+ ['Atrium access',153,-28,158,-26,4.8,null,'facility'],
+ ['Operations atrium / south',142,-34,166,-28,7,null,'atrium273'],
+ ['Operations atrium / west',142,-44,148,-34,7,null,'atrium273'],
+ ['Operations atrium / east',160,-44,166,-34,7,null,'atrium273'],
+ ['Operations atrium / command bridge',142,-50,166,-44,7,null,'atrium273'],
+ ['Response dispatch',114,-38,142,-28,4.8,null,'facility'],
+ ['Incident briefing',114,-50,128,-38,4.8,null,'facility'],
+ ['Emergency communications',128,-50,142,-38,4.8,null,'facility'],
+ ['Equipment issue',166,-38,194,-28,4.8,null,'facility'],
+ ['Casualty station',166,-50,180,-38,4.8,null,'facility'],
+ ['Field repair',180,-50,194,-38,4.8,null,'facility'],
+ ['Excavated cross passage',122,-58,186,-50,6.4,null,'facility'],
+ ['Dispatch access',122,-28,130,-26,4.8,null,'facility']
+);
+const boundaryBefore273=f6Boundary261;f6Boundary261=(axis,p,a,b,r)=>{if(r[7]==='atrium273'){f6Rail261(axis,p,a,b,r);return;}boundaryBefore273(axis,p,a,b,r);};
+function f6RoomGate273(id,axis,p,lo,hi,mid,title){return f6Transition264(id,axis,p,lo,hi,mid,3.8,0,4.8,title);}
+function f6Archive273(id,x,z,title,text){const p=f6Readable266(id,x,z,1.3,title,text);worldInteractables.push(p);const o=f6Prop265(x,1.1,z,.5,.04,.6,f6Assets256().paper,[.8,.77,.68,1]);return p;}
+const buildBefore273=f6Build256;f6Build256=()=>{buildBefore273();f6.annex273={credential:false,command:false,reward:false,transfer:false};const a=f6Assets256(),art=f6Art265();
+ // Command access redirects the player into the hub; either wing supplies a valid duty credential.
+ const gate=f6.gates.geoExit;f6.gates.annexCommand=gate;gate.label='COMMAND ACCESS / DUTY AUTHORIZATION';gate.key='blue';gate.scriptLocked=true;gate.lockReason='Restore a duty credential in either response or field support, then authorize command access at the atrium terminal.';
+ for(const z of [18.2,21.8])f6Box256(137.79,1.7,z,.035,3.3,.10,f6Assets256().plain,[.10,.52,1,1],false,.65);
+ f6Sign256(137.79,2.1,17.15,'BLUE DUTY NETWORK|ATRIUM AUTHORIZATION','v',1.7,.8);
+ f6RoomGate273('spine','h',2,124,132,128,'OPERATIONS ATRIUM / INCIDENT RECORDS');
+ f6RoomGate273('records','v',132,2,12,7,'INCIDENT RECORDS / OPTIONAL');
+ f6RoomGate273('dispatch273','v',142,-38,-28,-32,'INCIDENT RESPONSE / DISPATCH');
+ f6RoomGate273('briefing273','h',-38,114,128,121,'BRIEFING / RESPONSE TEAM');
+ f6RoomGate273('comms273','h',-38,128,142,135,'EMERGENCY COMMUNICATIONS');
+ f6RoomGate273('briefComms273','v',128,-50,-38,-44,'COMMUNICATIONS / INCIDENT BRIEFING');
+ f6RoomGate273('issue273','v',166,-38,-28,-32,'FIELD SUPPORT / EQUIPMENT ISSUE');
+ f6RoomGate273('medical273','h',-38,166,180,173,'CASUALTY STATION');
+ f6RoomGate273('repair273','h',-38,180,194,187,'FIELD REPAIR / DUTY NETWORK');
+ f6RoomGate273('medicalRepair273','v',180,-50,-38,-44,'MAINTENANCE / CASUALTY TRANSFER');
+ for(const [id,x0,x1,mid]of [['crossWest273',122,142,135],['crossHub273',142,166,154],['crossEast273',166,186,173]])f6RoomGate273(id,'h',-50,x0,x1,mid,'EXCAVATED SERVICE LOOP');
+ // Grounded industrial ring above a side fissure, with real open space in the middle.
+ const lava=f6Box256(154,-8.9,-39,12,.12,10,f6ExpansionAssets261().lava,[1,.78,.5,1],false,.85);lava.fp112Material=1;
+ for(const x of [148,160])f6Box256(x,-4.5,-39,.35,9,10,f6CaveAssets257().rock,[.55,.43,.35,1]);
+ for(const z of [-44,-34])f6Box256(154,-4.5,z,12,9,.35,f6CaveAssets257().rock,[.55,.43,.35,1]);
+ for(const [x,z]of [[144,-31],[164,-31],[144,-47],[164,-47]]){f6Box256(x,3.5,z,.36,7,.36,T.metal,[.27,.34,.35,1],true);f6Box256(x,-4.5,z,.55,9,.55,T.metal,[.29,.34,.34,1]);}
+ const braces=[];for(const x of [145,163])f5Tube231(braces,[[x,-6,-47],[x,-.2,-39],[x,-6,-31]],.16);f6Mesh257(braces,T.metal,[.43,.44,.38,1]);
+ f6Box256(154,7.15,-39,24,.25,22,T.metal,[.26,.31,.30,1]);
+ for(const [x,z]of [[145,-39],[163,-39],[154,-31],[154,-47]]){f6Lamp256(x,z,6.3,2.1);f6Pool265(x,z,12,.38,[.74,.88,1]);}f6Pool265(154,-39,16,.25,[1,.37,.12]);
+ f6Sign256(128,3.9,15.75,'OPERATIONS ATRIUM / DUTY NETWORK|NORTH VIA TECHNICAL STORES','h',7,.7);
+ f6Sign256(128,3.4,-13.75,'ATRIUM / RESPONSE / FIELD SUPPORT','h',7,.5);
+ f6Sign256(154,4,-28.18,'OPERATIONS ATRIUM|RESPONSE WEST / FIELD SUPPORT EAST','h',9,.8);
+ // Useful mission computers are distinguished from the surrounding workstations.
+ f6Terminal256('dispatch273',119,-47,'RESPONSE NETWORK / RECOVER DUTY CREDENTIAL');
+ f6Terminal256('support273',190,-47,'FIELD SUPPORT / RECOVER DUTY CREDENTIAL');
+ f6Terminal256('command273',161,-48,'ATRIUM / AUTHORIZE COMMAND ACCESS');
+ f6Terminal256('cache273',190,-31,'CONTINGENCY STOCK / RELEASE SUPPLIES');
+ f6Terminal256('transfer273',171,-15,'MAINTENANCE TRANSFER / LIFT SERVICES');
+ // Response dispatch: callers, incident maps and abandoned tasking boards.
+ for(const x of [118,125,134,139]){f6Desk261(x,-30.1,'DISPATCH / UNANSWERED');f6Plot265(x,-30.1,art.alarm);}
+ f6Sign256(128,3.6,-37.8,'INCIDENT RESPONSE / CREW ACCOUNTABILITY','h',12,.55);
+ f6Prop265(115,2.3,-34,.06,2.1,4,art.alarm,[1,1,1,1],false,.5);
+ // Briefing has a central map table, rows of seats and a stopped deployment.
+ f6Prop265(121,.65,-43,4,1.3,2.5,T.metal,[.26,.32,.32,1],true);f6Prop265(121,1.34,-43,3.9,.05,2.4,art.thermal,[1,1,1,1],false,.4);
+ for(const x of [116,126])for(const z of [-40,-43,-46]){f6Prop265(x,.48,z,.75,.9,.75,T.metal,[.3,.37,.36,1],true);f6Prop265(x,.92,z+.28,.75,.75,.12,T.metal,[.3,.37,.36,1]);}
+ f6Sign256(121,3.5,-49.8,'BRIEFING / TEAM 03 NEVER DEPLOYED','h',10,.55);
+ // Communications racks and a barricade with a navigable gap.
+ for(const x of [130,133,137,140]){f6Prop265(x,1.2,-49.2,1.2,2.4,.7,T.metal,[.24,.29,.31,1],true);f6Prop265(x,1.65,-48.81,.85,.55,.02,art.alarm,[1,1,1,1],false,.45);}
+ for(const x of [130,140])f6Prop265(x,.55,-40,1.5,1.1,1,T.crate,[.43,.36,.28,1],true);
+ // Equipment issue has shelves and a caged emergency stock, not anonymous desks.
+ for(const x of [169,174,181,186])for(const y of [.45,1.15,1.85]){f6Prop265(x,y,-29,2.8,.12,.8,T.metal,[.38,.44,.43,1]);f6Prop265(x,y+.23,-29,1.9,.35,.65,T.crate,[.49,.42,.28,1]);}
+ f6Sign256(179,3.5,-28.18,'FIELD SUPPORT / ISSUE - RETURN - REPAIR','h',14,.6);
+ // Casualty care: three recognizable beds, privacy screens and failed treatment.
+ for(const z of [-40.5,-44,-47]){f6Prop265(168.5,.52,z,3.1,1.04,1.35,T.metal,[.34,.42,.41,1],true);f6Prop265(168.5,1.09,z,3,.15,1.3,a.plain,[.64,.69,.62,1]);f6Prop265(167.4,1.22,z,.55,.16,1.1,a.plain,[.8,.8,.71,1]);}
+ f6Prop265(178.7,1,-48.2,1,2,1,T.metal,[.62,.68,.62,1],true);f6Sign256(173,3.6,-49.8,'CASUALTY STATION / NO EVACUATION','h',10,.55);
+ // Repair bays: stripped motors, hanging cables, tools abandoned in use.
+ for(const z of [-41,-44]){f6Prop265(192.7,.6,z,1.2,1.2,2.5,T.desk,[.43,.35,.25,1],true);const o=f6Prop265(192.7,1.48,z,.8,.65,1.2,T.metal,[.47,.52,.48,1]);o.mesh=a.cylX;}
+ const cables=[];for(let i=0;i<5;i++)f6Taper258(cables,[[182+i*2,4.5,-48.5],[182+i*2.1,2.3,-48.3],[183+i*1.8,.2,-48]],.045);f6Mesh257(cables,T.metal,[.24,.3,.28,1]);
+ // Spine and records provide an early hint of what happened, plus supplies.
+ for(const z of [4,7,10])f6Prop265(139,1.1,z,1,2.2,1.7,T.metal,[.34,.41,.42,1],true);
+ f6Archive273('response273',123,-45,'LAST RESPONSE ORDER','Dispatch sent armed teams to hold the biological doors. The duty WO redirected them to the excavation. None of the teams checked back in. Either response or field support retains a duty credential.');
+ f6Archive273('medical273',177,-46,'TRIAGE / EVACUATION DENIED','The casualties were brought up from the lower dig. Staff requested lift priority. Command denied evacuation and ordered the biological samples retained.');
+ f6Archive273('records273',136,5,'INCIDENT REGISTER','The annex was a complete response station: dispatch to the west, equipment and casualty care to the east, all linked through the geothermal atrium. The surviving duty network can release command access.');
+ // The cross passage is carved rock, gradually consumed by the hive.
+ const rock=[];for(let x=122;x<186;x+=4){f6Lobe264(rock,x+2,5.8,-54,2.5,1.2,4);if(x>150)f6Infection266(x,2.2,-57.7,0,1,.8+(x-150)*.025);}f6Mesh257(rock,f6CaveAssets257().rock,[.58,.52,.43,1]);
+ for(const [x,z]of [[130,-45],[140,-34],[177,-47],[186,-43],[156,-27],[137,7]]){f6LostStaff266(x,z,.8);f6Stain265(x,z,1.3);for(let i=0;i<5;i++)f6Paper265(x+(i-2)*.3,z+Math.sin(i)*.6,i*.7);}
+ for(const [x,z]of [[137,-49],[183,-55],[139,-22],[131,3]])f6Infection266(x,2,z,0,1,1.1);
+ for(const r of F6_ROOMS256.filter(r=>r[2]<-27||r[0]==='Annex service spine'||r[0]==='Incident records')){if(r[7]==='atrium273')continue;const x=(r[1]+r[3])/2,z=(r[2]+r[4])/2;f6Lamp256(x,z,r[5]-.5,1.8);f6Pool265(x,z,10,.38,[.72,.87,.94]);}
+ for(const [type,x,z]of [['health_large',136,10],['ammo_smg',134,10],['ammo_9mm',116,-35],['b1_shells',124,-48],['health_small',176,-41],['ammo_smg',185,-41]])addGameplayPickup(type,x,z,{authored:true,tag:'F6_ANNEX273_'+x+'_'+z});
+ for(const [kind,x,z]of [['shooter',128,0],['flanker',136,8],['shooter',125,-32],['grenadier',137,-33],['charger',122,-46],['shooter',135,-43],['flanker',139,-47],['shooter',163,-40],['shooter',178,-32],['charger',187,-35],['shooter',174,-46],['flanker',185,-44],['grenadier',191,-41],['shooter',130,-54],['flanker',166,-54],['charger',180,-54]]){const e=spawn(kind,x,z);e.f6Annex273=true;e.encounterTag='f6_annex273';e.aware=false;}
+};
+const useBefore273=f6Use256;f6Use256=p=>{const h=f6.annex273;
+ if(p.id==='f6_dispatch273'||p.id==='f6_support273'){if(p.used)return;p.used=true;h.credential=true;sTerminalAccess();hudToast('DUTY CREDENTIAL RECOVERED','Authorize command access at the atrium bridge terminal. Both wings remain open for exploration.','standard',6);return;}
+ if(p.id==='f6_command273'){if(!h.credential){sTerminalDenied();hudToast('DUTY CREDENTIAL REQUIRED','Use the response network in Incident Briefing or the field-support computer in Field Repair. Either route is valid.','standard',6);return;}p.used=true;h.command=true;blue=true;f6.gates.annexCommand.scriptLocked=false;f6.gates.annexCommand.target=1;sTerminalAccess();hudToast('COMMAND ACCESS RESTORED','Return through technical stores and geology to the WO approach. Contingency supplies can be released in Equipment Issue.','standard',6);return;}
+ if(p.id==='f6_cache273'){if(h.reward)return;if(!f6.controls.dispatch273.used||!f6.controls.support273.used){hudToast('CONTINGENCY STOCK / TWO-PART RELEASE','Recover both response and field-support credentials to open the emergency stock. Optional.','standard',5);return;}h.reward=true;p.used=true;for(const [type,x,z]of [['armour_heavy',187,-31],['health_large',186,-32],['ammo_smg',184,-31],['b1_shells',183,-32],['ammo_rocket',182,-31]])addGameplayPickup(type,x,z,{authored:true,tag:'F6_CONTINGENCY273_'+type});sTerminalAccess();hudToast('CONTINGENCY STOCK RELEASED','Emergency armour, medical supplies and ammunition are available beside the issue terminal.','standard',5);return;}
+ if(p.id==='f6_transfer273'){if(!f6.released){hudToast('MAINTENANCE TRANSFER HELD','Authorize Exit Release after relieving the WO.','standard',4);return;}h.transfer=true;p.used=true;b1Fade(.9);setTimeout(()=>{if(activeLevel===6)b1Fade(0);},650);Object.assign(player,{x:60,z:3,y:1.62,yaw:Math.PI,pitch:0});for(const k in keys)keys[k]=false;cancelC8Burst();hudToast('LIFT SERVICES / TRANSFER COMPLETE','Maintenance transfer complete. Follow the restored staff-return door to the original entrance elevator.','standard',6);return;}
+ return useBefore273(p);
+};
+const targetBefore273=f6Target256;f6Target256=()=>{const h=f6?.annex273;if(h&&f6.escaped&&!f6.bossDead&&!f6.wo&&!h.command)return h.credential?[161,-48.95]:[154,-31];if(h&&f6.released&&!h.transfer&&player.x>=98)return[171,-15.95];return targetBefore273();};
+const objectiveBefore273=f6Objective256;f6Objective256=()=>{const h=f6?.annex273;if(h&&f6.escaped&&!f6.bossDead&&!f6.wo&&!h.command)return h.credential?'OPERATIONS ATRIUM / AUTHORIZE COMMAND ACCESS':'OPERATIONS ATRIUM / RECOVER A DUTY CREDENTIAL IN EITHER WING';if(h&&f6.released&&!h.transfer&&player.x>=98)return 'DISPATCH RECOVERY / MAINTENANCE TRANSFER TO LIFT SERVICES';return objectiveBefore273();};
+// V275 — readable map labels for the expanded annex, clipped to their rooms.
+function f6RoomMapLabel275(ctx,r,X,Z,s){const names={
+ 'Arrival / exit elevator':'LIFT','Arrival foyer':'FOYER','Forward refuge':'REFUGE','Generator access tunnel':'BIOLOGICAL CAVERN / 70 M',
+ 'Cable alcove':'','Equipment alcove':'','Generator chamber':'GENERATOR','Maintenance hub':'HUB','Radio workshop':'RADIO',
+ 'Cavern overlook':'OVERLOOK','Descending rock shelf':'DESCENT','Lower cliff shelf':'LOWER SHELF','Pump and cooling station':'PUMPS',
+ 'Lower crossing':'LOWER CROSSING','Eastern rock ledge':'EAST LEDGE','Rising catwalk':'RISING CATWALK','Operations annex':'ANNEX','Annex firing balcony':'',
+ 'Geological monitoring':'GEOLOGY','Command approach':'WO ACCESS','WO working office':'WO OFFICE','Command remnant':'OPERATIONS HIVE','Exit release':'RELEASE',
+ 'Supply store':'STORES','Coolant cache':'CACHE','Observation service bay':'BAY','Dispatch recovery':'RECOVERY','Technical stores':'TECH STORES',
+ 'Cable distribution':'CABLE ROOM','Engineering control':'ENGINEERING','North service catwalk':'RETURN CATWALK','Lift maintenance':'LIFT SERVICES',
+ 'Annex service spine':'ANNEX SPINE','Incident records':'RECORDS','Atrium access':'','Dispatch access':'',
+ 'Operations atrium / south':'','Operations atrium / west':'','Operations atrium / east':'','Operations atrium / command bridge':'ATRIUM',
+ 'Response dispatch':'DISPATCH','Incident briefing':'BRIEFING','Emergency communications':'COMMS','Equipment issue':'ISSUE',
+ 'Casualty station':'CASUALTY','Field repair':'REPAIR','Excavated cross passage':'EXCAVATED LOOP'};
+ const text=names[r[0]]??r[0].toUpperCase();if(!text)return;const w=(r[3]-r[1])*s,h=(r[4]-r[2])*s,rotate=h>w*1.6;
+ ctx.save();ctx.beginPath();ctx.rect(X(r[1])+2,Z(r[2])+2,w-4,h-4);ctx.clip();ctx.translate(X((r[1]+r[3])/2),Z((r[2]+r[4])/2));if(rotate)ctx.rotate(-Math.PI/2);
+ let size=12;ctx.font='bold '+size+'px monospace';const available=(rotate?h:w)-7;while(size>8&&ctx.measureText(text).width>available){size--;ctx.font='bold '+size+'px monospace';}ctx.fillStyle='#e4d7ab';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,0,0,Math.max(1,available));ctx.restore();
+}
+function f6MapPoints275(ctx,X,Z,full){if(!full||!f6?.annex273)return;ctx.save();for(const id of ['dispatch273','support273']){const p=f6.controls[id];ctx.fillStyle=p.used?'#82d29e':'#66dbe8';ctx.fillRect(X(p.x)-3,Z(p.z)-3,6,6);}const p=f6.controls.cache273;ctx.strokeStyle=p.used?'#82d29e':'#c5a066';ctx.lineWidth=1;ctx.strokeRect(X(p.x)-3,Z(p.z)-3,6,6);ctx.restore();}
 })();
 
 
