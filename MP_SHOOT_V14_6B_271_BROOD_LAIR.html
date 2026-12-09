@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.266 Predator Escape / Engineering Return</title>
+  <title>MP SHOOT — V14.6B.271 Operations Hive / Brood Lair</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -310,7 +310,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.266 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.271 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -410,7 +410,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.266 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.271 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -8318,7 +8318,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.266 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.271 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -9722,7 +9722,7 @@ const fp2ObjectiveBeforeLockdowns=b1Objective;b1Objective=()=>fp2ObjectiveBefore
 const fp2CheckBeforeLockdowns=checkB1Items;checkB1Items=()=>{
  // Gold stays visibly present but cannot be snatched to skip the range encounter.
  const card=items.find(i=>i.key==='gold'),was=card?.taken;
- 
+
  fp2CheckBeforeLockdowns();
 };
 const fp2InteractBeforeLockdowns=interact;interact=()=>{
@@ -14206,7 +14206,7 @@ function f5Shell207(){const rooms=F5_ROOMS207.slice(0,9),xs=[...new Set(rooms.fl
   if(room(nx,nz))continue;if(axis==='v'&&p===64)continue;const openings=axis==='v'&&p===-26?[[0,3.2]]:[];f5Wall207(axis,p,lo,hi,openings,r[5],x>=48);
  }}
  // Shared partitions frame the sequence while leaving the main room interconnected.
- 
+
  f5Wall207('v',-14,-3,3,[[0,4.6]]);f5Door207('inner',-14,0,'v',4.6,false,'OPERATIONS DUTY SHUTTER');
  f5Wall207('v',0,-8,8,[[0,4.4]],5.8);
  f5Wall207('v',30,8,12,[[10,3.1]],5.8);f5Door207('geology',30,10,'v',3.1,true,'GEOLOGICAL STABILIZATION ACCESS');
@@ -14214,7 +14214,7 @@ function f5Shell207(){const rooms=F5_ROOMS207.slice(0,9),xs=[...new Set(rooms.fl
  f5Wall207('h',14,0,8,[[6,3]],5.8);f5Door207('warReturn',6,14,'h',3,true,'RESERVE DETAIL / RETURN PASSAGE');
  for(const [x,z,y]of [[-18,0,3.65],[-9,-3,3.65],[-4,3,3.65],[6,5,5.5],[14,0,5.5],[24,6,5.5],[10,-10,5.5],[25,-11,5.5],[34,10,3.65],[35,4,3.65],[36,-1,3.9]])f5Light207(x,z,y);
  for(let x=43;x<64;x+=5)f5Light207(x,-1,4.0-(x-40)/6,1.25);
- 
+
  f5Sign207(.2,4.1,0,'POLICE OPERATIONS|CENTRAL WAR ROOM','v',5,1.0);
  f5Sign207(29.79,3.7,10,'GEOLOGICAL STABILIZATION SECTION|AUTHORIZED PERSONNEL ONLY','v',3.6,.62);
 }
@@ -14597,7 +14597,7 @@ const buildBefore210=f5Build207;f5Build207=()=>{buildBefore210();f5.communicatio
 const useBefore210=f5Use207;f5Use207=p=>{
  if(p.id==='f5_communications'){f5.communications=true;p.screen.t=f5Label207('OPERATIONS NET / RESTORED|GEOLOGICAL RELEASE / AVAILABLE');p.label='COMMUNICATIONS / NET RESTORED';sEnvSwitch();hudToast('OPERATIONS NET RESTORED','Return through Duty Briefing to the War Room gallery. Geological release is now available.','standard',5);return;}
  if(p.id==='f5_ops'&&!f5.field&&!f5.communications){hudToast('OPERATIONS NET OFFLINE','Restore Communications in the watch wing. Access is through Dispatch or the observation gallery.','standard',5);return;}
- 
+
  const result=useBefore210(p);
  if(p.id==='f5_issue'&&f5.issued)f5.gates.planningService.scriptLocked=false;
  if(p.id==='f5_authorization'&&f5.authority)for(const id of ['maintenanceWest','maintenanceEast','maintenanceEntry']){f5.gates[id].scriptLocked=false;f5.gates[id].target=1;}
@@ -14704,7 +14704,7 @@ const rocketBefore215=playerRocketBlast;playerRocketBlast=(x,y,z,...args)=>{feel
  const chips=[];for(let i=0;i<12;i++){const a=i*2.39996,sp=1.2+feelRandom215()*2;chips.push({vx:Math.cos(a)*sp,vz:Math.sin(a)*sp,vy:1.8+feelRandom215()*2.6,turn:feelRandom215()*6,size:.045+feelRandom215()*.05});}feel215.blasts.push({x,y:Math.max(groundHeight(x,z)+.1,y),z,age:0,strength:force.strength,radius:CG_PROFILE.explosionRadius,chips});if(feel215.blasts.length>4)feel215.blasts.shift();return r;};
 const enemyHitBefore215=applyPlayerHitToEnemy;applyPlayerHitToEnemy=(e,...args)=>{const hp=e.hp,r=enemyHitBefore215(e,...args),weapon=args[2]??currentWeapon;if(e.hp<hp&&!e.lastShieldBlocked)e.feelHit215=({sidearm:.025,smg:.015,lmg:.035,shotgun:.075}[weapon]||0)*({tank:.35,shield:.5,boss:.25}[e.kind]||1);else e.feelHit215=0;return r;};
 function feelAssets215(){if(feelAssets215.cache)return feelAssets215.cache;const data=[-.5,0,-.5,0,0,0,1,0,-.5,0,.5,0,1,0,1,0,.5,0,.5,1,1,0,1,0,-.5,0,-.5,0,0,0,1,0,.5,0,.5,1,1,0,1,0,.5,0,-.5,1,0,0,1,0],ring=tex(tc(128,(c,n)=>{c.clearRect(0,0,n,n);const g=c.createRadialGradient(64,64,45,64,64,62);g.addColorStop(0,'rgba(240,204,145,0)');g.addColorStop(.48,'rgba(255,221,168,.65)');g.addColorStop(1,'rgba(210,187,146,0)');c.fillStyle=g;c.fillRect(0,0,n,n);}));return feelAssets215.cache={floor:mesh(data),ring,plain:detachmentUpgradeAssets().plain};}
-const blastRenderBefore215=renderBlastEffects;renderBlastEffects=vp=>{blastRenderBefore215(vp);if(!feel215?.blasts.length)return;const a=feelAssets215(),smoke=blastAssets().smoke;gl.depthMask(false);for(const b of feel215.blasts){const t=b.age,r=b.radius;if(t<.10)renderGlowBill(b.x,b.y+.18,b.z,r*1.55,r*1.55,T.bossAura,vp,[1,.65,.24,(1-t/.10)*.45],1.3);if(t<.38){const size=r*(.5+t*3.7);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);renderObj({x:b.x,y:groundHeight(b.x,b.z)+.035,z:b.z,sx:size,sy:1,sz:size,mesh:a.floor,t:a.ring,tint:[1,.87,.65,(1-t/.38)*.4],em:.8},vp);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}if(t>.10&&t<.95){const u=t-.1;for(const side of [-1,1])renderBill(b.x+side*r*u*.30,b.y+.2+u*.6,b.z,r*(.65+u),r*(.45+u*.7),smoke,vp,[.72,.64,.51,Math.min(1,u*8)*(1-u/.85)*.35],.1);}if(t<.95)for(const c of b.chips){const x=b.x+c.vx*t,z=b.z+c.vz*t,y=Math.max(groundHeight(x,z)+.04,b.y+c.vy*t-4*t*t);renderObj({x,y,z,sx:c.size,sy:c.size*.55,sz:c.size*.8,rot:c.turn+t*7,t:a.plain,tint:[.45,.40,.32,Math.min(1,(.95-t)*5)],em:.05},vp);}}gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(true);};
+const blastRenderBefore215=renderBlastEffects;renderBlastEffects=vp=>{blastRenderBefore215(vp);if(!feel215?.blasts.length)return;const a=feelAssets215(),smoke=blastAssets().smoke;gl.depthMask(false);for(const b of feel215.blasts){if(b.cameraOnly269)continue;const t=b.age,r=b.radius;if(t<.10)renderGlowBill(b.x,b.y+.18,b.z,r*1.55,r*1.55,T.bossAura,vp,[1,.65,.24,(1-t/.10)*.45],1.3);if(t<.38){const size=r*(.5+t*3.7);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);renderObj({x:b.x,y:groundHeight(b.x,b.z)+.035,z:b.z,sx:size,sy:1,sz:size,mesh:a.floor,t:a.ring,tint:[1,.87,.65,(1-t/.38)*.4],em:.8},vp);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);}if(t>.10&&t<.95){const u=t-.1;for(const side of [-1,1])renderBill(b.x+side*r*u*.30,b.y+.2+u*.6,b.z,r*(.65+u),r*(.45+u*.7),smoke,vp,[.72,.64,.51,Math.min(1,u*8)*(1-u/.85)*.35],.1);}if(t<.95)for(const c of b.chips){const x=b.x+c.vx*t,z=b.z+c.vz*t,y=Math.max(groundHeight(x,z)+.04,b.y+c.vy*t-4*t*t);renderObj({x,y,z,sx:c.size,sy:c.size*.55,sz:c.size*.8,rot:c.turn+t*7,t:a.plain,tint:[.45,.40,.32,Math.min(1,(.95-t)*5)],em:.05},vp);}}gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(true);};
 const pressureFlash215=document.createElement('div');pressureFlash215.id='pressureFlash215';pressureFlash215.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at center,transparent 30%,rgba(245,191,104,.24) 100%)';document.body.appendChild(pressureFlash215);
 const updateBefore215=update;update=dt=>{feelEnsure215();const paused=uiPaused||missionDone||activeLevel===2&&fpMapOpen||activeLevel===3&&f3?.map||activeLevel===4&&f4?.map||activeLevel===5&&f5?.map;if(feel215.weapon!==currentWeapon){feel215.weapon=currentWeapon;feel215.shotAge=10;feel215.cases=[];}if(!paused){feel215.clock+=dt;feel215.shotAge=Math.min(10,feel215.shotAge+dt);for(const c of feel215.cases)c.age+=dt;feel215.cases=feel215.cases.filter(c=>c.age<.55);for(const b of feel215.blasts)b.age+=dt;feel215.blasts=feel215.blasts.filter(b=>b.age<1.05);}if(feelReloading215())feel215.shotAge=10;const r=updateBefore215(dt);let flash=0;if(!paused&&!uiPaused&&!missionDone)for(const b of feel215.blasts)flash=Math.max(flash,Math.max(0,1-b.age/.10)*b.strength*(feelReduced215?.4:1));pressureFlash215.style.opacity=String(Math.min(.5,flash));return r;};
 
@@ -15645,7 +15645,7 @@ function terminalState250(p,selected){
  if(activeLevel===5){const done={f5_communications:f5.communications,f5_ops:f5.reported||f5.authorized&&!selected,f5_field:f5.field,f5_issue:f5.issued,f5_authorization:f5.authority,f5_override:f5.overrideReady};
   if(done[p.id])return 'COMPLETE';if(p.id==='f5_override'&&f5.overrideStarted)return 'PROCESSING';
   const groups={f5_communications:['operations'],f5_ops:[f5.authority?'return':'war'],f5_field:['bridge'],f5_issue:['logistics','stores'],f5_authorization:['planning'],f5_override:['control']};
-  
+
  }
  if(activeLevel===2&&p.id==='fp2_command'&&b1State?.authorized)return 'COMPLETE';
  if(activeLevel===4){const r=cr172();if(r){if(p.id==='f4_submit'&&r.pending)return 'PROCESSING';const done={f4_steps:r.checks.has('steps'),f4_coverage:r.checks.has('coverage'),f4_exhibit:r.package||r.disclosed,f4_disclose:r.disclosed,f4_statement:r.statement||r.attached,f4_attach:r.attached,f4_submit:r.stage>=4,f4_routing:plant176()?.routed,f4_diverter:plant176()?.diverted};if(done[p.id])return 'COMPLETE';}}
@@ -15838,7 +15838,7 @@ function f6Build256(){const a=f6Assets256();f6.rayOnly261=[];
  for(const [x,z]of [[166,10],[184,28]])f6Box256(x,3.25,z,1.3,6.5,1.3,T.metal,[.26,.32,.32,1],true);
  for(const [x,z]of [[2,16],[16,6],[33,4.6],[38,4.6],[24,10],[44,20],[102,30],[115,19],[164,32],[190,4]]){f6Box256(x,.5,z,1.1,1,1.0,T.crate,[.39,.40,.30,1],true);f6Box256(x,.99,z,.3,.02,.4,a.paper,[.9,.85,.7,1]);}
  f6Sign256(35,3.65,7.82,'EMERGENCY STORES / OPTIONAL','h',4.5,.45);
- f6Sign256(157.82,3.75,20,'COMMAND REMNANT|POLICE OPERATIONS WO','v',5,.7);
+
  f6Sign256(170,3.6,.18,'EXIT RELEASE / SHARED ELEVATOR','h',5.2,.5);
 
  for(const [type,x,z]of [['health_large',3,15],['ammo_smg',15,8],['b1_shells',15,16],['health_small',1.8,93],['ammo_smg',17.7,91.8],['b1_armour',33,5],['weapon_c8',35.2,4.7],['ammo_9mm',34.5,6.5],['ammo_762',37,5],['ammo_lidar',38,6.5],['health_large',79,70],['ammo_rocket',80,72],['armour_heavy',23,101],['health_large',32,35],['ammo_smg',103,78],['b1_shells',88,73],['health_large',104,39],['ammo_smg',188,5]])addGameplayPickup(type,x,z,{authored:true,tag:'F6_'+type+'_'+x});
@@ -15846,17 +15846,17 @@ function f6Build256(){const a=f6Assets256();f6.rayOnly261=[];
  for(const [kind,x,z]of [['shooter',32,14],['shooter',62,18],['flanker',94,37],['shooter',88,76],['charger',106,62],['shooter',132,67],['flanker',152,54],['shooter',105,35],['grenadier',114,20],['shooter',132,26],['shooter',151,20]]){const e=spawn(kind,x,z);e.f6guard256=true;e.aware=false;}
 }
 
-function f6Target256(){return !f6.power?[9,98.85]:!f6.escaped?[11.4,18.6]:!f6.bossDead?[176,20]:!f6.released?[170,-5.35]:[f6.controls.lift.x,f6.controls.lift.z];}
-function f6Objective256(){if(f6.departing)return 'DESCENDING / LOWER FACILITY';if(f6.blackout>0)return 'GENERATOR RESTART / EMERGENCY LIGHTING';if(!f6.power)return 'GENERATOR CHAMBER / RESTORE AUXILIARY POWER';if(!f6.escaped)return player.z>19?'BIOLOGICAL BREACH / RETREAT AND SEAL THE BLAST DOORS':'FORWARD REFUGE / SEAL THE BIOLOGICAL BLAST DOORS';if(!f6.bossDead)return f6.wo?'COMMAND REMNANT / DEFEAT THE POLICE OPERATIONS WO':'LOWER OPERATIONS / CROSS THE CAVERN TO THE OPERATIONS ANNEX';if(!f6.released)return 'EXIT RELEASE / AUTHORIZE THE RETURN ELEVATOR';return 'ENGINEERING RETURN / RETURN TO THE ENTRANCE ELEVATOR';}
+function f6Target256(){return !f6.power?[9,98.85]:!f6.escaped?[11.4,18.6]:!f6.bossDead?[176,20]:!f6.released?[170,-3.45]:[f6.controls.lift.x,f6.controls.lift.z];}
+function f6Objective256(){if(f6.departing)return 'DESCENDING / LOWER FACILITY';if(f6.blackout>0)return 'GENERATOR RESTART / EMERGENCY LIGHTING';if(!f6.power)return 'GENERATOR CHAMBER / RESTORE AUXILIARY POWER';if(!f6.escaped)return player.z>19?'BIOLOGICAL BREACH / RETREAT AND SEAL THE BLAST DOORS':'FORWARD REFUGE / SEAL THE BIOLOGICAL BLAST DOORS';if(!f6.bossDead)return f6.wo?'OPERATIONS HIVE / DEFEAT THE POLICE OPERATIONS WO':'LOWER OPERATIONS / CROSS THE CAVERN TO THE OPERATIONS ANNEX';if(!f6.released)return 'EXIT RELEASE / AUTHORIZE THE RETURN ELEVATOR';return 'ENGINEERING RETURN / RETURN TO THE ENTRANCE ELEVATOR';}
 function f6Crawler256(x,z,s,seed,region,swarm=false){const e=crawlerPlace226(seed,x,z,s,region);e.f6swarm256=swarm;e.encounterTag=swarm?'f6_blackout':'f6_wo_detail';e.f5group=null;const c=e.crawler226;c.nodes228=[{x,z,s:{...s}}];c.cool=1.1+(seed%5)*.23;c.engaged228=false;return e;}
 function f6Boss256(){if(f6.wo)return;const nodes=[];for(const z of [5,12,20,28,34])for(const [x,n]of [[158.02,1],[193.98,-1]])nodes.push({x,z,s:{type:'wall',normal:[n,0,0],axis:'z',height:2.5}});for(const x of [162,176,189])nodes.push({x,z:20,s:{type:'ceiling',axis:'x',roof256:6.5}});
- const e=createPolopsWO246(188,28,{region:[158.4,193.5,.5,37.5],nodes});e.hp=e.maxHp=110;e.woBoss256=true;e.crawler226.original={type:'wall',normal:[-1,0,0],axis:'z',height:2.5};e.crawler226.surface={...e.crawler226.original};e.crawler226.anchor={x:193.98,z:28};crawlerSurface226(e);e.crawler226.home={x:e.x,y:e.y,z:e.z};e.crawler226.phase='perch';e.crawler226.engaged228=true;e.crawler226.cool=1.5;f6.wo=e;boss=e;bossStarted=true;f6.gates.arenaEntry.scriptLocked=true;f6.gates.arenaEntry.target=0;sBossIntro();hudToast('POLICE OPERATIONS WO','Your request for relief has been returned.','danger',5);
+ const e=createPolopsWO246(188,28,{region:[158.4,193.5,.5,37.5],nodes});e.hp=e.maxHp=110;e.woBoss256=true;e.crawler226.original={type:'wall',normal:[-1,0,0],axis:'z',height:2.5};e.crawler226.surface={...e.crawler226.original};e.crawler226.anchor={x:193.98,z:28};crawlerSurface226(e);e.crawler226.home={x:e.x,y:e.y,z:e.z};e.crawler226.phase='perch';e.crawler226.engaged228=true;e.crawler226.cool=1.5;f6.wo=e;boss=e;bossStarted=true;f6.gates.arenaEntry.scriptLocked=true;f6.gates.arenaEntry.target=0;/* V267 command-link introduction below. */
 }
 function f6Flow256(){if(!f6||missionDone)return;
  if(f6.power&&!f6.escaped&&player.z<19&&f6.gates.refuge.target===0&&f6.gates.refuge.open<.12){f6.escaped=true;f6.gates.power.scriptLocked=false;hudToast('BIOLOGICAL CAVERN / ISOLATED','Blast doors sealed. Generator power has released the door into Lower Operations.','standard',5);}
  if(f6.power&&player.x>160&&player.z>2&&player.z<36&&!f6.wo)f6Boss256();
- if(f6.wo?.alive){for(const [phase,fraction]of [[1,.68],[2,.32]])if(f6.wo.hp<f6.wo.maxHp*fraction&&!f6['detail'+phase]){f6['detail'+phase]=true;for(const [x,z]of [[162,7],[190,34]])f6Crawler256(x,z,{type:'ceiling',axis:'x',roof256:6.5},800+phase*10+x,[158.4,193.5,.5,37.5]);hudToast('WO / RESERVE DETAIL','Wall contacts entering the command remnant.','danger',3);}}
- if(f6.wo&&!f6.wo.alive&&!f6.bossDead){f6.bossDead=true;red=true;bossStarted=false;for(const id of ['arenaEntry','arenaExit'])f6.gates[id].scriptLocked=false;f6.gates.arenaExit.target=1;sBossFinalPhase();hudToast('POLICE OPERATIONS WO / RELIEVED','Exit Release is available beyond the command remnant. Surviving contacts do not block it.','standard',6);}
+ f6WOPhase267();
+ if(f6.wo&&!f6.wo.alive&&!f6.bossDead){f6.bossDead=true;red=true;bossStarted=false;for(const id of ['arenaEntry','arenaExit'])f6.gates[id].scriptLocked=false;f6.gates.arenaExit.target=1;sBossFinalPhase();hudToast('POLICE OPERATIONS WO / RELIEVED','Exit Release is available beyond the Operations Hive. Surviving contacts do not block it.','standard',6);}
 }
 function f6Use256(p){if(p.id==='f6_generator'){if(f6.power||f6.blackout>0)return;f6.blackout=1.05;f6.generatorStarted=true;sEnvSwitch();tone(45,.95,'triangle',.05,25);b1Fade(1);return;}
  if(p.id==='f6_release'){if(!f6.bossDead){sTerminalDenied();hudToast('WO AUTHORITY RETAINED','Defeat the Police Operations WO to release the elevator.','standard',3);return;}if(f6.released)return;f6.released=true;p.used=true;f6.gates.shortcut.scriptLocked=f6.gates.release.scriptLocked=false;f6.gates.release.target=1;f6.lift.face.t=b1Label(['07','DESCENT AUTHORIZED']);f6.lift.display.t=b1Label(['07','RETURN TO CAR']);sTerminalAccess();hudToast('ELEVATOR RELEASED','Use the service shortcut and return to the original elevator.','standard',6);return;}
@@ -16371,13 +16371,244 @@ function f6Backend266(){const a=f6Assets256(),art=f6Art265();
 }
 const buildBefore266=f6Build256;f6Build256=()=>{buildBefore266();f6Backend266();f6Purpose266();f6Evidence266();f6.backend266=false;f6.ottawa266=false;};
 const flowBefore266=f6Flow256;f6Flow256=()=>{flowBefore266();if(f6.released&&!f6.backend266){f6.backend266=true;for(const [kind,x,z]of [['shooter',166,-16],['flanker',147,-20],['shooter',115,0]]){const e=spawn(kind,x,z);e.f6Return266=true;e.encounterTag='f6_service_return';}hudToast('ENGINEERING RETURN','Return through dispatch, technical stores and the service catwalk. Follow lift maintenance back to the entrance.','standard',5);}
- if(f6.released&&!f6.ottawa266&&player.x>69&&player.x<97&&player.z>1&&player.z<7){f6.ottawa266=true;tone(420,.08,'triangle',.018,90);hudToast('OTTAWA / RETURN LINK','We have your auxiliary signal. Return to the entrance elevator. Hold your report until you are clear.','standard',6);}};
+ if(f6.released&&!f6.ottawa266&&player.x>69&&player.x<97&&player.z>1&&player.z<7){f6.ottawa266=true;tone(420,.08,'triangle',.018,90);/* Editable return dialogue follows in f6Aftermath267. */}};
 function f6Evidence266(){const a=f6Assets256(),log=b1Label(['SHIFT LOG','E / READ'],'#c4ba91','#273331');for(const [x,y,z]of [[29.2,1.24,29.1],[130,1.38,17.35],[114.4,1.24,25.1],[150.3,1.24,5.1],[177,1.25,16],[166.3,1.24,-18.5],[116.3,1.24,-8],[54.3,1.24,2]])f6Prop265(x,y,z,.38,.025,.5,log,[1,1,1,1]);
  for(const [x,z]of [[166.7,-18.4],[150.7,5.1]]){f6Prop265(x,1.25,z,.5,.12,.35,T.metal,[.38,.43,.40,1]);const v=[];f5Tube231(v,[[x-.22,1.38,z-.05],[x-.22,1.43,z],[x+.22,1.43,z],[x+.22,1.38,z-.05]],.045);f6Mesh257(v,T.metal,[.50,.55,.48,1]);}
  const holes=tex(tc(128,(q,n)=>{q.clearRect(0,0,n,n);for(let i=0;i<11;i++){const x=18+(i*37)%95,y=13+(i*53)%100;q.fillStyle='#8e8873';q.beginPath();q.ellipse(x,y,4+i%3,3+i%2,i*.4,0,7);q.fill();q.fillStyle='#161c1b';q.beginPath();q.arc(x,y,2,0,7);q.fill();}}));f6Prop265(49.84,1.7,12.4,.012,1.2,1.0,holes,[1,1,1,1]);
  const blood=tex(tc(128,(q,n)=>{q.clearRect(0,0,n,n);q.fillStyle='#632920eb';q.beginPath();for(let i=0;i<18;i++){const t=i*Math.PI/9,r=32+10*Math.sin(i*2.7),x=64+Math.cos(t)*r,y=64+Math.sin(t)*r*.72;i?q.lineTo(x,y):q.moveTo(x,y);}q.closePath();q.fill();for(let i=0;i<24;i++){q.fillStyle=i%3?'#6b2923dc':'#3d201cdb';q.beginPath();q.arc(8+i*37%112,8+i*61%112,1+i%4,0,7);q.fill();}}));const old=f6Art265().stain;for(const o of objects)if(o.t===old)o.t=blood;
  f6Prop265(82.30,-1.6,77.5,.02,.45,.55,log,[1,1,1,1]);f6Prop265(126,1.5,-25.78,.55,.45,.02,log,[1,1,1,1]);
 }
+
+// V267 — operational control collapses. All new combat behaviour is local to the Floor 6 WO.
+const WO267={health:110,thresholds:[.68,.32],names:['THE OBSERVER','THE COORDINATOR','THE ANIMAL'],
+ dialogue:[['WO','Corporal Magnum. You are outside your assigned area of responsibility.'],['BROCK',"My area of responsibility is wherever I'm standing."],['WO','Your movement has not been authorized.'],['BROCK','Neither has your evolution.']],
+ returnDialogue:[['OTTAWA','Auxiliary signal received. Your recognition remains under administrative review. Return to the entrance elevator.'],['BROCK',"Keep reviewing. I'll keep doing your job."]],
+ // Authoring hooks receive {name, actor, phase, text}. Return true to replace the procedural fallback.
+ hooks:{sound:null,voice:null,music:null},introSeen:false};
+const WO_AUDIO267={scratch:[.32,310,.55],move:[.26,170,.5],tell:[.52,195,.8],land:[.26,53,.8],call:[.65,130,.8],pain:[.18,225,.45],transition:[.52,92,.7],feral:[.43,260,.65],death:[.95,66,.8],radio:[.13,900,.3],motor:[.6,70,.6],latch:[.3,45,.85],strike:[.22,90,.6],pulse:[.22,42,.19]};
+const audioFactoryBefore267=makeCombatAudio221;makeCombatAudio221=ctx=>{const a=audioFactoryBefore267(ctx),before=a.buffer;a.buffer=(kind,v=0)=>{if(!kind.startsWith('wo267_'))return before(kind,v);const key=kind+'_'+v;if(a.cache.has(key))return a.cache.get(key);const spec=WO_AUDIO267[kind.slice(6)]||WO_AUDIO267.scratch,[duration,hz,gain]=spec,b=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate),out=b.getChannelData(0);let low=0;for(let i=0;i<out.length;i++){const t=i/ctx.sampleRate,u=t/duration,noise=a.rand()*2-1;low+=(noise-low)*.12;const body=Math.sin(2*Math.PI*(hz*(1+v*.04)*t-hz*.22*t*t/duration)),env=Math.min(1,t/.018)*Math.pow(1-u,1.6);out[i]=gain*env*(body*.35+low*.65+noise*.10);}a.cache.set(key,b);return b;};return a;};
+function woCue267(name,actor=f6?.wo,volume=1){const w=actor?.wo267;if(w&&name!=='pulse')w.duck=1.1;if(WO267.hooks.sound?.({name,actor,phase:w?.phase}))return;if(combatAudioSync221())combatAudio221.play('wo267_'+name,name==='death'?'death':'impact',actor,volume);}
+function woCloseLine267(){const el=document.getElementById('woSubtitle267');if(el)el.style.display='none';const stack=document.getElementById('toastStack');if(stack)stack.style.visibility='';if(f6)f6.dialogue267=null;}
+function woLine267(line,duration=2.6){WO267.hooks.voice?.({name:line[0],text:line[1],actor:f6?.wo});let el=document.getElementById('woSubtitle267');if(!el){el=document.createElement('div');el.id='woSubtitle267';el.className='hudToast standard';el.style.cssText='position:fixed;left:50%;bottom:28%;transform:translateX(-50%);width:min(680px,86vw);min-width:0;z-index:14;text-align:center;pointer-events:none;animation:none';el.innerHTML='<div class="toastTitle"></div><div class="toastText"></div>';document.body.append(el);}el.querySelector('.toastTitle').textContent=line[0]+' / COMMAND LINK';el.querySelector('.toastText').textContent=line[1];el.querySelector('.toastText').style.cssText='font-size:14px;line-height:1.4';el.style.display='block';document.getElementById('toastStack').style.visibility='hidden';f6.dialogue267={remaining:duration};}
+function woClear267(from,to){
+ if(to.x<158.25||to.x>193.75||to.z<1.1||to.z>36.9||to.y<.8||to.y>(f6.hive268?9.3:5.7))return false;
+ // Body margins, not just an infinitely thin ray, protect pillars and furniture.
+ for(const [dx,dy,dz]of [[0,0,0],[.7,0,0],[-.7,0,0],[0,0,.8],[0,0,-.8],[0,.35,0],[0,-.35,0]]){const X=(p,d)=>p.x+(p.x<159||p.x>193?Math.sign(d)*Math.min(Math.abs(d),.18):d);if(!lineClear3D(X(from,dx),from.y+dy,from.z+dz,X(to,dx),to.y+dy,to.z+dz))return false;}
+ return true;
+}
+function woNodes267(e){const nodes=[];for(const z of [4,10,16,22,28,34])for(const [x,n]of [[158.02,1],[193.98,-1]])nodes.push({x,z,s:{type:'wall',normal:[n,0,0],axis:'z',height:2.5}});for(const x of [162,168,176,182,189,192])for(const z of [4,10,16,22,28,34])nodes.push({x,z,s:{type:'ceiling',axis:'x',roof256:6.5}});return nodes.filter(n=>{const p=crawlerNodePose228(e,n);return woClear267(p,p);});}
+const bossBefore267=f6Boss256;f6Boss256=()=>{if(f6.wo)return;bossBefore267();const e=f6.wo;e.hp=e.maxHp=WO267.health;e.crawler226.surface={type:'ceiling',axis:'x',roof256:6.5};e.crawler226.anchor={x:189,z:28};crawlerSurface226(e);e.crawler226.nodes228=woNodes267(e);e.wo267={phase:1,mode:'intro',timer:0,line:-1,details:new Set(),duck:0,music:0,moves:0,attacks:0,stuck:0};woCue267('scratch',e);};
+// Retire the old generic detail triggers in the source; this hook owns phase changes.
+function f6WOPhase267(){if(f6.wo?.alive)woThreshold267(f6.wo);}
+const evadeBefore267=crawlerEvade260;crawlerEvade260=(e,...args)=>activeLevel===6&&(e.woBoss256||e.assault268&&['tell','pounce','claw','recover'].includes(e.crawler226.phase))?false:evadeBefore267(e,...args);
+const hitBefore267=applyPlayerHitToEnemy;applyPlayerHitToEnemy=(e,damage,hit,weapon=currentWeapon)=>{if(activeLevel!==6||!e.woBoss256)return hitBefore267(e,damage,hit,weapon);const old=e.hp,charge=lidarShotCharge;
+ // The sprite is a crawler, but maximum-enforcement LIDAR uses the campaign boss cap.
+ if(weapon==='lidar'){damage=Math.min(damage,LIDAR_PROFILE.bossDamageCap);lidarShotCharge=Math.min(charge,.96);}
+ let result;try{result=hitBefore267(e,damage,hit,weapon);}finally{lidarShotCharge=charge;}
+ if(e.hp<old){woCue267(e.hp>0?'pain':'death',e);if(e.hp>0){if(e.wo267?.mode==='intro')woStart267(e);woThreshold267(e);}else{WO267.introSeen=true;woCloseLine267();WO267.hooks.music?.({name:'stop',actor:e});}}return result;};
+// V268 Operations Hive: one boss controller and a local assault profile; ordinary crawlers keep their existing AI.
+const HIVE268={boss:[null,{speed:4.4,travel:6.2,tell:.66,recover:.65,ground:3.1,melee:.52},{speed:4.65,travel:6.7,tell:.60,recover:.58,ground:3.6,melee:.49},{speed:5.05,travel:7,tell:.54,recover:.78,ground:8,melee:.45}],assault:{speed:3.35,tell:.48,recover:.53},commands:['Quick reaction force, deploy!','Contain and eliminate!','All stations, engage the intruder!','Operational priority one. Eliminate Magnum!'],taskDuration:4.5,taskInterval:9.5};
+WO267.names=['THE HUNTER','THE COMMANDER','THE BEAST'];WO267.dialogue=[['WO','Corporal Magnum. Your movement has not been authorized.'],['BROCK','Neither has your evolution.']];
+Object.assign(WO_AUDIO267,{slam:[.5,46,.85],scrabble:[.28,220,.6],melee:[.26,125,.65],task:[.7,145,.85],nest:[.4,340,.65]});
+function hiveState268(e){return e.woBoss256?e.wo267:e.assault268;}
+function hiveRecord268(e,kind){const w=hiveState268(e);w.history??=[];w.history.push({kind,time:f6.clock});if(w.history.length>48)w.history.shift();}
+function hiveSlot268(e){if(f6.clock<(f6.hiveNext268||0))return false;const active=enemies.filter(a=>a.alive&&(a.woBoss256||a.assault268)&&['tell','pounce','slam','melee'].includes(hiveState268(a)?.mode)).length;if(!e.woBoss256&&enemies.some(a=>a!==e&&a.alive&&a.assault268&&['tell','pounce','melee'].includes(a.assault268.mode)))return false;return active<2;}
+function hiveContact268(e,amount,radius,target=e){if(f6.clock-(f6.hiveHit268??-100)<.42||Math.hypot(player.x-target.x,player.z-target.z)>radius||Math.hypot(player.x-e.x,player.z-e.z)>radius||Math.abs(playerChestY()-e.y)>1.9||!lineClear3D(e.x,e.y,e.z,player.x,playerChestY(),player.z))return false;f6.hiveHit268=f6.clock;damagePlayer(amount,.8);return true;}
+function hiveMove268(e,to,node,speed,mode='relocate'){if(!woClear267(e,to))return false;const w=hiveState268(e);w.motion={from:{x:e.x,y:e.y,z:e.z},fromNode:e.crawler226.surface?{x:e.crawler226.anchor.x,z:e.crawler226.anchor.z,s:{...e.crawler226.surface}}:null,to,node,t:0,duration:Math.max(.25,Math.hypot(e.x-to.x,e.y-to.y,e.z-to.z)/speed)};w.mode=mode;e.crawler226.surface=null;e.crawler226.phase=['pounce','slam'].includes(mode)?'pounce':'evade228';if(e.woBoss256)woCue267(mode==='relocate'?'scrabble':'feral',e,.8);return true;}
+function woMoveTo267(e,to,node=null,speed=6.2,mode='relocate'){return hiveMove268(e,to,node,speed,mode);}
+function woRelocate267(e,ground=false){const w=e.wo267,p=HIVE268.boss[w.phase];if(ground)return hiveMove268(e,{x:e.x,y:.83,z:e.z},null,p.travel);let best=null,score=-Infinity;for(const node of e.crawler226.nodes228){const to=crawlerNodePose228(e,node),travel=Math.hypot(e.x-to.x,e.y-to.y,e.z-to.z),distance=Math.hypot(to.x-player.x,to.z-player.z);if(travel<1.1||travel>14||!woClear267(e,to))continue;const value=-Math.abs(distance-3.8)*1.7-travel*.19+(node.s.type==='ceiling'?1.2:0);if(value>score){best={to,node};score=value;}}if(!best)return false;w.moves++;return hiveMove268(e,best.to,best.node,p.travel);}
+function hivePursue268(e,dt,speed,role=0){const w=hiveState268(e),c=e.crawler226,d=Math.hypot(player.x-e.x,player.z-e.z);let x=player.x,z=player.z;if(d>2.6&&role){const angle=Math.atan2(e.z-player.z,e.x-player.x)+role*.55;x+=Math.cos(angle)*1.7;z+=Math.sin(angle)*1.7;}if(d<2.6&&d>.05){x=player.x+(e.x-player.x)/d*.95;z=player.z+(e.z-player.z)/d*.95;}e.speed=speed;const ox=e.x,oz=e.z;
+ // Reuse the engine's cached navigation around the planning island and columns.
+ enemyNavigate(e,x,z,dt);if(!crawlerInside226(c,e.x,e.z)){e.x=ox;e.z=oz;}e.y=groundHeight(e.x,e.z)+.83;c.surface=null;c.phase='ground';e.state='walk';w.stuck=d>2.2&&Math.hypot(e.x-ox,e.z-oz)<dt*.15?(w.stuck||0)+dt:0;return d;}
+function hiveTarget268(e,intercept=false){const w=hiveState268(e),v=w.preyVelocity||{x:0,z:0},perimeter=player.x<166||player.x>187||player.z<8||player.z>30,lead=intercept?(perimeter?Math.min(1.35,HIVE268.boss[w.phase].tell+Math.hypot(e.x-player.x,e.y-.83,e.z-player.z)/12.8):.18):0,cap=perimeter?6:.7;let x=player.x+Math.max(-cap,Math.min(cap,v.x*lead)),z=player.z+Math.max(-cap,Math.min(cap,v.z*lead));x=Math.max(159.3,Math.min(192.7,x));z=Math.max(1.7,Math.min(36.3,z));return{x,y:groundHeight(x,z)+.83,z};}
+function hiveTell268(e,kind='pounce'){if(!hiveSlot268(e))return false;const w=hiveState268(e),boss=!!e.woBoss256,p=boss?HIVE268.boss[w.phase]:HIVE268.assault,target=hiveTarget268(e,kind==='pounce'&&boss);if(kind!=='melee'&&!woClear267(e,target))return false;w.mode='tell';w.attackKind=kind;w.target=target;w.hit=false;const distance=Math.hypot(e.x-player.x,e.z-player.z)||1,front=((e.x-player.x)*Math.sin(player.yaw)-(e.z-player.z)*Math.cos(player.yaw))/distance;
+ w.timer=kind==='slam'?1.0:kind==='melee'?(boss?p.melee:.44):p.tell;if(front<.05)w.timer=Math.max(w.timer,boss?1.0:.75);if(!boss&&f6.clock<(w.taskUntil||0))w.timer=Math.max(.4,w.timer*.9);e.crawler226.phase=kind==='melee'?'claw':'tell';e.state='idle';f6.hiveNext268=f6.clock+.3;hiveRecord268(e,'warn_'+kind);if(boss){woCue267(kind==='slam'?'slam':'tell',e);if(kind==='slam'){w.slamCool=8;hiveDust268?.(e.x,e.y,e.z,5);}if(front<.05)hudToast('WO / REAR CONTACT','Move. The WO is committing to an attack.','danger',1.4);}else crawlerTell226(e);return true;}
+function hiveMotionStep268(e,dt){const w=hiveState268(e),c=e.crawler226,m=w.motion;if(!m)return false;m.t+=dt;const u=Math.min(1,m.t/m.duration),next={x:m.from.x+(m.to.x-m.from.x)*u,y:m.from.y+(m.to.y-m.from.y)*u,z:m.from.z+(m.to.z-m.from.z)*u};if(!woClear267(e,next)){w.motion=null;if(woClear267(e,m.from))hiveMove268(e,m.from,m.fromNode,5,'relocate');else{w.mode='hunt';w.timer=.15;}return true;}Object.assign(e,next);e.state='walk';
+ if(w.mode==='pounce'&&!w.hit&&hiveContact268(e,e.woBoss256?(w.phase===3?13:11):9,.83))w.hit=true;
+ if(u===1){const kind=w.mode;w.motion=null;c.surface=m.node?.s?{...m.node.s}:null;if(c.surface){c.anchor={x:m.node.x,z:m.node.z};c.original={...c.surface};}if(kind==='slam'){hiveImpact268(e,2.4);hiveContact268(e,13,2.4);}
+ if(kind==='pounce'||kind==='slam'){if(e.woBoss256){w.groundFor=HIVE268.boss[w.phase].ground;if(kind==='pounce')hiveImpact268(e,0);}w.mode='recover';w.timer=e.woBoss256?HIVE268.boss[w.phase].recover:HIVE268.assault.recover*(f6.clock<(w.taskUntil||0)?.8:1);c.phase='recover';}
+ else{w.mode='hunt';w.timer=.10;c.phase=c.surface?'perch':'ground';} }return true;}
+function hiveAdvance268(e,dt){const w=hiveState268(e),c=e.crawler226;if(hiveMotionStep268(e,dt))return true;if(w.mode==='recover'){c.phase='recover';e.state='idle';w.timer-=dt;if(w.timer<=0){w.mode='hunt';w.timer=.06;}return true;}
+ if(w.mode==='tell'){c.phase=w.attackKind==='melee'?'claw':'tell';w.timer-=dt;if(w.timer>0)return true;const kind=w.attackKind;if(kind==='melee'){w.mode='melee';w.timer=.16;w.hit=hiveContact268(e,e.woBoss256?(w.phase===3?11:9):7,e.woBoss256?1.55:1.25,w.target);c.phase='claw';if(e.woBoss256)woCue267('melee',e);}
+ else{const speed=kind==='slam'?18:e.woBoss256?(w.phase===3?14:12.8):10.5;if(!hiveMove268(e,w.target,null,speed,kind)){w.mode='hunt';w.timer=.15;return true;}w.attacks=(w.attacks||0)+1;w.evadesSinceAttack=0;}hiveRecord268(e,kind);return true;}
+ if(w.mode==='melee'){w.timer-=dt;if(w.timer<=0){w.chain=(w.chain||0)+1;w.mode='recover';w.timer=e.woBoss256?(w.chain%2===0?.95:.58):.50;c.phase='recover';}return true;}return false;}
+function woDetail267(e,stage){const w=e.wo267;if(w.details.has(stage))return;w.details.add(stage);f6['detail'+(stage-1)]=true;const nests=f6.hive268?.nests||[{x:162,z:4,roof:6.5},{x:190,z:34,roof:6.5},{x:190,z:4,roof:6.5},{x:162,z:34,roof:6.5}];const count=enemies.filter(a=>a.assault268).length;for(let i=0;i<2&&count+i<4;i++){const options=nests.map((n,id)=>({n,id,d:Math.hypot(n.x-player.x,n.z-player.z)})).filter(q=>!w.nestUsed?.has(q.id)).filter(q=>q.d>6).sort((a,b)=>a.d-b.d),q=options[0];if(!q)break;w.nestUsed??=new Set();w.nestUsed.add(q.id);const n=q.n,s={type:'ceiling',axis:'x',roof256:n.roof},a=f6Crawler256(n.x,n.z,s,840+count+i,[158.4,193.5,.5,37.5]);a.woDetail267=true;a.assault268={mode:'emerge',timer:.75,role:[-1,1,-2,2][count+i],attacks:0,slot:count+i,groundFor:8};a.crawler226.nodes228=woNodes267(a);a.aware=true;a.combatState='engage';a.crawler226.engaged228=true;a.crawler226.cool=0;a.encounterTag='f6_wo_assault';if(f6.hive268)f6.hive268.nestHot[q.id]=f6.clock+2;woCue267('nest',a,.8);}w.taskDue=f6.clock+.9;woCue267('call',e);hiveRecord268(e,'reserve_'+stage);}
+function woThreshold267(e){const w=e.wo267;if(!w||!e.alive||e.hp<=0)return;const phase=e.hp<e.maxHp*.32?3:e.hp<e.maxHp*.68?2:1;if(phase<=w.phase)return;for(let p=w.phase+1;p<=phase;p++)woDetail267(e,p);w.phase=phase;woCue267('transition',e);hiveRecord268(e,'phase_'+phase);if(w.mode==='intro')woStart267(e);w.timer=Math.min(w.timer||0,.2);}
+function woStart267(e){const w=e.wo267;if(w.mode!=='intro')return;WO267.introSeen=true;woCloseLine267();w.mode='hunt';w.timer=.08;w.music=0;w.groundFor=0;woCue267('transition',e,.8);WO267.hooks.music?.({name:'start',actor:e,phase:w.phase});}
+function hiveTask268(e){const w=e.wo267,detail=enemies.filter(a=>a.alive&&a.assault268);if(!detail.length){w.taskDue=f6.clock+HIVE268.taskInterval;return;}w.taskUntil=f6.clock+HIVE268.taskDuration;w.taskDue=f6.clock+HIVE268.taskInterval;woCue267('task',e);woLine267(['WO',HIVE268.commands[(w.taskCount||0)%HIVE268.commands.length]],2.1);w.taskCount=(w.taskCount||0)+1;hiveRecord268(e,'task');if(w.phase===2)w.coordinatedLift=true;for(const a of detail){const s=a.assault268;s.taskUntil=w.taskUntil;a.aware=true;a.navClock=0;if(s.mode==='hunt')s.timer=0;else if(s.mode==='recover')s.timer=Math.min(s.timer,.28);a.crawler226.cool=0;}}
+function woStep267(e,dt){const w=e.wo267,c=e.crawler226;if(!e.alive||e.hp<=0)return false;dt=Math.min(.05,dt);c.age+=dt;e.anim+=dt;e.pain=Math.max(0,(e.pain||0)-dt);e.fire=0;e.aware=true;e.combatState='engage';e.facing=Math.atan2(player.x-e.x,-(player.z-e.z));w.duck=Math.max(0,(w.duck||0)-dt);e.evade260=null;woThreshold267(e);
+ if(w.mode==='intro'){w.timer+=dt;if(WO267.introSeen){if(w.timer>.4)woStart267(e);return true;}const line=Math.floor((w.timer-.6)/2.3);if(line>=0&&line<2&&line!==w.line){w.line=line;woLine267(WO267.dialogue[line],2.3);}if(w.timer>5.3)woStart267(e);return true;}
+ if((e.cewFreeze||0)>0||(e.stun||0)>0){e.cewFreeze=Math.max(0,(e.cewFreeze||0)-dt);e.stun=Math.max(0,(e.stun||0)-dt);return true;}
+ const last=w.preyLast||{x:player.x,z:player.z};w.preyVelocity={x:Math.max(-5,Math.min(5,(player.x-last.x)/dt)),z:Math.max(-5,Math.min(5,(player.z-last.z)/dt))};w.preyLast={x:player.x,z:player.z};w.preySpeed=Math.hypot(w.preyVelocity.x,w.preyVelocity.z);w.slamCool=Math.max(0,(w.slamCool||0)-dt);w.dodgeCool=Math.max(0,(w.dodgeCool||0)-dt);w.music=(w.music||0)-dt;if(w.music<=0){w.music=w.phase===3?.46:w.phase===2?.68:.9;if(!WO267.hooks.music?.({name:'pulse',actor:e,phase:w.phase})&&w.duck<=0)woCue267('pulse',e,.38);}
+ if(w.phase>=2&&f6.clock>=(w.taskDue??Infinity)&&!['tell','pounce','slam','melee'].includes(w.mode))hiveTask268(e);
+ if(!c.surface&&!w.motion)w.groundFor=Math.max(0,(w.groundFor||0)-dt);if(hiveAdvance268(e,dt))return true;const p=HIVE268.boss[w.phase],distance=Math.hypot(e.x-player.x,e.z-player.z);w.timer=Math.max(0,(w.timer||0)-dt);w.aim=crawlerAimed260()===e?(w.aim||0)+dt:Math.max(0,(w.aim||0)-dt*3);
+ if(c.surface){c.phase='perch';if(w.timer===0&&distance<11.5&&lineClear3D(e.x,e.y,e.z,player.x,playerChestY(),player.z)){const slam=e.y>3&&distance<4.3&&w.slamCool===0&&(w.preySpeed<1.5||w.attacks%3===2);if(hiveTell268(e,slam?'slam':'pounce'))return true;}
+ if(w.timer===0){if(woRelocate267(e))return true;const down={x:e.x,y:.83,z:e.z};if(hiveMove268(e,down,null,p.travel))return true;w.timer=.15;}return true;}
+ if(w.phase<3&&w.aim>.85&&w.dodgeCool===0&&!(w.evadesSinceAttack>0)&&w.groundFor<1.2&&woRelocate267(e)){w.evades=(w.evades||0)+1;w.evadesSinceAttack=1;w.motion.reason='aim';w.dodgeCool=3.8;w.aim=0;return true;}if(w.coordinatedLift&&w.phase===2){w.coordinatedLift=false;if(woRelocate267(e))return true;}const before={x:e.x,z:e.z};hivePursue268(e,dt,p.speed);if(w.phase<3&&w.groundFor===0&&(w.chain||0)>=2&&w.timer===0&&woRelocate267(e)){w.groundFor=p.ground;w.chain=0;return true;}if(w.timer===0&&distance<1.65&&hiveTell268(e,'melee'))return true;
+ if(w.timer===0&&(w.groundFor===0||w.phase===3&&distance>6.5)&&distance>3.2&&distance<10.5&&lineClear3D(e.x,e.y,e.z,player.x,playerChestY(),player.z)&&hiveTell268(e,'pounce'))return true;
+ if(w.phase<3&&w.groundFor===0&&w.timer===0&&(distance>2.3||(w.chain||0)>=2)){if(woRelocate267(e)){w.groundFor=p.ground;w.chain=0;return true;}}if(w.stuck>.8){e.navClock=0;enemyNavigate(e,player.x+(e.x<player.x?-2.3:2.3),player.z+1.7,dt);w.stuck=0;}
+ if(w.phase<3&&w.aim>.85&&w.dodgeCool===0&&!(w.evadesSinceAttack>0)&&w.groundFor===0&&woRelocate267(e)){w.evades=(w.evades||0)+1;w.evadesSinceAttack=1;w.motion.reason='aim';w.dodgeCool=3.8;w.aim=0;return true;}return true;
+}
+function assaultStep268(e,dt){const w=e.assault268,c=e.crawler226;c.age+=dt;e.anim+=dt;e.pain=Math.max(0,(e.pain||0)-dt);e.aware=true;e.combatState='engage';e.fire=0;e.facing=Math.atan2(player.x-e.x,-(player.z-e.z));if((e.cewFreeze||0)>0||(e.stun||0)>0){e.cewFreeze=Math.max(0,(e.cewFreeze||0)-dt);e.stun=Math.max(0,(e.stun||0)-dt);return;}
+ if(e.evade260){w.motion=null;w.mode='hunt';enemyBefore267(e,dt);return;}
+ if(w.mode==='emerge'){w.timer-=dt;c.phase='perch';if(w.timer<=0){w.mode='hunt';w.timer=0;}return;}
+ if(hiveAdvance268(e,dt))return;c.evadeCool260=Math.max(0,(c.evadeCool260||0)-dt);w.aim=crawlerAimed260()===e?(w.aim||0)+dt:Math.max(0,(w.aim||0)-dt*3);if(w.aim>.7&&crawlerEvade260(e,'aim')){w.aim=0;w.motion=null;return;}w.timer=Math.max(0,(w.timer||0)-dt);const task=f6.clock<(w.taskUntil||0),d=Math.hypot(e.x-player.x,e.z-player.z);
+ if(c.surface){if(w.timer===0&&d<9&&hiveTell268(e,'pounce'))return;const to=hiveTarget268(e);to.x=Math.max(159.3,Math.min(192.7,to.x+w.role*2.2));if(!hiveMove268(e,to,null,7.2)){// Traverse toward a useful low wall/ceiling approach instead of cycling at the nest.
+ const nodes=c.nodes228.map(node=>({node,to:crawlerNodePose228(e,node)})).filter(q=>Math.hypot(q.to.x-e.x,q.to.y-e.y,q.to.z-e.z)>1&&woClear267(e,q.to)).sort((a,b)=>Math.hypot(a.to.x-player.x,a.to.z-player.z)-Math.hypot(b.to.x-player.x,b.to.z-player.z));if(nodes[0])hiveMove268(e,nodes[0].to,nodes[0].node,7.2);else hiveMove268(e,{x:e.x,y:.83,z:e.z},null,7.2);}return;}
+ hivePursue268(e,dt,HIVE268.assault.speed*(task?1.13:1),w.role);if(w.timer===0&&d<1.35){hiveTell268(e,'melee');return;}if(w.timer===0&&d>2.2&&d<(task?7.5:6)&&lineClear3D(e.x,e.y,e.z,player.x,playerChestY(),player.z))hiveTell268(e,'pounce');
+}
+// Cosmetic hooks exist before the geometry stage so AI checkpoints remain playable.
+function hiveDust268(x,y,z,n=6){for(let i=0;i<n&&particles.length<110;i++)particles.push({x:x+(Math.random()-.5)*1.1,y,z:z+(Math.random()-.5)*1.1,vx:(Math.random()-.5)*.5,vy:-.4-Math.random(),vz:(Math.random()-.5)*.5,life:.7,t:f6Assets256().paper,s:.035+Math.random()*.04});}
+function hiveImpact268(e,radius){if(!e.woBoss256)return;woCue267(radius?'slam':'land',e);hiveDust268(e.x,.22,e.z,radius?14:5);if(radius&&Math.hypot(e.x-player.x,e.z-player.z)<10&&feel215?.scene===feelScene215())feel215.blasts.push({age:0,strength:.20,cameraOnly269:true});}
+
+const enemyBefore267=updateEnemy;updateEnemy=(e,dt)=>{if(activeLevel===6&&e.woBoss256&&e.wo267&&e.alive){woStep267(e,Math.min(.05,dt));return;}
+ if(activeLevel===6&&e.assault268&&e.alive){assaultStep268(e,Math.min(.05,dt));return;}
+ if(activeLevel===6&&e.f6brood257&&woBroodContained267()&&e.z>20){e.fire=0;return;}
+ return enemyBefore267(e,dt);};
+document.addEventListener('keydown',ev=>{if(ev.code==='Enter'&&activeLevel===6&&!uiPaused&&!f6?.map&&f6?.wo?.wo267?.mode==='intro'){ev.preventDefault();ev.stopImmediatePropagation();woStart267(f6.wo);}},{capture:true});
+const hudBefore267=updatePresentationHud;updatePresentationHud=()=>{hudBefore267();if(activeLevel===6&&f6?.wo?.alive){const w=f6.wo.wo267;if(w)document.getElementById('bossPhaseLabel').textContent=w.mode==='intro'?'COMMAND LINK / ENTER TO SKIP':WO267.names[w.phase-1]+(w.mode==='tell'?' / POUNCE WARNING':w.mode==='recover'?' / RECOVERING':'');}};
+
+
+// Containment payoff and quiet aftermath; the accepted startup and pursuit pacing stay intact.
+function woBroodContained267(){const r=f6Room256(player.x,player.z);return !!(f6.contain267?.quiet&&f6.gates.refuge.open<.12&&!['Generator access tunnel','Cable alcove','Equipment alcove','Generator chamber','Observation service bay'].includes(r?.[0]));}
+const encounterBefore267=f6Encounter257;f6Encounter257=dt=>{if(woBroodContained267())return;return encounterBefore267(dt);};
+let woMapTexture267=null;
+const buildBefore267=f6Build256;f6Build256=()=>{buildBefore267();woCloseLine267();f6.contain267={quiet:false,latched:false,strikes:0,age:0,target:f6.gates.refuge.target,lastOpen:f6.gates.refuge.open};
+ const a=f6Assets256();f6.status267=[];for(const x of [7,11]){const o=f6Box256(x,2.85,19.72,.18,.3,.08,a.plain,[.65,.14,.08,1],false,.5);o.f5Moving=true;f6.status267.push(o);}
+ // Existing command island and pillars stay put. Fixed supplies are split across exposed corners.
+ for(const [type,x,z]of [['ammo_smg',161.5,30],['b1_shells',189.5,10],['health_small',163,4]])addGameplayPickup(type,x,z,{authored:true,tag:'F6_COMMAND_'+type});
+ // Wall displays identify safe perches; these are shallow decoration with no new blockers.
+
+ const mapTexture=woMapTexture267??=f6Readable257(tc(512,(q,n)=>{q.canvas.height=256;q.fillStyle='#142b31';q.fillRect(0,0,512,256);q.strokeStyle='#5e8587';q.lineWidth=2;for(let x=0;x<512;x+=32){q.beginPath();q.moveTo(x,0);q.lineTo(x,256);q.stroke();}for(let y=0;y<256;y+=32){q.beginPath();q.moveTo(0,y);q.lineTo(512,y);q.stroke();}q.strokeStyle='#c6b975';q.lineWidth=4;q.strokeRect(65,65,120,80);q.strokeRect(300,65,140,120);q.beginPath();q.moveTo(185,105);q.lineTo(300,105);q.stroke();q.fillStyle='#d6d1aa';q.font='bold 18px monospace';q.fillText('LOWER OPERATIONS / CREW ALLOCATION',20,28);q.font='16px monospace';q.fillStyle='#dd876d';q.fillText('AVAILABLE 00 / MISSING 14',20,225);}));f6Box256(176.4,1.245,16,1.7,.015,3.8,mapTexture,[1,1,1,1],false,.3);
+ // The existing workshop keeps one mundane, clean coffee corner beside the contaminated route.
+ f6Box256(27.2,.75,38.9,1.9,1.5,.7,T.metal,[.5,.54,.5,1],true);f6Box256(27.1,1.85,38.9,.65,.7,.55,T.metal,[.62,.64,.58,1]);f6Box256(27.1,1.88,38.61,.37,.35,.03,a.plain,[.13,.20,.21,1]);for(const x of [27.7,28])f6Box256(x,1.58,38.9,.13,.16,.13,a.plain,[.78,.76,.62,1]);f6Sign256(28,2.65,39.78,'KITCHENETTE / CLEAN YOUR OWN MUG','h',3.5,.35);
+ const geo=f6.controls.role_geology;geo.text+=' The latest chart classifies repeated wall contacts as routine seismic disturbance. Extermination request: awaiting approval.';
+ f6.controls.role_office.text+=' Availability: zero. Missing: fourteen. Reclassification to biological assets is pending.';
+ f6Sign256(145,2.7,.22,'QUARANTINE NOTICE|INFESTATION DOES NOT AUTHORIZE EARLY DISMISSAL','h',5,.65);
+ f6.returnStatus267=[];for(const [x,y,z]of [[126,2.4,-24.33],[120.25,1.55,5],[62,1.7,-1]]){const o=f6Box256(x,y,z,.22,.15,.05,a.plain,[.45,.19,.09,1],false,.35);o.f5Moving=true;f6.returnStatus267.push(o);}
+};
+function f6Aftermath267(dt){if(f6.dialogue267){f6.dialogue267.remaining-=dt;if(f6.dialogue267.remaining<=0)woCloseLine267();}const d=f6.gates.refuge,s=f6.contain267;if(!s)return;
+ if(s.target!==d.target){s.target=d.target;if(f6.power)woCue267('motor',{x:9,y:1.8,z:20});if(d.target){s.latched=false;s.quiet=false;s.age=0;s.strikes=0;}}
+ if(f6.escaped&&d.open<.12&&d.target===0){if(!s.latched){s.latched=true;s.age=0;s.strikes=0;woCue267('latch',{x:9,y:1.8,z:20});}s.age+=dt;if(s.strikes<3&&s.age>.65+s.strikes*.7){s.strikes++;woCue267(s.strikes===2?'scratch':'strike',{x:9,y:2.2,z:20.5},.8);}if(s.age>3.2)s.quiet=true;}else if(d.open>.12){s.quiet=false;}
+ for(const o of f6.status267){o.tint=s.latched?[.16,.68,.43,1]:d.target!==0?[.8,.48,.08,1]:[.65,.14,.08,1];o.em=!s.latched&&Math.abs(d.open-d.target)>.05?(Math.sin(f6.clock*12)>0?.8:.1):.55;}
+ if(!f6.power&&player.z>30&&player.z<88){const bit=player.z>65?2:1;if(!((f6.caveScratch267||0)&bit)){f6.caveScratch267=(f6.caveScratch267||0)|bit;woCue267('scratch',{x:bit===1?6.4:11.6,y:4.8,z:player.z+14},.32);}}
+ if(f6.bossDead&&!f6.commandDown267){f6.commandDown267=true;for(const o of f6.returnStatus267){o.tint=[.20,.65,.42,1];o.em=.85;}f6.controls.role_command.text+=' Command link lost. Local engineering control restored.';}
+ if(f6.ottawa266&&!f6.returnTalk267){f6.returnTalk267={age:0,line:-1};}
+ const talk=f6.returnTalk267;if(talk){talk.age+=dt;const line=Math.floor(talk.age/4.6);if(line<WO267.returnDialogue.length&&line!==talk.line){talk.line=line;woLine267(WO267.returnDialogue[line],4.5);}}
+}
+const updateBefore267=update;update=dt=>{const active=activeLevel===6&&f6&&!uiPaused&&!missionDone&&!f6.map;updateBefore267(dt);if(activeLevel!==6){const line=document.getElementById('woSubtitle267');if(line&&line.style.display!=='none')woCloseLine267();}if(active&&activeLevel===6&&f6&&!uiPaused&&!missionDone)f6Aftermath267(Math.min(.05,dt));};
+// Stage 2 — a command floor beneath a breached, calcified nesting vault.
+const HIVE_ROOM268=F6_ROOMS256.find(r=>r[0]==='Command remnant');HIVE_ROOM268[5]=10.4;
+function hiveRoof268(x,z){return 8.3+1.6*Math.sin(Math.PI*(x-158)/36)*Math.sin(Math.PI*z/38)+.20*Math.sin(x*.43)*Math.cos(z*.36);}
+let hiveArtCache268=null;
+function hiveArt268(){if(hiveArtCache268)return hiveArtCache268;const texture=(dead=false,task=false)=>f6Readable257(tc(512,(q,n)=>{q.canvas.height=320;q.fillStyle='#18241f';q.fillRect(0,0,512,320);q.strokeStyle='#b0a67e';q.lineWidth=4;q.strokeRect(7,7,498,306);q.fillStyle='#ddd2ac';q.font='bold 24px monospace';q.fillText('PERSONNEL / LIVE READINESS',20,39);q.font='21px monospace';for(const [i,line]of ['AVAILABLE PERSONNEL       0','PERSONNEL ON LEAVE        0','MEDICALLY UNFIT           0','BIOLOGICAL ASSETS       247'].entries())q.fillText(line,24,83+i*39);q.fillStyle=dead?'#ce8a5b':task?'#e4bd55':'#a4bd8f';q.font='bold 21px monospace';q.fillText(dead?'MINIMUM MANNING NO LONGER MET':task?'OPERATIONAL TASKING / ACTIVE':'OPERATIONAL READINESS: 100%',20,273);q.font='16px monospace';q.fillText(dead?'READINESS: FAILED / COMMAND LOST':'PERSONNEL ALLOCATION / WO AUTHORITY',20,299);}));
+ const bone=f6Readable257(tc(128,(q,n)=>{q.fillStyle='#8a8064';q.fillRect(0,0,n,n);for(let i=0;i<130;i++){const x=i*47%128,y=i*79%128,r=1+i%6;q.fillStyle=i%3?'#a69a75':'#514a38';q.beginPath();q.ellipse(x,y,r,r*.5,i,0,7);q.fill();}q.strokeStyle='#484133';q.lineWidth=1;for(let i=0;i<12;i++){q.beginPath();q.moveTo(i*13,0);q.lineTo(i*13-12,45);q.lineTo(i*13+5,80);q.stroke();}}));
+ return hiveArtCache268={bone,ready:texture(),task:texture(false,true),dead:texture(true)};}
+function hiveHigh268(...args){const o=f6Box256(...args,false);f6Ray261({...o});return o;}
+const floorBefore268=f6FloorBuild261;f6FloorBuild261=r=>{if(r[0]!=='Command remnant')return floorBefore268(r);const start=objects.length;floorBefore268(r);for(const o of objects.slice(start))if(o.y>9&&o.sy<.3){o.envHidden173=true;o.fpInvisiblePortal=true;o.f5Moving=true;o.polishNoCollision159=true;}
+ const rock=[];for(let x=158;x<194;x+=2)for(let z=0;z<38;z+=2){const X=Math.min(194,x+2),Z=Math.min(38,z+2);if([[166,9],[188,31],[188,9],[166,31]].some(p=>Math.hypot((x+X)/2-p[0],(z+Z)/2-p[1])<1.8))continue;f5Quad207(rock,[x,hiveRoof268(x,z),z],[x,hiveRoof268(x,Z),Z],[X,hiveRoof268(X,Z),Z],[X,hiveRoof268(X,z),z],[0,-1,0]);}const vault=f6Mesh257(rock,lairAssets271().skin,[.76,.68,.48,1],.17);vault.fp112Material=8;
+ // Surviving institutional ceiling tiles frame the rupture rather than hiding the playable overhead space.
+ for(let z=2;z<38;z+=4)for(const x of [160,192]){if(Math.round(z)%3===0)continue;f6Box256(x,6.45+(z%3)*.08,z,3.8,.16,3.8,T.metal,[.47,.48,.40,1]);}
+ for(let x=165;x<190;x+=4)for(const z of [2,36])if(Math.round(x)%3)f6Box256(x,6.5,z,3.8,.16,3.6,T.metal,[.52,.50,.42,1]);
+ // Upper boundary extensions also close the wall above adjacent lower-roof rooms.
+ hiveHigh268(158,5.6,19,.24,1.6,38,f6Assets256().wall,[.64,.63,.53,1]);
+ for(const x of [158,194])hiveHigh268(x,8.4,19,.24,4,38,f6CaveAssets257().rock,[.65,.62,.52,1]);for(const z of [0,38])hiveHigh268(176,8.4,z,36,4,.24,f6CaveAssets257().rock,[.64,.61,.51,1]);
+};
+woNodes267=e=>{const nodes=[];for(const z of [7,14,23,32])for(const [x,n]of [[158.18,1],[193.82,-1]])for(const height of [2.8,4.9])nodes.push({x,z,s:{type:'wall',normal:[n,0,0],axis:'z',height}});for(const x of [166,174,182,188])for(const z of [9,17,25,31])nodes.push({x,z,s:{type:'ceiling',axis:'x',roof256:hiveRoof268(x,z)}});return nodes.filter(n=>{const p=crawlerNodePose228(e,n);return woClear267(p,p);});};
+function hiveNest268(x,z,id){const h=f6.hive268,a=hiveArt268(),y=hiveRoof268(x,z)-.10,lip=[],throat=[];for(let i=0;i<14;i++){const t=i*Math.PI/7,T=(i+1)*Math.PI/7,p=(r,q,v)=>[x+Math.cos(q)*r,y+v,z+Math.sin(q)*r*.75];f5Quad207(lip,p(1.7,t,-.10),p(1.7,T,-.10),p(1.03,T,.10),p(1.03,t,.10),[0,-1,0]);f5Quad207(throat,p(1.03,t,.10),p(1.03,T,.10),[x,y-.04,z],[x,y-.04,z],[0,-1,0]);}f6Mesh257(lip,a.bone,[.86,.80,.62,1],.23);f6Mesh257(throat,f6Assets256().plain,[.035,.028,.02,1],0);
+ const body=[];for(let j=0;j<5;j++){const q=j*Math.PI*2/5;f6Lobe264(body,Math.cos(q)*1.45,0,Math.sin(q)*1.05,.57,.32,.46);}const o=f6Mesh257(body,f6Tissue264(),[.57,.46,.29,1],.16);Object.assign(o,{x,y:y+.05,z,f5Moving:true});h.pods.push(o);h.nests.push({x,z,roof:y+.03});h.nestHot[id]=0;
+ const rim=f6Box256(x-.9,y-.12,z,.18,.1,.35,f6Assets256().plain,[.42,.32,.13,1],false,.25);rim.f5Moving=true;h.nestLights.push(rim);
+}
+function hiveDesk268(){const a=f6Assets256();f6Box256(164,.88,5.6,3.8,.16,1.8,T.desk,[.48,.40,.27,1],true);for(const x of [162.3,165.7])for(const z of [4.95,6.25])f6Box256(x,.42,z,.10,.84,.10,T.metal,[.40,.44,.37,1],true);
+ f6Box256(164,.10,7.3,.8,.12,.8,T.metal,[.22,.28,.25,1]);f6Box256(164,.50,7.3,.75,.12,.72,T.metal,[.28,.34,.29,1],true);f6Box256(164,.86,7.65,.75,.8,.12,T.metal,[.28,.34,.29,1]);
+ f6Box256(162.8,1.02,5.3,.42,.10,.36,T.metal,[.41,.43,.30,1]);f6Box256(162.8,1.33,5.3,.055,.6,.055,T.metal,[.54,.49,.31,1]);f6Box256(162.8,1.66,5.3,.53,.16,.42,T.metal,[.64,.57,.30,1]);f6Box256(162.8,1.57,5.3,.4,.025,.32,a.plain,[.93,.75,.36,1],false,.85);
+ for(let i=0;i<3;i++)f6Box256(164+i*.02,.974+i*.009,5.25,.52,.012,.72,a.paper,[.83,.80,.66,1]);f6Box256(164.4,1.075,5.9,.17,.23,.17,a.plain,[.77,.76,.62,1]);f6Box256(164.4,1.194,5.9,.11,.012,.11,a.plain,[.13,.08,.03,1]);f6Box256(165.25,1.035,5.4,.55,.14,.40,T.metal,[.18,.23,.19,1]);f6Box256(165.25,1.15,5.4,.68,.12,.12,T.metal,[.16,.21,.17,1]);
+ f6Box256(164,.99,6.35,1.1,.20,.07,b1Label(['POLICE OPERATIONS WO'],'#17261f','#e0d1a4'),[1,1,1,1],false,.25);f6Box256(163.1,.98,5.95,.65,.018,.8,b1Label(['TASK ALLOCATION','FLOOR / WALL / CEILING'],'#4d5139','#d0c7a1'),[1,1,1,1]);}
+const buildBefore268=f6Build256;f6Build256=()=>{buildBefore268();const a=f6Assets256(),art=hiveArt268(),h=f6.hive268={nests:[],nestHot:[],nestLights:[],pods:[],phase:1,fixtures:[],eventDust:0};
+ // Keep the command island and lower cover; lift the former overhead girders into the breached vault.
+ for(const o of objects){if(o.x>158&&o.x<194&&o.z>=0&&o.z<=38){if(o.y===6.23&&o.sz===34){o.y=8.1;o.sx=.36;o.sz=38;o.tint=[.48,.43,.29,1];}if(o.y===3.25&&o.sx===1.3&&o.sy===6.5){o.t=a.wall;o.tint=[.68,.66,.55,1];}}}
+ for(const [x,z]of [[166,10],[184,28]])f6Box256(x,7.3,z,1.3,1.6,1.3,a.wall,[.67,.65,.54,1],true);
+ const bone=[],roots=[];for(const [x,z]of [[166,10],[184,28]])for(let i=0;i<8;i++){const y=3.6+i*.55,q=i*1.7;f6Lobe264(bone,x+Math.cos(q)*.58,y,z+Math.sin(q)*.58,.30,.39,.27);f6Taper258(roots,[[x+Math.cos(q)*.75,y,z+Math.sin(q)*.75],[x+Math.cos(q+.7)*.8,y+.55,z+Math.sin(q+.7)*.8],[x+Math.cos(q+1.4)*.68,y+1.0,z+Math.sin(q+1.4)*.68]],.07);}
+ for(const [x,z]of [[166,9],[188,31],[188,9],[166,31]]){const y=hiveRoof268(x,z);for(let i=0;i<5;i++){const q=i*1.7;f6Lobe264(bone,x+Math.cos(q)*1.7,y-.5,z+Math.sin(q)*1.3,.55,.25,.44);const end=[x+Math.cos(q)*2.1,y-2-(i%3)*.45,z+Math.sin(q)*1.7];f6Taper258(roots,[[x+Math.cos(q)*1.3,y-.2,z+Math.sin(q)],[x+Math.cos(q)*1.7,y-1,z+Math.sin(q)*1.4],end],.09);}}
+ for(const z of [5.6,35.1]){const arch=[];for(let i=0;i<=12;i++){const x=160+i*32/12;arch.push([x,6.2+2.8*Math.sin(Math.PI*i/12),z+.23*Math.sin(i*1.7)]);}f5Tube231(roots,arch,.16);for(let i=1;i<12;i+=2)f6Lobe264(bone,...arch[i],.32,.23,.30);}
+ const B=f6Mesh257(bone,art.bone,[.87,.80,.61,1],.14);B.fp112Material=8;f6Mesh257(roots,f6Tissue264(),[.49,.36,.25,1],.13);
+ // Stalactites and fractured upper rock remain above all ground traversal lanes.
+ const rock=[];for(const [x,z,len]of [[169,7,1.5],[180,33,1.6],[190,20,1.8],[162,28,1.3],[175,10,1.2]]){const top=hiveRoof268(x,z);for(let i=0;i<7;i++){const q=i*Math.PI*2/7,Q=(i+1)*Math.PI*2/7;f5Tri207(rock,[x+Math.cos(q)*.55,top,z+Math.sin(q)*.55],[x+Math.cos(Q)*.55,top,z+Math.sin(Q)*.55],[x+.12,top-len,z-.10],[Math.cos(q),-.3,Math.sin(q)]);}}f6Mesh257(rock,f6CaveAssets257().rock,[.64,.60,.48,1],.12);
+ for(const [i,p]of [[166,9],[188,31],[188,9],[166,31]].entries())hiveNest268(p[0],p[1],i);
+ hiveDesk268();const readiness=objects.find(o=>Math.abs(o.x-193.8)<.02&&Math.abs(o.z-9)<.02&&o.sy===2.2);if(readiness){readiness.t=art.ready;readiness.em=.7;readiness.f5Moving=true;h.readiness=readiness;}
+ for(const o of objects)if(o.x===193.72&&o.y===5.2&&o.z===9)o.t=b1Label(['PERSONNEL ALLOCATION / LIVE']);
+ f6Sign256(157.7,5.15,20,'POLICE OPERATIONS|PERSONNEL ALLOCATION AND RESOURCE MANAGEMENT','v',6.4,.85);
+ f6Sign256(164,3.15,.22,'POLICE OPERATIONS|DUTY OFFICE / NO APPOINTMENT REQUIRED','h',6,.6);
+ for(const [x,z]of [[162,8],[178,22],[190,31]])f6Pool265(x,z,11,.31,[1,.83,.52]);
+ for(const [x,z,y]of [[166,9,7.7],[188,31,7.7],[188,9,7.7],[166,31,7.7]]){const o=f6Box256(x,y,z,.8,.08,.3,a.plain,[.76,.66,.43,1],false,.7);o.f5Moving=true;h.fixtures.push(o);const roof=hiveRoof268(x,z);f6Box256(x,(roof+y)/2,z,.035,roof-y,.035,T.metal,[.3,.3,.22,1]);}
+ for(const [x,z]of [[160,31],[191,3],[188,35]]){const e=spawn('crawler',x,z);Object.assign(e,{alive:false,hp:0,state:'dead',deathTime:performance.now()-4000,y:.24,hiveHusk268:true});e.crawler226.surface=null;}
+ h.marker=[];for(let i=0;i<20;i++){const o=f6Box256(0,-30,0,.23,.015,.07,a.plain,[.91,.67,.23,1],false,.8);o.f5Moving=true;h.marker.push(o);}
+};
+const bossBefore268=f6Boss256;f6Boss256=()=>{if(f6.wo)return;bossBefore268();const e=f6.wo;e.crawler226.surface={type:'ceiling',axis:'x',roof256:hiveRoof268(188,25)};e.crawler226.anchor={x:188,z:25};crawlerSurface226(e);e.crawler226.nodes228=woNodes267(e);};
+
+// Stage 4 — cosmetic escalation only. No phase changes the arena's collision geometry.
+Object.assign(WO_AUDIO267,{foot:[.19,62,.48]});
+const cueBefore268=woCue267;woCue267=(name,actor=f6?.wo,volume=1)=>{if(!actor?.woBoss256||!['tell','slam','task'].includes(name))return cueBefore268(name,actor,volume);if(actor.wo267)actor.wo267.duck=1.2;if(WO267.hooks.sound?.({name,actor,phase:actor.wo267?.phase}))return;if(combatAudioSync221()){const a=combatAudio221;if(a.voices.size>=14){const old=[...a.voices].find(v=>v.group==='impact');if(old)a.stop(old);}a.play('wo267_'+name,'hiveWarning',actor,volume);}};
+hiveDust268=(x,y,z,n=6)=>{for(let i=0;i<n&&particles.length<110;i++)particles.push({x:x+(Math.random()-.5)*1.5,y,z:z+(Math.random()-.5)*1.5,vx:(Math.random()-.5)*.8,vy:y>3?-.6-Math.random():.6+Math.random()*.7,vz:(Math.random()-.5)*.8,life:.5+Math.random()*.35,t:f6.hive268?.dustTexture||f6Assets256().paper,s:.035+Math.random()*.055});};
+const impactBefore268=hiveImpact268;hiveImpact268=(e,radius)=>{impactBefore268(e,radius);if(f6.hive268&&radius)f6.hive268.impact={x:e.x,z:e.z,until:f6.clock+.4};};
+let hiveDustTexture268=null;
+const buildPresentationBefore268=f6Build256;f6Build256=()=>{buildPresentationBefore268();const h=f6.hive268;h.dustTexture=hiveDustTexture268??=tex(tc(32,(q,n)=>{q.clearRect(0,0,n,n);const g=q.createRadialGradient(16,16,1,16,16,15);g.addColorStop(0,'#aaa080b0');g.addColorStop(1,'#8c806000');q.fillStyle=g;q.fillRect(0,0,n,n);}));h.legacyLights=f6.lamps.filter(l=>l.x>158&&l.x<194&&l.z>0&&l.z<38);};
+function hivePresentation268(dt){const h=f6.hive268,e=f6.wo;if(!h)return;const w=e?.wo267,phase=w?.phase||1,task=!!(e?.alive&&f6.clock<(w?.taskUntil||0)),inside=player.x>155&&player.x<196&&player.z>-2&&player.z<40;
+ h.phase=phase;const alive=!!e?.alive,dead=!!f6.bossDead;for(const [i,o]of h.pods.entries()){o.sy=1+(dead?.012:phase===3?.085:phase===2?.055:.025)*Math.sin(f6.clock*(phase===3?3.8:2.2)+i*1.7);o.em=dead?.08:phase===3?.24:.16;}
+ for(const [i,o]of h.nestLights.entries()){const hot=!dead&&(f6.clock<h.nestHot[i]||task);o.tint=hot?[.82,.51,.17,1]:phase===3&&!dead?[.48,.20,.12,1]:[.37,.30,.16,1];o.em=hot?.9:dead?.08:.25;}
+ for(const [i,o]of [...h.fixtures,...h.legacyLights.map(l=>l.o)].entries()){const failed=phase===3&&!dead&&i===1,blink=phase>=2&&!dead&&i%2===0&&Math.sin(f6.clock*15+i)*Math.sin(f6.clock*6.7)>.58;o.em=failed?.015:blink?.10:.65;o.tint=failed?[.15,.15,.12,1]:i===0&&phase===3&&!dead?[.75,.32,.16,1]:[.83,.74,.52,1];}
+ if(h.readiness){const t=dead?hiveArt268().dead:task?hiveArt268().task:hiveArt268().ready;if(h.readiness.t!==t)h.readiness.t=t;}
+ const slam=alive&&(w.mode==='tell'&&['slam','pounce'].includes(w.attackKind)||w.mode==='slam'),impact=h.impact&&f6.clock<h.impact.until,center=slam?w.target:impact?h.impact:null,radius=impact?2.4*(1+(f6.clock-h.impact.until+.4)*.7):w?.attackKind==='pounce'?.85:2.4;
+ for(const [i,o]of h.marker.entries()){if(!center){o.envHidden173=true;o.fpInvisiblePortal=true;continue;}o.envHidden173=false;o.fpInvisiblePortal=false;const a=i*Math.PI*2/h.marker.length;o.x=center.x+Math.cos(a)*radius;o.z=center.z+Math.sin(a)*radius;o.y=.025;o.rot=-a+Math.PI/2;o.em=.65+.2*Math.sin(f6.clock*16);}
+ if(inside&&alive&&phase>=2){h.eventDust+=dt;if(h.eventDust>(phase===3?.48:.95)){h.eventDust=0;hiveDust268(166+(Math.floor(f6.clock*2)%5)*4,7.8,12+(Math.floor(f6.clock)%3)*8,phase===3?3:2);if(phase===3&&Math.floor(f6.clock)%2===0)for(let j=0;j<3&&particles.length<110;j++)particles.push({x:175.5,y:1.8,z:14.1,vx:(Math.random()-.5)*1.5,vy:.6+Math.random(),vz:(Math.random()-.5)*1.5,life:.2,t:T.spark,s:.06});}}
+ if(alive&&w.mode==='hunt'&&e.y<1.4){h.foot=(h.foot||0)+dt;if(h.foot>.65){h.foot=0;woCue267('foot',e,.38);}}
+ if(dead&&!h.dead){h.dead=true;hiveDust268(e?.x||176,e?.y||1,e?.z||20,10);for(const a of enemies)if(a.assault268)a.assault268.taskUntil=0;}
+}
+const updatePresentationBefore268=update;update=dt=>{const running=activeLevel===6&&f6&&!uiPaused&&!missionDone&&!f6.map;updatePresentationBefore268(dt);if(running&&activeLevel===6&&f6&&!uiPaused&&!missionDone)hivePresentation268(Math.min(.05,dt));};
+const hudBefore268=updatePresentationHud;updatePresentationHud=()=>{hudBefore268();const w=activeLevel===6&&f6?.wo?.alive&&f6.wo.wo267;if(!w||w.mode==='intro')return;const text=w.mode==='tell'?(w.attackKind==='slam'?'IMPACT SLAM / MOVE':w.attackKind==='melee'?'MELEE WINDUP':'POUNCE WARNING'):w.mode==='recover'?'RECOVERING':f6.clock<(w.taskUntil||0)?'OPERATIONAL TASKING':w.mode==='hunt'&&f6.wo.y<1.4?'GROUND PURSUIT':'HUNTING';document.getElementById('bossPhaseLabel').textContent=WO267.names[w.phase-1]+' / '+text;};
+
+
+// V270: present Exit Release to players approaching from the Hive.
+const terminalBefore270=f6Terminal256;
+f6Terminal256=(id,...args)=>{const start=objects.length,p=terminalBefore270(id,...args);if(id!=='release')return p;const x=p.screen.x,z=p.screen.z;
+ for(const o of objects.slice(start)){o.x=2*x-o.x;o.z=2*z-o.z;o.rot=(o.rot||0)+Math.PI;if(o.solid)o.collisionRot=(o.collisionRot||0)+Math.PI;}
+ p.x=2*x-p.x;p.z=2*z-p.z;return p;
+};
+let loosePaperTexture270=null;
+function loosePaper270(){if(loosePaperTexture270)return loosePaperTexture270;const c=tc(128,(q,n)=>{q.fillStyle='#d4cfb8';q.fillRect(0,0,n,n);q.strokeStyle='#aaa38b';q.lineWidth=1;q.strokeRect(5,5,118,118);q.fillStyle='#354a45';q.font='bold 10px monospace';q.fillText('INCIDENT REPORT',10,17);q.fillStyle='#8b8a77';q.fillRect(10,22,108,1);q.font='6px monospace';q.fillText('POLICE OPERATIONS',10,31);for(const y of [42,49,56,63,70,77,84,91])q.fillRect(10,y,80+(y%13),1);q.strokeStyle='#888c78';for(const x of [10,45,80])q.strokeRect(x,101,29,12);q.strokeStyle='#815746';q.lineWidth=2;q.strokeRect(82,30,33,13);q.fillStyle='#815746';q.font='6px monospace';q.fillText('FILE COPY',84,39);});return loosePaperTexture270=f6Readable257(c);}
+const buildBefore270=f6Build256;f6Build256=()=>{buildBefore270();const ream=f6Assets256().paper;for(const o of objects)if(o.t===ream&&o.sy<=.06)o.t=loosePaper270();};
+
+// V271 — the command centre has become a communal nesting chamber.
+let lairAssetsCache271=null;
+function lairAssets271(){if(lairAssetsCache271)return lairAssetsCache271;const skin=f6Readable257(tc(256,(q,n)=>{q.fillStyle='#51472f';q.fillRect(0,0,n,n);let seed=271;const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);for(let j=-1;j<5;j++)for(let i=-1;i<6;i++){const x=i*55+(j%2)*24+(rnd()-.5)*17,y=j*65+(rnd()-.5)*18,r=25+rnd()*14,g=q.createRadialGradient(x-8,y-10,2,x,y,r);g.addColorStop(0,'#a08a55');g.addColorStop(.55,'#70613c');g.addColorStop(1,'#302d1d');q.fillStyle=g;q.beginPath();for(let k=0;k<9;k++){const t=k*Math.PI*2/9,R=r*(.82+rnd()*.25),X=x+Math.cos(t)*R,Y=y+Math.sin(t)*R*1.2;k?q.lineTo(X,Y):q.moveTo(X,Y);}q.closePath();q.fill();q.strokeStyle='#25251a';q.lineWidth=3;q.stroke();q.strokeStyle='#b1a16a80';q.lineWidth=1;q.stroke();}for(let i=0;i<1200;i++){q.fillStyle=i%3?'#b5a46a20':'#171b1428';q.fillRect(rnd()*n,rnd()*n,1+rnd()*4,1+rnd()*3);}}));const resin=tex(tc(128,(q,n)=>{q.clearRect(0,0,n,n);const g=q.createRadialGradient(64,64,10,64,64,62);g.addColorStop(0,'#443a23c0');g.addColorStop(.65,'#5e4c2860');g.addColorStop(1,'#4a402000');q.fillStyle=g;q.fillRect(0,0,n,n);}));return lairAssetsCache271={skin,resin};}
+function lairPanel271(out,A,B,C,D,n,uv){f5Tri207(out,A,B,C,n,uv.slice(0,3));f5Tri207(out,A,C,D,n,[uv[0],uv[2],uv[3]]);}
+function lairEgg271(out,x,y,z,r,h){const p=(i,j)=>{const a=i*Math.PI/5,b=j*Math.PI/8,rr=Math.sin(b)*(.82+.20*(1-Math.cos(b)))*(1+.045*Math.sin(a*5+b*11));return[x+Math.cos(a)*rr*r,y+Math.cos(b)*h*.5,z+Math.sin(a)*rr*r*.83];};for(let i=0;i<10;i++)for(let j=0;j<8;j++){const A=p(i,j),B=p(i+1,j),C=p(i+1,j+1),D=p(i,j+1);f5Quad207(out,A,B,C,D,[(A[0]+C[0])/2-x,(A[1]+C[1])/2-y,(A[2]+C[2])/2-z]);}}
+function lairMoving271(data,x,y,z,tint){const o=f6Mesh257(data,lairAssets271().skin,tint,.18);Object.assign(o,{x,y,z,f5Moving:true});f6.hive268.pods.push(o);return o;}
+// Same four emergence positions and heights; larger organic lips surround the usable openings.
+hiveNest268=(x,z,id)=>{const h=f6.hive268,a=lairAssets271(),roof=hiveRoof268(x,z),lip=[],lining=[],cap=[],ribs=[],point=(r,q,y)=>[x+Math.cos(q)*r,y,z+Math.sin(q)*r*.75];
+ for(let i=0;i<20;i++){const q=i*Math.PI/10,Q=(i+1)*Math.PI/10,outer=3.25+.18*Math.sin(i*2.3+id),Outer=3.25+.18*Math.sin((i+1)*2.3+id);f5Quad207(lip,point(outer,q,roof-.12),point(Outer,Q,roof-.12),point(1.38,Q,roof-.35),point(1.38,q,roof-.35),[0,-1,0]);f5Quad207(lining,point(1.38,q,roof-.35),point(1.38,Q,roof-.35),point(.85,Q,roof+.58),point(.85,q,roof+.58),[0,-1,0]);f5Tri207(cap,point(.85,q,roof+.59),point(.85,Q,roof+.59),[x,roof+.59,z],[0,-1,0]);if(i%2===0)f6Taper258(ribs,[point(3.2,q,roof-.13),point(2.3,q+.04,roof-.32),point(1.4,q,roof-.39)],.11);}
+ f6Mesh257(lip,a.skin,[.87,.76,.49,1],.22);f6Mesh257(lining,hiveArt268().bone,[.43,.36,.24,1],.12);f6Mesh257(cap,f6Assets256().plain,[.028,.025,.017,1]);f6Mesh257(ribs,hiveArt268().bone,[.82,.75,.50,1],.20);
+ const brood=[];for(let i=0;i<8;i++){const q=i*Math.PI/4;lairEgg271(brood,Math.cos(q)*2.45,.02,Math.sin(q)*1.85,.43+(i%3)*.08,.65+(i%3)*.17);}lairMoving271(brood,x,roof-.11,z,[.79,.66,.39,1]);h.nests.push({x,z,roof:roof-.07});h.nestHot[id]=0;
+ const glow=[];f6Lobe264(glow,0,0,0,.18,.09,.14);const o=f6Mesh257(glow,f6Assets256().plain,[.42,.32,.13,1],.25);Object.assign(o,{x:x-2.55,y:roof-.34,z,f5Moving:true});h.nestLights.push(o);
+};
+const buildBefore271=f6Build256;f6Build256=()=>{buildBefore271();const a=lairAssets271(),bone=[],roots=[],silk=[],membrane=[];
+ // A shallow living mat covers the east wall without entering the crawler's wall lanes.
+ for(let z=14;z<37;z+=1.5)for(let y=2.35;y<8.3;y+=1.2){const Z=Math.min(37,z+1.5),Y=Math.min(8.3,y+1.2),x=(q,t)=>193.83-.035*Math.sin(q*1.6+t*2.1);lairPanel271(membrane,[x(z,y),y,z],[x(Z,y),y,Z],[x(Z,Y),Y,Z],[x(z,Y),Y,z],[-1,0,0],[[(z-14)/23,(y-2.35)/5.95],[(Z-14)/23,(y-2.35)/5.95],[(Z-14)/23,(Y-2.35)/5.95],[(z-14)/23,(Y-2.35)/5.95]]);}
+ f6Mesh257(membrane,a.skin,[.69,.60,.40,1],.20);
+ // Brood nursery on the far wall: large clustered cells and a dark central nesting recess.
+ const mound=[];for(let row=0;row<4;row++)for(let i=0;i<8;i++){const x=163.8+i*3.6+(row%2)*.6,y=2.8+row*1.5;if(x>190.7||Math.hypot((x-179)/4.3,(y-5.8)/2.5)<1)continue;f6Lobe264(mound,x,y,37.70,.95+.15*Math.sin(i+row),.78,.14);}
+ f6Mesh257(mound,a.skin,[.74,.62,.38,1],.20);
+ const mouth=[],dark=[],inner=[];const wall=(r,q,d)=>[179+Math.cos(q)*r*1.65,5.8+Math.sin(q)*r,37.65+d];for(let i=0;i<18;i++){const q=i*Math.PI/9,Q=(i+1)*Math.PI/9;f5Quad207(mouth,wall(2.5,q,0),wall(2.5,Q,0),wall(1.65,Q,-.15),wall(1.65,q,-.15),[0,0,-1]);f5Quad207(inner,wall(1.65,q,-.15),wall(1.65,Q,-.15),wall(1.2,Q,.17),wall(1.2,q,.17),[0,0,-1]);f5Tri207(dark,wall(1.2,q,.18),wall(1.2,Q,.18),[179,5.8,37.83],[0,0,-1]);}
+ f6Mesh257(mouth,hiveArt268().bone,[.78,.69,.44,1],.20);f6Mesh257(inner,a.skin,[.38,.31,.19,1],.12);f6Mesh257(dark,f6Assets256().plain,[.022,.022,.015,1]);
+ // Hanging brood sacs occupy peripheral upper corners, clear of the playable floor and ceiling routes.
+ for(const [x,z]of [[160.5,2.2],[191.2,2.4],[160.5,35.7],[191.2,35.6]]){const eggs=[],roof=hiveRoof268(x,z);for(let i=0;i<3;i++){const X=(i-1)*.57,Z=(i%2)*.30,Y=(i%2)*.32;lairEgg271(eggs,X,Y,Z,.43,1.5+(i%2)*.35);f6Taper258(roots,[[x+X,roof-.12,z+Z],[x+X+.13,7.5,z+Z],[x+X,6.5+Y,z+Z]],.07);}lairMoving271(eggs,x,5.75,z,[.76,.63,.37,1]);}
+ // Thick calcified growth climbs the far wall; fine connective strands tie the four nests into one hive.
+ for(const x of [161.5,168.5,188.5,192]){const path=[];for(let i=0;i<7;i++)path.push([x+.25*Math.sin(i*1.3),2.6+i*.95,37.55+.10*Math.sin(i)]);f5Tube231(bone,path,.15);}
+ const nests=f6.hive268.nests;for(const [i,j]of [[0,2],[0,3],[1,2],[1,3]]){const A=nests[i],B=nests[j];for(let strand=0;strand<4;strand++){const path=[];for(let k=0;k<=8;k++){const u=k/8,x=A.x+(B.x-A.x)*u+.22*Math.sin(u*6+strand),z=A.z+(B.z-A.z)*u+strand*.16,y=hiveRoof268(x,z)-.16-.05*Math.sin(u*Math.PI);path.push([x,y,z]);}f5Tube231(silk,path,.018+strand*.004);}}
+ f6Mesh257(bone,hiveArt268().bone,[.72,.64,.43,1],.16);f6Mesh257(roots,a.skin,[.51,.43,.28,1],.13);f6Mesh257(silk,f6Assets256().plain,[.63,.61,.42,1],.20);
+ for(const [x,z]of [[160.5,35.7],[191.2,35.6],[188.3,37.1],[166,37.1]])f6Box256(x,.016,z,2.3,.008,1.4,a.resin,[1,1,1,1]);
+ for(const [x,z]of [[178,29],[187,28]])f6Pool265(x,z,7,.19,[1,.76,.39]);
+};
 })();
 
 
