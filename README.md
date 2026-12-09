@@ -2,21 +2,21 @@
 
 A military police FPS.
 
-[Download the latest build — V272: Infested Command](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_272_INFESTED_COMMAND.html)
+[Download the latest build — V273: Operations Atrium](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_273_OPERATIONS_ATRIUM.html)
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 6 · Lower Operations. Campaign continuation from Floor 5 is also supported.
 
-[V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
+[V273 expansion notes](V14_6B_273_NOTES.md) · [V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
 
 ## Retained game builds
 
 | Version | Build |
 | --- | --- |
+| V273 | [Operations Atrium](MP_SHOOT_V14_6B_273_OPERATIONS_ATRIUM.html) |
 | V272 | [Infested Command](MP_SHOOT_V14_6B_272_INFESTED_COMMAND.html) |
 | V271 | [Brood Lair](MP_SHOOT_V14_6B_271_BROOD_LAIR.html) |
 | V270 | [Exit Release / Paper Readability](MP_SHOOT_V14_6B_270_EXIT_RELEASE_PAPER_READABILITY.html) |
 | V269 | [Operations Hive / Slam Freeze Fix](MP_SHOOT_V14_6B_269_HIVE_SLAM_FREEZE_FIX.html) |
-| V268 | [The Operations Hive](MP_SHOOT_V14_6B_268_OPERATIONS_HIVE.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
