@@ -2,21 +2,21 @@
 
 A military police FPS.
 
-[Download the latest build — V279: Garrison Connections — Level 7](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_279_GARRISON_CONNECTIONS.html)
+[Download the latest build — V280: Order and Authority — Level 7](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_280_ORDER_AND_AUTHORITY.html)
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 7 · Garrison. Campaign continuation from Floor 6 is also supported. Earlier floors remain available.
 
-[V279 connection and collision fixes](V14_6B_279_NOTES.md) · [V278 blast-door fix](V14_6B_278_NOTES.md) · [V277 redesign notes](V14_6B_277_NOTES.md) · [V276 Level 7 notes](V14_6B_276_NOTES.md) · [V275 full review and validation](V14_6B_275_NOTES.md) · [V274 passage-fix notes](V14_6B_274_NOTES.md) · [V273 expansion notes](V14_6B_273_NOTES.md) · [V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
+[V280 layout and standards](V14_6B_280_NOTES.md) · [V279 connection and collision fixes](V14_6B_279_NOTES.md) · [V278 blast-door fix](V14_6B_278_NOTES.md) · [V277 redesign notes](V14_6B_277_NOTES.md) · [V276 Level 7 notes](V14_6B_276_NOTES.md) · [V275 full review and validation](V14_6B_275_NOTES.md) · [V274 passage-fix notes](V14_6B_274_NOTES.md) · [V273 expansion notes](V14_6B_273_NOTES.md) · [V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
 
 ## Retained game builds
 
 | Version | Build |
 | --- | --- |
+| V280 | [Order and Authority — Level 7](MP_SHOOT_V14_6B_280_ORDER_AND_AUTHORITY.html) |
 | V279 | [Garrison Connections — Level 7](MP_SHOOT_V14_6B_279_GARRISON_CONNECTIONS.html) |
 | V278 | [Rigid Blast Doors — Level 7](MP_SHOOT_V14_6B_278_RIGID_BLAST_DOORS.html) |
 | V277 | [Brass and Fire — Level 7](MP_SHOOT_V14_6B_277_BRASS_AND_FIRE.html) |
 | V276 | [Garrison — Level 7](MP_SHOOT_V14_6B_276_GARRISON.html) |
-| V275 | [Level 6 Final Review](MP_SHOOT_V14_6B_275_LEVEL6_FINAL_REVIEW.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
