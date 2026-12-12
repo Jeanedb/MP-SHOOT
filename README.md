@@ -4,7 +4,7 @@ A military police FPS.
 
 [Download the latest build — V282: Monumental Authority — Level 7](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_282_MONUMENTAL_AUTHORITY.html)
 
-[Separate experiment — Level 6 Material Visual Lab 15](LEVEL6_VISUAL_LAB_15.md): reflective steel door and rebuilt cab, engine cover and tracks; compare with F8. The normal build above keeps its existing appearance.
+[Separate experiment — Level 6 Material Visual Lab 16](LEVEL6_VISUAL_LAB_16.md): steel-finished rig and functional-looking blast-door controls; compare with F8. The normal build above keeps its existing appearance.
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 7 · Garrison. Campaign continuation from Floor 6 is also supported. Earlier floors remain available.
 
