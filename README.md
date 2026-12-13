@@ -2,23 +2,23 @@
 
 A military police FPS.
 
-[Download the latest build — V291: Garrison Facilities — Level 7](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_291_GARRISON_FACILITIES.html)
+[Download the latest build — V292: Gallery Entrance Wall — Level 7](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_292_GALLERY_ENTRANCE_WALL.html)
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
 Download the HTML file and open it in your browser to play. For the new first-playable level, choose Mission Select → Floor 7 · Garrison. Campaign continuation from Floor 6 is also supported. Earlier floors remain available.
 
-[V291 doorways and facilities](V14_6B_291_NOTES.md) · [V290 atmosphere and editing](V14_6B_290_NOTES.md) · [V289 combat and lockdown](V14_6B_289_NOTES.md) · [V288 wing purpose and consequences](V14_6B_288_NOTES.md) · [V287 assignment flow and fixes](V14_6B_287_NOTES.md) · [V286 cavern stalactites](V14_6B_286_NOTES.md) · [V285 entrance pass](V14_6B_285_NOTES.md) · [V284 range and gym pass](V14_6B_284_NOTES.md) · [V283 structural pass](V14_6B_283_NOTES.md) · [V282 thermal plant and entrance](V14_6B_282_NOTES.md) · [V281 facilities and expansion](V14_6B_281_NOTES.md) · [V280 layout and standards](V14_6B_280_NOTES.md) · [V279 connection and collision fixes](V14_6B_279_NOTES.md) · [V278 blast-door fix](V14_6B_278_NOTES.md) · [V277 redesign notes](V14_6B_277_NOTES.md) · [V276 Level 7 notes](V14_6B_276_NOTES.md) · [V275 full review and validation](V14_6B_275_NOTES.md) · [V274 passage-fix notes](V14_6B_274_NOTES.md) · [V273 expansion notes](V14_6B_273_NOTES.md) · [V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
+[V292 gallery entrance wall](V14_6B_292_NOTES.md) · [V291 doorways and facilities](V14_6B_291_NOTES.md) · [V290 atmosphere and editing](V14_6B_290_NOTES.md) · [V289 combat and lockdown](V14_6B_289_NOTES.md) · [V288 wing purpose and consequences](V14_6B_288_NOTES.md) · [V287 assignment flow and fixes](V14_6B_287_NOTES.md) · [V286 cavern stalactites](V14_6B_286_NOTES.md) · [V285 entrance pass](V14_6B_285_NOTES.md) · [V284 range and gym pass](V14_6B_284_NOTES.md) · [V283 structural pass](V14_6B_283_NOTES.md) · [V282 thermal plant and entrance](V14_6B_282_NOTES.md) · [V281 facilities and expansion](V14_6B_281_NOTES.md) · [V280 layout and standards](V14_6B_280_NOTES.md) · [V279 connection and collision fixes](V14_6B_279_NOTES.md) · [V278 blast-door fix](V14_6B_278_NOTES.md) · [V277 redesign notes](V14_6B_277_NOTES.md) · [V276 Level 7 notes](V14_6B_276_NOTES.md) · [V275 full review and validation](V14_6B_275_NOTES.md) · [V274 passage-fix notes](V14_6B_274_NOTES.md) · [V273 expansion notes](V14_6B_273_NOTES.md) · [V272 visual notes](V14_6B_272_NOTES.md) · [V271 lair notes](V14_6B_271_NOTES.md) · [V270 visual-fix notes](V14_6B_270_NOTES.md) · [V269 freeze-fix notes](V14_6B_269_NOTES.md) · [V268 development and validation report](V14_6B_268_NOTES.md)
 
 ## Retained game builds
 
 | Version | Build |
 | --- | --- |
+| V292 | [Gallery Entrance Wall — Level 7](MP_SHOOT_V14_6B_292_GALLERY_ENTRANCE_WALL.html) |
 | V291 | [Garrison Facilities — Level 7](MP_SHOOT_V14_6B_291_GARRISON_FACILITIES.html) |
 | V290 | [Garrison Atmosphere — Level 7](MP_SHOOT_V14_6B_290_GARRISON_ATMOSPHERE.html) |
 | V289 | [Inspection Lockdown — Level 7](MP_SHOOT_V14_6B_289_INSPECTION_LOCKDOWN.html) |
 | V288 | [Garrison Wings — Level 7](MP_SHOOT_V14_6B_288_GARRISON_WINGS.html) |
-| V287 | [Garrison Assignments — Level 7](MP_SHOOT_V14_6B_287_GARRISON_ASSIGNMENTS.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
