@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.288 Garrison Wings</title>
+  <title>MP SHOOT — V14.6B.293 Ramp Wall Correction</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -312,12 +312,14 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 .f7Task287{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
 .f7Task287.pending{color:#c9bd9d}.f7Task287.complete{color:#77cda2}
 .f7Lift287{color:#efc451;text-align:right;border-top:1px solid #756443;padding-top:4px}
+#f7Encounter289{display:none;position:absolute;left:50%;top:78px;transform:translateX(-50%);width:min(400px,38vw);padding:9px 12px;background:#0b131be8;border:1px solid #8c794c;color:#ded3b6;font:11px/1.4 Consolas,monospace;text-align:center;pointer-events:none}
+#f7Encounter289 b{display:block;color:#f0c865;letter-spacing:.6px;font-size:12px}#f7Encounter289 span{display:block;margin-top:3px}#f7Encounter289 div{height:5px;background:#252e32;margin-top:7px}#f7Encounter289 i{display:block;height:100%;background:#d9af58;width:0}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.288 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.293 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -417,7 +419,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.288 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.293 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -631,7 +633,7 @@ function updatePresentationHud(){
   const ds=document.getElementById('debugStats');if(ds){const live=enemies.filter(e=>e.alive).sort((a,b)=>Math.hypot(a.x-player.x,a.z-player.z)-Math.hypot(b.x-player.x,b.z-player.z))[0];ds.innerHTML=`POS ${player.x.toFixed(1)}, ${player.z.toFixed(1)}<br>YAW ${player.yaw.toFixed(2)} // HP ${Math.ceil(hp)} // ARM ${Math.ceil(armor)}<br>WEAPON ${currentWeapon==='smg'?'C8 CARBINE':currentWeapon==='lmg'?'C6 GPMG':currentWeapon==='launcher'?'CARL GUSTAF':currentWeapon==='lidar'?'LIDAR ENFORCEMENT':currentWeapon.toUpperCase()}${currentWeapon==='smg'&&adsAmount>.65?' // ADS':''}${currentWeapon==='lmg'&&c6MoveSlow>0?' // BRACED':''}${currentWeapon==='launcher'&&cgReload>0?' // RELOADING':''} // SCORE ${score}<br>NEAREST ${live?live.kind.toUpperCase()+' // '+(live.combatState||live.state).toUpperCase():'NONE'}<br>POINTER ${document.pointerLockElement===canvas?'LOCKED':'FREE'}`;}
 }
 
-const VS=`attribute vec3 aPos;attribute vec2 aUV;attribute vec3 aNormal;uniform mat4 uMVP,uModel;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){vec4 w=uModel*vec4(aPos,1.0);vWorld=w.xyz;vUV=aUV;vNormal=mat3(uModel)*aNormal;gl_Position=uMVP*vec4(aPos,1.0);}`;const FS=`precision mediump float;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;uniform sampler2D uTex;uniform vec4 uTint;uniform vec4 uLightPos[4];uniform vec3 uLightColor[4];uniform vec4 uLidarHole217;uniform vec4 uOpsFlicker234[2];uniform float uLavaTime235;uniform float uGarrison277;uniform vec3 uEye277;uniform float uDigLighting259;uniform float uCavern261;uniform float uEmissive;uniform float uExteriorEnabled;uniform vec4 uArchive143;uniform vec4 uArchiveScare170;uniform float uGallery112;uniform float uMaterial112;uniform float uVisual115;uniform sampler2D uLightMap115;uniform vec4 uLightBounds115;void main(){vec2 uv=vUV;if(uMaterial112>0.5){if(uMaterial112>10.5)uv=vec2(vWorld.x*.35,vWorld.y*.22+uLavaTime235*.24);else if(uMaterial112>9.5)uv=vWorld.xz*.22+vec2(0.0,uLavaTime235*.035);else if(uMaterial112>7.5)uv=(abs(vNormal.y)>.5?vWorld.xz:abs(vNormal.x)>.5?vWorld.zy:vWorld.xy)/1.6;else if(uMaterial112>6.5)uv=vec2(abs(vNormal.x)>.5?vWorld.z:vWorld.x,vWorld.y)/vec2(.6,2.4);else if(uMaterial112>5.5)uv=vWorld.xz/4.0;else if(uMaterial112>4.5)uv=vWorld.xz/vec2(.6,2.4);else if(uMaterial112>3.5)uv=vWorld.xz/.64;else if(uMaterial112<2.5)uv=vWorld.xz/(uMaterial112<1.5?1.2:1.2);else uv=vec2(abs(vNormal.x)>.5?vWorld.z:vWorld.x,vWorld.y)/vec2(2.4,3.85);}vec4 t=texture2D(uTex,uv)*uTint;if(t.a<.05)discard;if(uLidarHole217.z>0.0){float hole=length((vUV-uLidarHole217.xy)/uLidarHole217.zw);if(hole<1.0)discard;float rim=(1.0-smoothstep(1.0,1.35,hole))*.90;t.rgb=mix(t.rgb,vec3(.32,1.0,.85),rim);}vec3 n=normalize(vNormal);float amb=.22;vec3 light=vec3(amb);for(int i=0;i<4;i++){vec3 d=uLightPos[i].xyz-vWorld;float dist=length(d);float nd=max(0.0,dot(n,normalize(d)));float att=max(0.0,1.0-dist/uLightPos[i].w);light+=uLightColor[i]*(.18+nd*.82)*att*att;}if(uVisual115>.5 && !(uGallery112>.5 && vWorld.x>=-20.09 && vWorld.x<=15.89 && vWorld.z>=-18.0 && vWorld.z<=-.31)){vec2 luv=(vWorld.xz-uLightBounds115.xy)/uLightBounds115.zw;light=texture2D(uLightMap115,luv).rgb*(.87+.13*abs(n.y));}for(int ops234=0;ops234<2;ops234++){vec4 f=uOpsFlicker234[ops234];if(f.w>.001){float pool=max(0.0,1.0-distance(vWorld.xz,f.xy)/max(.01,f.z));light*=1.0-f.w*pool*pool;}}float archive143=uArchive143.w*step(-65.90,vWorld.x)*step(vWorld.x,-8.10)*step(-17.90,vWorld.z)*step(vWorld.z,15.90);if(archive143>.5){vec2 cell144=floor((vWorld.xz-vec2(-66.0,-18.0))/vec2(4.833333,4.857143));vec2 center144=vec2(-66.0,-18.0)+(cell144+.5)*vec2(4.833333,4.857143);float phase144=dot(cell144,vec2(.73,1.37));float id144=cell144.x+12.0*cell144.y;float stable144=step(abs(id144-11.0),.1)+step(abs(id144-26.0),.1)+step(abs(id144-72.0),.1)+step(abs(id144-81.0),.1);float pool=max(0.0,1.0-distance(vWorld.xz,center144)/4.2);float failure=smoothstep(.20,.42,sin(uArchive143.z*2.1+phase144)+.45*sin(uArchive143.z*4.7+phase144));light*=mix(1.0,.32+.68*failure,pool*(1.0-min(1.0,stable144)));light*=vec3(.92,1.0,.91);light=max(light,vec3(.30,.34,.27)*max(0.0,1.0-distance(vWorld.xz,uArchive143.xy)/5.0));}float parking=step(35.52,vWorld.z)*step(vWorld.x,-16.64);float yard=step(30.4,vWorld.z)*step(22.24,vWorld.x);float impound=step(31.04,vWorld.z)*step(10.08,vWorld.x)*step(vWorld.x,22.24);float serviceApron=step(45.92,vWorld.z)*step(-16.64,vWorld.x)*step(vWorld.x,10.08);float outdoor=uExteriorEnabled*max(max(parking,yard),max(impound,serviceApron));vec3 daylight=vec3(.49,.55,.60)+vec3(.35,.34,.29)*max(0.0,dot(n,normalize(vec3(-.5,.9,-.35))));light=mix(light,daylight,outdoor);float gallery=uGallery112*step(-20.09,vWorld.x)*step(vWorld.x,15.89)*step(-18.0,vWorld.z)*step(vWorld.z,-.31);if(gallery>.5){vec3 lp=vec3(clamp(floor((vWorld.x+14.0)/11.0+.5)*11.0-14.0,-14.0,8.0),3.65,vWorld.z<-9.0?-14.0:-4.0);vec3 gd=lp-vWorld;float ga=max(0.0,1.0-dot(gd,gd)/90.25);float gn=.45+.55*max(0.0,n.y);light=vec3(.30,.315,.33)+vec3(.59,.57,.51)*ga*ga*(.3+.7*gn);light+=vec3(.055,.06,.065)*max(0.0,-n.y);}if(uDigLighting259>.001&&vWorld.z>88.0&&vWorld.z<108.0&&vWorld.x>-1.0&&vWorld.x<21.0){for(int ds=0;ds<3;ds++){vec3 sp,aim;if(ds==0){sp=vec3(6.5,2.6,95.0);aim=vec3(6.2,3.6,104.7);}else if(ds==1){sp=vec3(16.8,2.6,98.6);aim=vec3(11.8,3.4,104.7);}else{sp=vec3(5.6,2.35,92.8);aim=vec3(3.5,1.4,97.0);}vec3 ray=vWorld-sp;float cone=smoothstep(.86,.96,dot(normalize(ray),normalize(aim-sp)));float reach=pow(max(0.0,1.0-length(ray)/18.0),1.2);float incidence=.25+.75*max(0.0,dot(n,-normalize(ray)));light+=vec3(1.0,.95,.82)*cone*reach*incidence*1.65*uDigLighting259;}}if(uCavern261>.001&&vWorld.x>60.0&&vWorld.x<170.0&&vWorld.z>-2.0&&vWorld.z<90.0){float riverDistance=1000.0;{vec2 a=vec2(60.3,30.0),b=vec2(74.0,30.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(74.0,30.0),b=vec2(81.0,42.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(81.0,42.0),b=vec2(103.0,50.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(103.0,50.0),b=vec2(128.0,41.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(128.0,41.0),b=vec2(120.0,54.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(120.0,54.0),b=vec2(129.0,66.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(129.0,66.0),b=vec2(130.0,89.4);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}float lavaPool=(1.0-smoothstep(2.0,30.0,abs(vWorld.y+18.2)))*(1.0-smoothstep(3.0,16.0,riverDistance));light+=vec3(.85,.28,.055)*lavaPool*(.35+.65*max(0.0,-n.y));}light=max(light,vec3(uEmissive));if(archive143>.5&&uArchiveScare170.w>0.0){float dip170=max(0.0,1.0-distance(vWorld.xz,uArchiveScare170.xy)/max(.1,uArchiveScare170.z));light*=1.0-dip170*uArchiveScare170.w;}vec3 final143=t.rgb*light;if(archive143>.5){float haze=clamp((distance(vWorld.xz,uArchive143.xy)-5.0)/20.0,0.0,.40);final143=mix(final143,vec3(.025,.034,.027),haze);}if(uGarrison277>.5){vec3 V277=normalize(uEye277-vWorld);bool floor277=uMaterial112>.5&&uMaterial112<2.5&&n.y>.7&&vWorld.y>-.3;bool brass277=uTint.r>.4&&uTint.g>.25&&uTint.b<uTint.g*.65;if(floor277||brass277){vec3 L277=normalize(vec3(30.,11.,6.)-vWorld);float spec277=pow(max(0.,dot(n,normalize(V277+L277))),floor277?85.:30.);float fres277=pow(1.-max(0.,dot(n,V277)),5.);final143+=vec3(.68,.52,.25)*spec277*(floor277?.7:.9)+vec3(.045,.04,.03)*fres277;}if(vWorld.x>12.&&vWorld.x<48.&&vWorld.z>-12.&&vWorld.z<24.&&vWorld.y<5.){float glow277=max(0.,1.-abs(vWorld.y+2.)/7.);final143+=vec3(.12,.026,.003)*glow277;}}gl_FragColor=vec4(final143,t.a);}`;
+const VS=`attribute vec3 aPos;attribute vec2 aUV;attribute vec3 aNormal;uniform mat4 uMVP,uModel;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;void main(){vec4 w=uModel*vec4(aPos,1.0);vWorld=w.xyz;vUV=aUV;vNormal=mat3(uModel)*aNormal;gl_Position=uMVP*vec4(aPos,1.0);}`;const FS=`precision mediump float;varying vec2 vUV;varying vec3 vNormal;varying vec3 vWorld;uniform sampler2D uTex;uniform vec4 uTint;uniform vec4 uLightPos[4];uniform vec3 uLightColor[4];uniform vec4 uLidarHole217;uniform vec4 uOpsFlicker234[2];uniform float uLavaTime235;uniform float uGarrison277;uniform vec3 uEye277;uniform float uDigLighting259;uniform float uCavern261;uniform float uEmissive;uniform float uExteriorEnabled;uniform vec4 uArchive143;uniform vec4 uArchiveScare170;uniform float uGallery112;uniform float uMaterial112;uniform float uVisual115;uniform sampler2D uLightMap115;uniform vec4 uLightBounds115;void main(){vec2 uv=vUV;if(uMaterial112>0.5){if(uMaterial112>10.5)uv=vec2(vWorld.x*.35,vWorld.y*.22+uLavaTime235*.24);else if(uMaterial112>9.5)uv=vWorld.xz*.22+vec2(0.0,uLavaTime235*.035);else if(uMaterial112>7.5)uv=(abs(vNormal.y)>.5?vWorld.xz:abs(vNormal.x)>.5?vWorld.zy:vWorld.xy)/1.6;else if(uMaterial112>6.5)uv=vec2(abs(vNormal.x)>.5?vWorld.z:vWorld.x,vWorld.y)/vec2(.6,2.4);else if(uMaterial112>5.5)uv=vWorld.xz/4.0;else if(uMaterial112>4.5)uv=vWorld.xz/vec2(.6,2.4);else if(uMaterial112>3.5)uv=vWorld.xz/.64;else if(uMaterial112<2.5)uv=vWorld.xz/(uMaterial112<1.5?1.2:1.2);else uv=vec2(abs(vNormal.x)>.5?vWorld.z:vWorld.x,vWorld.y)/vec2(2.4,3.85);}vec4 t=texture2D(uTex,uv)*uTint;if(t.a<.05)discard;if(uLidarHole217.z>0.0){float hole=length((vUV-uLidarHole217.xy)/uLidarHole217.zw);if(hole<1.0)discard;float rim=(1.0-smoothstep(1.0,1.35,hole))*.90;t.rgb=mix(t.rgb,vec3(.32,1.0,.85),rim);}vec3 n=normalize(vNormal);float amb=.22;vec3 light=vec3(amb);for(int i=0;i<4;i++){vec3 d=uLightPos[i].xyz-vWorld;float dist=length(d);float nd=max(0.0,dot(n,normalize(d)));float att=max(0.0,1.0-dist/uLightPos[i].w);light+=uLightColor[i]*(.18+nd*.82)*att*att;}if(uVisual115>.5 && !(uGallery112>.5 && vWorld.x>=-20.09 && vWorld.x<=15.89 && vWorld.z>=-18.0 && vWorld.z<=-.31)){vec2 luv=(vWorld.xz-uLightBounds115.xy)/uLightBounds115.zw;light=texture2D(uLightMap115,luv).rgb*(.87+.13*abs(n.y));}for(int ops234=0;ops234<2;ops234++){vec4 f=uOpsFlicker234[ops234];if(f.w>.001){float pool=max(0.0,1.0-distance(vWorld.xz,f.xy)/max(.01,f.z));light*=1.0-f.w*pool*pool;}}float archive143=uArchive143.w*step(-65.90,vWorld.x)*step(vWorld.x,-8.10)*step(-17.90,vWorld.z)*step(vWorld.z,15.90);if(archive143>.5){vec2 cell144=floor((vWorld.xz-vec2(-66.0,-18.0))/vec2(4.833333,4.857143));vec2 center144=vec2(-66.0,-18.0)+(cell144+.5)*vec2(4.833333,4.857143);float phase144=dot(cell144,vec2(.73,1.37));float id144=cell144.x+12.0*cell144.y;float stable144=step(abs(id144-11.0),.1)+step(abs(id144-26.0),.1)+step(abs(id144-72.0),.1)+step(abs(id144-81.0),.1);float pool=max(0.0,1.0-distance(vWorld.xz,center144)/4.2);float failure=smoothstep(.20,.42,sin(uArchive143.z*2.1+phase144)+.45*sin(uArchive143.z*4.7+phase144));light*=mix(1.0,.32+.68*failure,pool*(1.0-min(1.0,stable144)));light*=vec3(.92,1.0,.91);light=max(light,vec3(.30,.34,.27)*max(0.0,1.0-distance(vWorld.xz,uArchive143.xy)/5.0));}float parking=step(35.52,vWorld.z)*step(vWorld.x,-16.64);float yard=step(30.4,vWorld.z)*step(22.24,vWorld.x);float impound=step(31.04,vWorld.z)*step(10.08,vWorld.x)*step(vWorld.x,22.24);float serviceApron=step(45.92,vWorld.z)*step(-16.64,vWorld.x)*step(vWorld.x,10.08);float outdoor=uExteriorEnabled*max(max(parking,yard),max(impound,serviceApron));vec3 daylight=vec3(.49,.55,.60)+vec3(.35,.34,.29)*max(0.0,dot(n,normalize(vec3(-.5,.9,-.35))));light=mix(light,daylight,outdoor);float gallery=uGallery112*step(-20.09,vWorld.x)*step(vWorld.x,15.89)*step(-18.0,vWorld.z)*step(vWorld.z,-.31);if(gallery>.5){vec3 lp=vec3(clamp(floor((vWorld.x+14.0)/11.0+.5)*11.0-14.0,-14.0,8.0),3.65,vWorld.z<-9.0?-14.0:-4.0);vec3 gd=lp-vWorld;float ga=max(0.0,1.0-dot(gd,gd)/90.25);float gn=.45+.55*max(0.0,n.y);light=vec3(.30,.315,.33)+vec3(.59,.57,.51)*ga*ga*(.3+.7*gn);light+=vec3(.055,.06,.065)*max(0.0,-n.y);}if(uDigLighting259>.001&&vWorld.z>88.0&&vWorld.z<108.0&&vWorld.x>-1.0&&vWorld.x<21.0){for(int ds=0;ds<3;ds++){vec3 sp,aim;if(ds==0){sp=vec3(6.5,2.6,95.0);aim=vec3(6.2,3.6,104.7);}else if(ds==1){sp=vec3(16.8,2.6,98.6);aim=vec3(11.8,3.4,104.7);}else{sp=vec3(5.6,2.35,92.8);aim=vec3(3.5,1.4,97.0);}vec3 ray=vWorld-sp;float cone=smoothstep(.86,.96,dot(normalize(ray),normalize(aim-sp)));float reach=pow(max(0.0,1.0-length(ray)/18.0),1.2);float incidence=.25+.75*max(0.0,dot(n,-normalize(ray)));light+=vec3(1.0,.95,.82)*cone*reach*incidence*1.65*uDigLighting259;}}if(uCavern261>.001&&vWorld.x>60.0&&vWorld.x<170.0&&vWorld.z>-2.0&&vWorld.z<90.0){float riverDistance=1000.0;{vec2 a=vec2(60.3,30.0),b=vec2(74.0,30.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(74.0,30.0),b=vec2(81.0,42.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(81.0,42.0),b=vec2(103.0,50.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(103.0,50.0),b=vec2(128.0,41.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(128.0,41.0),b=vec2(120.0,54.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(120.0,54.0),b=vec2(129.0,66.0);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}{vec2 a=vec2(129.0,66.0),b=vec2(130.0,89.4);vec2 ab=b-a;float t=clamp(dot(vWorld.xz-a,ab)/dot(ab,ab),0.0,1.0);riverDistance=min(riverDistance,length(vWorld.xz-a-ab*t));}float lavaPool=(1.0-smoothstep(2.0,30.0,abs(vWorld.y+18.2)))*(1.0-smoothstep(3.0,16.0,riverDistance));light+=vec3(.85,.28,.055)*lavaPool*(.35+.65*max(0.0,-n.y));}light=max(light,vec3(uEmissive));if(archive143>.5&&uArchiveScare170.w>0.0){float dip170=max(0.0,1.0-distance(vWorld.xz,uArchiveScare170.xy)/max(.1,uArchiveScare170.z));light*=1.0-dip170*uArchiveScare170.w;}vec3 final143=t.rgb*light;if(archive143>.5){float haze=clamp((distance(vWorld.xz,uArchive143.xy)-5.0)/20.0,0.0,.40);final143=mix(final143,vec3(.025,.034,.027),haze);}if(uGarrison277>.5){vec3 V277=normalize(uEye277-vWorld);bool floor277=uMaterial112>.5&&uMaterial112<2.5&&n.y>.7&&vWorld.y>-.3&&((vWorld.x>=12.&&vWorld.x<=48.&&vWorld.z>=-12.&&vWorld.z<=24.)||(vWorld.x>=24.&&vWorld.x<=40.&&vWorld.z>=30.&&vWorld.z<=42.));bool brass277=uTint.r>.4&&uTint.g>.25&&uTint.b<uTint.g*.65;if(floor277||brass277){vec3 L277=normalize(vec3(30.,11.,6.)-vWorld);float spec277=pow(max(0.,dot(n,normalize(V277+L277))),floor277?85.:30.);float fres277=pow(1.-max(0.,dot(n,V277)),5.);final143+=vec3(.68,.52,.25)*spec277*(floor277?.7:.9)+vec3(.045,.04,.03)*fres277;}if(vWorld.x>12.&&vWorld.x<48.&&vWorld.z>-12.&&vWorld.z<24.&&vWorld.y<5.){float glow277=max(0.,1.-abs(vWorld.y+2.)/7.);final143+=vec3(.12,.026,.003)*glow277;}}gl_FragColor=vec4(final143,t.a);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(s);return s}const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);const A={pos:gl.getAttribLocation(prog,'aPos'),uv:gl.getAttribLocation(prog,'aUV'),normal:gl.getAttribLocation(prog,'aNormal')};const U={mvp:gl.getUniformLocation(prog,'uMVP'),model:gl.getUniformLocation(prog,'uModel'),tint:gl.getUniformLocation(prog,'uTint'),emissive:gl.getUniformLocation(prog,'uEmissive'),exterior:gl.getUniformLocation(prog,'uExteriorEnabled'),lightPos:[0,1,2,3].map(i=>gl.getUniformLocation(prog,`uLightPos[${i}]`)),lightColor:[0,1,2,3].map(i=>gl.getUniformLocation(prog,`uLightColor[${i}]`))};gl.uniform1i(gl.getUniformLocation(prog,'uTex'),0);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
 
 
@@ -8325,7 +8327,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.288 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.293 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -15673,7 +15675,7 @@ const renderBefore250=render;render=()=>{updateTerminals250();return renderBefor
 function terminalDisplay251(p,s,screen,blink){
  const w=screen.sx<screen.sz?screen.sz:screen.sx,H=Math.max(320,Math.min(768,Math.round(1024*screen.sy/w))),state=s.state;
  const title=p.accessTerminal249?p.key.toUpperCase()+' AUTHORIZATION':p.label||'OPERATIONS CONTROL';
- const progress=activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
+ const progress=activeLevel===7&&p.id==='f7_override'&&state==='PROCESSING'?Math.floor(f7.combat289.resetElapsed/8*10)*10:activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
  const id=JSON.stringify([activeLevel,title,s.key,state,s.selected,['AWAITING INPUT','PROCESSING'].includes(state)&&blink,H,progress]);terminalDisplay251.cache??=new Map();if(terminalDisplay251.cache.has(id))return terminalDisplay251.cache.get(id);
  const c=document.createElement('canvas');c.width=1024;c.height=H;const q=c.getContext('2d'),col=terminalColors249[s.key],accent=`rgb(${col.slice(0,3).map(v=>Math.round(255*v)).join(',')})`,hot=s.selected?'#ffda78':accent;
  const bg=q.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#101f2b');bg.addColorStop(1,'#030c13');q.fillStyle=bg;q.fillRect(0,0,1024,H);
@@ -16835,20 +16837,20 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  for(const x of [76.5,81.5])f6Box256(x,.6,35,1,1.2,1,T.metal,[.32,.38,.37,1],true);f6Box256(79,.7,35,2,1.4,1.5,T.desk,[.43,.36,.27,1],true);
  for(const z of [43,47,50]){f6Box256(82.7,.45,z,1.6,.9,1.3,T.metal,[.31,.38,.38,1],true);f6Box256(82.7,.94,z,1.6,.12,1.3,a.plain,[.49,.56,.51,1]);}
  // Bunks, personal lockers, showers, a mess pressed into emergency service.
- for(const x of [6.5,17.5])for(const z of [-28,-33,-38]){for(const y of [.55,2.05]){f6Box256(x,y,z,3.1,.2,1.5,T.metal,[.35,.42,.44,1],true);f6Box256(x,y+.16,z,2.9,.15,1.4,a.plain,[.39,.47,.39,1]);f6Box256(x-.95,y+.28,z,.6,.12,1.1,a.plain,[.72,.74,.65,1]);}for(const dx of [-1.4,1.4])f6Box256(x+dx,1.25,z,.09,2.5,1.5,T.metal,[.34,.41,.41,1],true);}
+ for(const x of [6.5,17.5])for(const z of (x>12?[-27,-37,-40.5]:[-28,-33,-38])){for(const y of [.55,2.05]){f6Box256(x,y,z,3.1,.2,1.5,T.metal,[.35,.42,.44,1],true);f6Box256(x,y+.16,z,2.9,.15,1.4,a.plain,[.39,.47,.39,1]);f6Box256(x-.95,y+.28,z,.6,.12,1.1,a.plain,[.72,.74,.65,1]);}for(const dx of [-1.4,1.4])f6Box256(x+dx,1.25,z,.09,2.5,1.5,T.metal,[.34,.41,.41,1],true);}
  for(const x of [6,9,15,18])f6Box256(x,1.1,-43.1,1.2,2.2,.7,T.metal,[.30,.41,.43,1],true);
 
- for(const z of [-29,-36]){f6Box256(43,.65,z,7,1.3,2,T.desk,[.44,.35,.24,1],true);for(const x of [40,43,46])for(const dz of [-1.65,1.65])f6Box256(x,.42,z+dz,.9,.84,.8,T.metal,[.32,.40,.38,1],true);}
- f6Box256(44,.8,-42,12,1.6,1.4,T.metal,[.48,.54,.49,1],true);for(const x of [39,42,46,49])f6Box256(x,1.67,-42,.55,.07,.6,a.plain,[.65,.69,.59,1]);
+ f7Mess291();
+ // V291: the serving area is part of the detailed mess furniture.
  for(const z of [-29,-34,-39]){f6Box256(57,.55,z,5,1.1,1.7,T.metal,[.37,.43,.42,1],true);f6Box256(57,1.17,z,4.8,.15,1.6,a.plain,[.61,.66,.58,1]);}f6Sign256(58,3.8,-43.8,'WELFARE REFUGE / REMAIN IN PLACE','h',10,.55);
  // Training: equipment issue, desks, targets approached from the wrong end, exercise apparatus.
  for(const x of [50])for(const y of [.45,1.2,1.95]){f6Box256(x,y,-10.9,2.5,.1,.65,T.metal,[.38,.45,.44,1]);f6Box256(x,y+.22,-10.9,1.8,.35,.6,T.crate,[.48,.42,.29,1]);}
 
- for(const z of [8,14,20])for(const x of [57,63])f6Desk261(x,z,'READINESS / LESSON CANCELLED');f6Sign256(60,3.8,4.2,'TRAINING / READINESS / ACCOUNTABILITY','h',10,.55);
+ for(const z of [8,17])for(const x of [57,63])f6Desk261(x,z,'READINESS / LESSON CANCELLED');f6Sign256(60,3.8,4.2,'TRAINING / READINESS / ACCOUNTABILITY','h',10,.55);
 
  // The untouched office overlooks the damage; the board is still meticulously maintained.
- for(const x of [28,36])f6Desk261(x,36,'INSPECTION / STANDARD MAINTAINED');for(const o of objects)if(o.x>=24&&o.x<=40&&o.z>=30&&o.z<=42&&o.y<2.5)o.y+=3;
- f6Box256(32,5.2,41.75,11,2,.05,f7Art276().board,[1,1,1,1],false,.5);f6Box256(32,3.02,38,9,.025,4,T.desk,[.32,.22,.17,1]);
+ // V290: the dedicated command desk is built with the atmospheric office details below.
+ // V290: one corrections board replaces the repeated generic office board.
  // Small infestations and evidence follow the failed refuge, rather than replacing the whole station.
  for(const [x,z]of [[26,-42],[62,-39],[80,49]])f6Infection266(x,2,z,0,1,.9);
  for(const [x,z]of [[8,1],[10,-25],[25,-35],[48,-30],[59,-38],[70,33],[78,46]]){f6LostStaff266(x,z,.5);f6Stain265(x,z,1.2);for(let k=0;k<4;k++)f6Paper265(x+(k-2)*.3,z+.4*Math.sin(k),k*.5);}
@@ -16859,7 +16861,7 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  for(const [type,x,z]of [['health_large',2,5],['ammo_smg',10,5],['b1_shells',17,-20],['health_small',15,-27],['ammo_smg',29,-39],['health_large',61,-27],['b1_armour',68,-36],['ammo_rocket',69,-34],['ammo_smg',60,2],['b1_shells',88,15],['health_large',70,28],['ammo_smg',70,50],['health_small',15,27],['ammo_9mm',46,27],['armour_heavy',88,48]])addGameplayPickup(type,x,z,{authored:true,tag:'F7_'+x+'_'+z});
  for(const [i,[x,z]]of [[1,2],[18,-19],[10,-42],[29,-27],[48,-42],[62,-40],[71,-1],[89,22],[59,38],[88,44]].entries())ndi20s.push({id:'floor7_ndi_'+String(i+1).padStart(2,'0'),x,z,y:f7Floor276(x,z)+.12,taken:false,authored:true});
  for(const r of F7_ROOMS276){const x=(r[1]+r[3])/2,z=(r[2]+r[4])/2;if(r[0]==='Muster hall'){for(const X of [20,40])for(const Z of [-7,17])f6Lamp256(X,Z,7.4,2.8);}else f6Lamp256(x,z,r[5]-.5,1.8);f6Pool265(x,z,12,.32,[.74,.88,.95]);}
- for(const [kind,x,z]of [['shooter',22,-2],['shooter',46,17],['shooter',28,-32],['shooter',44,-26],['flanker',59,-30],['shooter',53,-4],['shield',76.5,-5],['shooter',85,-1.5],['grenadier',86,-15],['shooter',70,-15],['shooter',62,16],['charger',73,12],['flanker',89,15],['shooter',58,35],['shooter',70,44],['shield',79,46],['shooter',19,27]]){const e=spawn(kind,x,z);e.f7Guard=true;e.aware=false;e.y=1.08+f7Floor276(e.x,e.z);if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,46,24.7,29.3];}
+ for(const [kind,x,z]of [['shield',27,2],['shooter',33,0],['shooter',34,9],['shooter',28,-32],['shooter',44,-26],['flanker',59,-30],['shooter',53,-4],['shield',76.5,-5],['shooter',85,-1.5],['grenadier',86,-15],['shooter',70,-15],['shooter',62,16],['charger',73,12],['flanker',89,15],['shooter',58,35],['shooter',70,44],['shield',79,46],['shooter',19,27]]){const e=spawn(kind,x,z);e.f7Guard=true;e.aware=false;e.y=1.08+f7Floor276(e.x,e.z);if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,46,24.7,29.3];}
 }
 function f7Light276(){const N=256,b=[-20,-50,120,108],px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=b[0]+(i+.5)*b[2]/N,z=b[1]+(j+.5)*b[3]/N,r=f7Room276(x,z);let v=r?.30:.06;for(const l of f6.lamps){const d=((x-l.x)**2+(z-l.z)**2)/100;if(d<1)v+=.38*(1-d)**2;}const k=(j*N+i)*4;px[k]=Math.min(238,v*231);px[k+1]=Math.min(240,v*247);px[k+2]=Math.min(240,v*255);px[k+3]=255;}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);f6.lightTextures257=[t];fp115LightTexture=t;fp115Stats={floor:7,bounds:b,fixtures:f6.lamps.length};}
 const prepareBefore7276=fp115Prepare;fp115Prepare=()=>{if(activeLevel!==7)return prepareBefore7276();if(f6.prepared)return;f6.prepared=true;f7Light276();const s=f5;try{f5=f6;f5Batch207();}finally{f5=s;}};
@@ -16875,12 +16877,13 @@ const startBefore7276=startLevel6;startLevel6=(...a)=>{if(!f7Building){f7=null;F
 function startLevel7(entry=null,developer=true){const build=f6Build256,record=recordEntry191;f7Entry=JSON.parse(JSON.stringify(entry||campaignEntryLoadout(7)||{weapons:['sidearm','shotgun','smg','baton'],equipped:'smg',ammo:{sidearm:12,sidearmReserve:96,shotgun:6,shotgunReserve:30,smg:30,smgReserve:180},health:100,armour:50}));f7={briefed:false,authority:false,comms:false,roster281:false,reserve:false,lockdown:false,released:false,map:false,pa:0,clock:0,events:[],developer,finaleSpawned:false};f7Building=true;F6_ROOMS256.splice(0,F6_ROOMS256.length,...F7_ROOMS276.map(r=>r.slice()));try{f6Build256=f7Build276;recordEntry191=()=>{};startBefore7276(f7Entry,developer);}finally{f6Build256=build;recordEntry191=record;f7Building=false;}activeLevel=7;navigationBounds={minX:-16,maxX:96,minZ:-46,maxZ:54};f3Nav141=null;currentObjective=()=> 'PRIMARY // '+f7Objective276();updateMissionFlow=()=>{};failureRestartBtnEl.textContent='RESTART FLOOR 7';restoreCampaignCards();recordEntry191();document.getElementById('f7PA276')?.remove();document.getElementById('f7Map276')?.remove();updatePresentationHud();drawMap();}
 function f7Objective276(){if(f7.departing)return 'DESCENDING / DIVISION LOCKDOWN';if(f7.released)return 'RETURN TO THE ENTRANCE ELEVATOR / DEPART GARRISON';if(f7.lockdown)return 'DUTY SECURITY / OVERRIDE LOCAL LOCKDOWN';if(!f7.briefed)return 'DUTY OFFICE / ESTABLISH CONTACT WITH OTTAWA';const pending=f7Pending287();if(!pending.length)return 'DUTY OFFICE / REQUEST ELEVATOR RELEASE';if(pending.length===1)return pending[0].objective;return 'GARRISON / DUTY ASSIGNMENTS '+(3-pending.length)+'/3 COMPLETE / M: MAP';}
 function f7Target276(){if(f7.released)return[f6.controls.lift.x,f6.controls.lift.z];if(f7.lockdown)return[f6.controls.override.x,f6.controls.override.z];const t=f7.briefed&&f7NextTask287(),p=t?f6.controls[t.id]:f6.controls.duty;return[p.x,p.z];}
-function f7Finale276(){f7.lockdown=true;const d=f6.gates.musterSeal;d.scriptLocked=true;d.lockReason='Duty wing sealed. Use the reception security override.';d.target=0;f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Ottawa has no authority over local movement. Remain at your assigned duty station.',9);f7.events.push({at:f7.clock+10,name:'OTTAWA / COMMAND LINK',text:'He has sealed the duty wing. Reception has a local security override. Release it, then return to the entrance elevator.'});for(const [kind,x,z]of [['shooter',39,16],['flanker',14,16],['shooter',26,27],['grenadier',37,27],['charger',74,12],['shooter',61,32],['shooter',71,-15],['flanker',42,-20]]){const e=spawn(kind,x,z);e.f7Finale=true;e.y=1.08+f7Floor276(e.x,e.z);e.aware=Math.hypot(x-player.x,z-player.z)<30;if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,42,24.7,29.3];}f7.finaleSpawned=true;for(const l of f6.lamps)if(l.x>12&&l.x<48)l.o.tint=[.85,.35,.22,1];}
+// V289: staged inspection detail is installed below.
+function f7Finale276(){}
 function f7Use276(p){if(p.id.startsWith('f7_log_')){p.used=true;hudToast(p.title,p.text,'standard',9);return;}
  if(p.id==='f7_duty'){if(!f7.briefed){f7.briefed=true;f7Announce276('OTTAWA / COMMAND LINK',f7Briefing287(),9);return;}if(f7Pending287().length){hudToast('OUTSTANDING ASSIGNMENTS',f7Pending287().map(t=>t.name+' / '+t.place).join(' · ')+'. Complete these in any order. M shows every assignment.','standard',6);return;}if(!f7.lockdown&&!f7.released){p.used=true;f7Finale276();}return;}
  const task=F7_TASKS287.find(t=>p.id==='f7_'+t.id);if(task){f7RecoverTask287(p,task);return;}
  if(p.id==='f7_reserve'){if(f7.reserve)return;if(!f7.comms){hudToast('RESERVE HELD','Restore the communications relay in the range gallery. Optional reserve supplies will then be available.','standard',5);return;}p.used=true;f7.reserve=true;for(const [type,x,z]of [['armour_heavy',57,-6],['ammo_smg',55,-6],['b1_shells',59,-5],['ammo_762',60,-3]])addGameplayPickup(type,x,z,{authored:true,tag:'F7_RESERVE_'+type});sTerminalAccess();hudToast('RESERVE RELEASED','Emergency armour and ammunition are beside Equipment Issue.','standard',5);return;}
- if(p.id==='f7_override'){if(!f7.lockdown){hudToast('LOCAL OVERRIDE / STANDBY','Emergency authority becomes available during a division lockdown.','standard',4);return;}if(f7.released)return;f7.released=true;p.used=true;f6.gates.musterSeal.scriptLocked=false;f6.gates.musterSeal.target=1;f6.controls.lift.label='ENTRANCE ELEVATOR / DEPART FOR LOCKDOWN';f6.lift.face.t=b1Label(['08','MOVEMENT RELEASED']);f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Your departure has been recorded. This matter remains unresolved.',8);sTerminalAccess();return;}
+ if(p.id==='f7_override'){f7Override289(p);return;}
  if(p.id==='f7_lift'){if(!f7.released){hudToast('ACCOUNTABILITY LOCK','Report to duty and restore the local network. The entrance elevator will be used for departure.','standard',5);return;}if(!(player.x>-13&&player.x<-7&&Math.abs(player.z)<2.5)){hudToast('ENTER THE ELEVATOR','Operate the control from inside the cabin.','standard',3);return;}if(f7.departing)return;f7.departing=true;f7.exitTime=0;cancelC8Burst();for(const k in keys)keys[k]=false;sEnvSwitch();}
 }
 const nearBefore7276=nearUseInteractable;nearUseInteractable=()=>{if(activeLevel!==7)return nearBefore7276();let best=null,dist=1.7;for(const p of new Set([...worldInteractables,...Object.values(f6.controls)])){if(p.type!=='f7control'||p.broken||Math.abs(p.y-player.y)>2.1)continue;const d=Math.hypot(p.x-player.x,p.z-player.z);if(d<dist&&lineClear3D(player.x,player.y,player.z,p.x,p.y,p.z)){best=p;dist=d;}}return best;};
@@ -16941,7 +16944,7 @@ const buildBefore277=f7Build276;f7Build276=()=>{buildBefore277();const a=f7Art27
  for(const [i,x]of [2.5,4,5.5,7,8.5,10].entries()){const e=spawn(i===0?'shield':'shooter',x,0);e.f7Formation277=true;e.facing=-Math.PI/2;e.aware=false;}for(const [x,z]of [[5,-.65],[8,.65]]){const e=spawn('shooter',x,z);e.f7Formation277=true;e.facing=-Math.PI/2;e.aware=false;}
  for(const [x,z]of [[98,8],[105,17]]){const e=spawn('shooter',x,z);e.f7Guard=true;e.aware=false;}addGameplayPickup('ammo_lidar',99,8,{authored:true,tag:'F7_THERMAL_SPARES'});
  // White route lights, red standards and lava illumination replace the blue-grey facility palette.
- for(const l of f6.lamps){l.o.tint=[.96,.94,.84,1];if(l.x>=12&&l.x<=48){const old=l.o.y,delta=11.5-old;for(const o of objects)if(o!==l.o&&Math.abs(o.x-l.x)<.01&&Math.abs(o.z-l.z)<.01&&Math.abs(o.y-old-.07)<.03&&o.sy<.2)o.y+=delta;l.o.y=11.5;l.o.em=.95;const roof=p(l.x,l.z);f6Box256(l.x,(11.65+roof)/2,l.z,.07,roof-11.65,.07,a.brass,[.8,.6,.25,1]);}}
+ for(const l of f6.lamps){l.o.tint=[.96,.94,.84,1];if(l.x>=12&&l.x<=48&&l.z>-12&&l.z<24){const old=l.o.y,delta=11.5-old;for(const o of objects)if(o!==l.o&&Math.abs(o.x-l.x)<.01&&Math.abs(o.z-l.z)<.01&&Math.abs(o.y-old-.07)<.03&&o.sy<.2)o.y+=delta;l.o.y=11.5;l.o.em=.95;const roof=p(l.x,l.z);f6Box256(l.x,(11.65+roof)/2,l.z,.07,roof-11.65,.07,a.brass,[.8,.6,.25,1]);}}
  f6Lamp256(-4,1,4.9,2);f6Lamp256(6,0,5.9,2.2);f6Lamp256(101,14,6.3,2.3);
 };
 const lightBefore277=f7Light276;f7Light276=()=>{lightBefore277();const N=256,b=[-20,-50,134,136],px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=b[0]+(i+.5)*b[2]/N,z=b[1]+(j+.5)*b[3]/N,r=f7Room276(x,z);let v=r?.43:.08;for(const l of f6.lamps){const d=((x-l.x)**2+(z-l.z)**2)/130;if(d<1)v+=.46*(1-d)**2;}const hall=x>12&&x<48&&z>-12&&z<24,glow=hall?.19:0,k=(j*N+i)*4;px[k]=Math.min(245,(v+glow)*255);px[k+1]=Math.min(240,(v*.90+glow*.34)*255);px[k+2]=Math.min(235,(v*.79+glow*.05)*255);px[k+3]=255;}gl.bindTexture(gl.TEXTURE_2D,fp115LightTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);fp115Stats.bounds=b;};
@@ -16997,19 +17000,19 @@ function f7Standard280(){if(standard280)return standard280;return standard280=f6
  q.strokeStyle='#d4ad54';q.lineWidth=7;q.strokeRect(39,23,434,466);q.lineWidth=2;q.strokeRect(51,35,410,442);
  q.fillStyle='#121316';q.beginPath();q.moveTo(144,84);q.lineTo(368,84);q.lineTo(368,206);q.lineTo(256,277);q.lineTo(144,206);q.closePath();q.fill();q.stroke();
  q.fillStyle='#e8c779';q.textAlign='center';q.font='bold 76px serif';q.fillText('MP',256,184);
- q.font='bold 27px monospace';q.fillText('PERFECTION',256,324);q.fillText('THROUGH ORDER',256,363);
- q.fillRect(99,385,314,3);q.font='bold 24px monospace';q.fillText('DISCIPLINE',256,423);q.fillText('OBEDIENCE',256,457);
+ q.font='bold 27px monospace';q.fillText('ASSIGNED POSTS',256,324);q.fillText('ARE NOT OPTIONAL',256,363);
+ q.fillRect(99,385,314,3);q.font='bold 24px monospace';q.fillText('REMAIN IN PLACE',256,423);q.fillText('BY ORDER',256,457);
 }));}
 const buildBefore280=f7Build276;f7Build276=()=>{buildBefore280();const a=f7Art277();
  // Complete room separators: routes into accommodation must use their actual doors.
- f6Internal261('h',-24,20,64,0,4.8);
+ f6Internal261('h',-24,20,34,0,4.8);f7Gate276('messEntry291','h',-24,34,52,42,3.6,'MESS / DINING HALL');f6Internal261('h',-24,52,64,0,4.8);
  // Raised west access is separate from the arrival corridor; its entrance remains on the hall perimeter.
  f6Internal261('v',12,5,8,0,14);
  // The duty bulkhead spans the entire approach, with no side passage into reception.
  f6Internal261('h',30,68,74,0,10);
  // All newly authored partitions share the visible finish and shot geometry.
  for(const o of objects)if(o.t===f6Assets256().wall){o.t=a.wall;o.tint=[.92,.89,.85,1];o.fp112Material=3;}
- for(const [x,z]of [[17,-11.68],[43,-11.68],[17,23.68],[43,23.68]]){
+ for(const [x,z]of [[17,23.68],[43,23.68]]){
  const o=f6Box256(x,8.2,z,4.3,7.8,.075,f7Standard280(),[1,1,1,1],false,.22);
  for(const y of [4.22,12.18])f6Box256(x,y,z,4.7,.16,.18,a.brass,[1,.8,.38,1]);
  for(const X of [x-2.24,x+2.24])f6Box256(X,8.2,z,.1,7.9,.14,a.brass,[.95,.73,.3,1]);
@@ -17033,7 +17036,7 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  // Guard the descending ramp along the reception boundary; retain its full-height entry at x54.
  f6Internal261('h',30,54,60,0,5.5);
  // Recognizable shower cubicles: tiled trays, drains, rear pipes, heads and side screens.
- for(const z of [-28,-33,-38]){B(23.5,.07,z,3,.14,3,base.plain,[.48,.50,.47,1]);B(23.5,.15,z,.3,.025,.3,T.metal,[.12,.13,.13,1]);B(22.2,1.5,z,.09,2.8,.09,a.brass);B(22.55,2.86,z,.8,.09,.09,a.brass);const h=B(22.9,2.78,z,.38,.09,.38,T.metal);h.mesh=base.cylY;for(const dz of [-1.6,1.6])B(23.3,1.25,z+dz,3.3,2.5,.12,T.metal,[.18,.20,.21,1],true);B(22.25,1.2,z,.18,.28,.25,a.brass);}
+ for(const z of [-27.5,-39]){B(23.5,.07,z,3,.14,3,base.plain,[.48,.50,.47,1]);B(23.5,.15,z,.3,.025,.3,T.metal,[.12,.13,.13,1]);B(22.2,1.5,z,.09,2.8,.09,a.brass);B(22.55,2.86,z,.8,.09,.09,a.brass);const h=B(22.9,2.78,z,.38,.09,.38,T.metal);h.mesh=base.cylY;for(const dz of [-1.6,1.6])B(23.3,1.25,z+dz,3.3,2.5,.12,T.metal,[.18,.20,.21,1],true);B(22.25,1.2,z,.18,.28,.25,a.brass);}
  for(const z of [-29,-35,-41]){B(31.3,.85,z,1.8,.18,1.1,base.plain,[.68,.69,.64,1],true);B(31.3,.97,z,1.1,.04,.7,T.metal,[.15,.18,.18,1]);B(31.3,.4,z,.3,.8,.3,T.metal);B(31.6,1.13,z,.07,.5,.07,a.brass);B(31.3,1.33,z,.65,.07,.07,a.brass);B(32.8,1.9,z,.06,1.2,1.6,T.metal,[.55,.61,.61,1]);}
  f6Sign256(27,3.8,-43.8,'WASH / CHANGE / RETURN TO DUTY','h',10,.55);
  f7Gate276('rangeExercise281','h',4,66,94,70,3.6,'RANGE / PHYSICAL READINESS');
@@ -17044,8 +17047,8 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  for(const [x,z,label]of [[58,56,'ARRIVALS / REPORT HERE'],[70,58,'ASSIGNMENTS / NO EXCEPTIONS'],[60,68,'MOVEMENT / AUTHORIZED ONLY'],[69,77,'PERSONNEL / PRESENT'],[80,76,'DUTY WATCH / MAINTAIN ORDER']])f6Desk261(x,z,label);
  for(const z of [56,61]){B(46,.9,z,7,1.8,2,T.desk,[.2,.16,.13,1],true);for(const x of [44,46,48])B(x,1.85,z,.8,.1,1,base.paper,[.8,.75,.6,1]);}
  for(const x of [42,45,49,52])for(const z of [69,73,77]){B(x,1.25,z,1.7,2.5,.8,T.metal,[.12,.14,.15,1],true);B(x,1.3,z-.42,.7,.18,.04,a.brass);}
- for(const z of [55,59,63])for(const x of [79,83,87,91]){B(x,.45,z,1,.9,1,T.metal,[.15,.16,.16,1],true);B(x,.95,z+.42,1,1,.12,T.metal);}
- B(84,2.7,52.2,14,2.1,.08,b1Label(['DAILY ORDERS','ALL PERSONNEL / ASSIGNED POSTS','EVACUATION / NOT AUTHORIZED'],'#0c1013','#dabd72'),[1,1,1,1]);
+ f7Briefing291();
+ // V291: a working briefing board faces the furnished speaking position.
  f7Terminal276('roster281',64,75,'MOVEMENT REGISTRY / RECONCILE ROSTER');
  f7Log276('kit281',46,58,'KIT INSPECTION / FAILED','Equipment deficiencies were recorded after the evacuation request. Staff were returned to stores for replacement uniforms while the lower floors were being overrun.');
  f7Log276('watch281',88,77,'DUTY WATCH / STANDING ORDER','Personnel remain at their assigned posts. No movement without authority. The last watch logged the missing staff as PRESENT.');
@@ -17054,7 +17057,7 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  for(const [x,z]of [[62,59],[70,70],[89,69]]){f6LostStaff266(x,z,.5);f6Stain265(x,z,1.1);for(let k=0;k<4;k++)f6Paper265(x+k*.25,z-.5,k);}
  // New construction uses the same finish and true solid walls.
  for(const o of objects)if(o.t===base.wall){o.t=a.wall;o.tint=[.92,.89,.85,1];o.fp112Material=3;}
- for(const r of F7_ROOMS276.filter(r=>r[2]>=52)){f6Lamp256((r[1]+r[3])/2,(r[2]+r[4])/2,r[5]-.5,2.3);}
+ // V290: these rooms already receive a fixture in the base room loop.
 };
 // V282 — thermal plant and monumental ceremonial threshold.
 let gateArt282=null;
@@ -17070,7 +17073,7 @@ const buildBefore282=f7Build276;f7Build276=()=>{buildBefore282();const a=f7Art27
  for(const [X,Z,H]of [[102,7,6.2],[107,9,7.4],[107,21,6.4]]){const v=B(X,H/2,Z,2.6,H,2.6,T.metal,[.12,.17,.18,1],true);v.mesh=base.cylY;for(const Y of [.3,H*.25,H*.65,H-.2]){const ring=brass(X,Y,Z,2.85,.16,2.85);ring.mesh=base.cylY;}brass(X,H+.4,Z,.35,1,.35);B(X-1.36,2.8,Z,.08,.7,.7,b1Label(['PRESSURE','MAINTAINED'],'#0c1314','#ddc27b'),[1,1,1,1],false,.2);}
  B(104,.35,14,5,.7,4,T.metal,undefined,true);B(104,1.7,14,4.5,2.7,3.3,T.metal,[.18,.22,.23,1],true);
  for(const X of [102.1,103.1,104.1,105.1]){brass(X,3.1,14,.16,.25,3.5);for(const Z of [12.25,15.75])brass(X,1.7,Z,.14,2.5,.14);}
- B(101.7,1.9,14,.08,1.35,2.4,b1Label(['THERMAL GOVERNOR','FLOW / 100%','STANDARD / MAINTAINED'],'#10191a','#e0c07a'),[1,1,1,1],false,.35);
+ f7Governor291();
  for(const Z of [6,10,18,22]){B(97.2,.3,Z,3,.6,1.7,T.metal,undefined,true);const motor=B(97.3,1,Z,2,1.1,1.2,T.metal,[.18,.23,.24,1],true);motor.mesh=base.cylY;for(const Y of [.8,1.2])brass(97.3,Y,Z,2.1,.09,1.3);}
  // Interwoven trunks at distinct heights, returning to the pressure vessels rather than ending in air.
  const copper=[],steel=[],hot=[];
@@ -17463,7 +17466,7 @@ function f7Wings288(){
  w.screens.comms=screen(86.8,5.6,-17.8,4.3,.85,art.commsOff);
  w.lamps.comms=lamp(89.4,5.6,-17.72);
  f7Placard284(78,5.5,-12.13,9,.6,['GALLERY / COMMUNICATIONS RELAY'],0,1);
- f7Placard284(53.5,3.3,-11.8,5.4,.8,['COMMS CONTROL / UPPER GALLERY','RAMP FOOT / EQUIPMENT ISSUE'],0,1);
+ f7Placard284(53.5,3.3,-11.8,5.4,.8,['COMMS CONTROL / UPPER GALLERY','RAMP ACCESS / WELFARE PASSAGE'],0,1);
  for(const z of [-10.8,-11.5])B(52.8,.025,z,1.25,.035,.08,a.plain,[.69,.66,.47,1]);
  f6Lamp256(84,-15,6.6,1.8);
  // A real issue cabinet shows the network coming back and the optional cache opening.
@@ -17506,6 +17509,327 @@ const updateBefore288=update;update=dt=>{
  updateBefore288(dt);if(activeLevel!==7||!f7?.wings288)return;f7ApplyWings288();if(uiPaused||missionDone||f7.map||f6.lift.mode!=='idle')return;
  const w=f7.wings288,target=f7.reserve?1:0;w.shutterOpen+=Math.sign(target-w.shutterOpen)*Math.min(Math.abs(target-w.shutterOpen),Math.min(.05,dt)*.8);f7Shutter288();
  if(!f7.welfareSeen288&&player.x>7&&player.x<26&&player.z<-16&&player.z>-24){f7.welfareSeen288=true;hudToast('WELFARE / EVACUATION HELD','The aid queue was abandoned. The original duty register is retained in Accommodation.','standard',5);}
+};
+
+// V289 — inspection formations and a staged local lockdown, without an escape deadline.
+const F7_RETURN289=[['shield',30,6],['shooter',36,9],['shooter',26,27],['shooter',37,27]];
+const F7_DUTY289=[['shield',64,55.3],['shooter',67,54.5],['flanker',77,33],['shooter',81,38.2]];
+let restoreCombat289=null;
+function f7CombatState289(){return {musterActive:false,age:0,dutyStaged:false,servicesActive:false,interviewActive:false,hallActive:false,resetStarted:false,resetElapsed:0,resetDone:false,caption:'',captionTime:0};}
+function f7CombatSay289(text,time=5){const c=f7.combat289;c.caption=text;c.captionTime=time;tone(330,.09,'triangle',.025,60);}
+function f7CombatBuild289(){
+ const m=detachmentUpgradeAssets(),a=f6Assets256();f7.combat289=f7CombatState289();
+ const B=(x,y,z,w,h,d,solid=true,c=[.34,.39,.39,1])=>{const o=f6Box256(x,y,z,w,h,d,m.steel,c,solid);o.fp112Material=3;o.impactMaterial154='metal';o.combatCover289=true;return o;};
+ // V291: the parade square is kept clear; cover remains on the gallery and in Reception.
+ for(const x of [21.5,33.3]){B(x,3.675,27,.45,1.35,2.6);B(x,4.39,27,.53,.08,2.7,false,[.58,.56,.43,1]);}
+ // Reception has a side screen and the existing desks to move between during release.
+ B(66.5,1.3,34.6,.45,2.6,2.8);
+ for(const [x,z,type,tag]of [[58,32,'health_small','F7_END_AID289'],[70.6,37.2,'ammo_smg','F7_END_AMMO289']]){
+  B(x,.29,z,1.05,.58,.7,true,[.19,.24,.24,1]);B(x,.60,z,1.12,.06,.76,false,[.45,.46,.39,1]);
+  addGameplayPickup(type,x,z,{y:1.05,authored:true,tag});
+ }
+ f7Placard284(58,1.1,32.38,1.4,.36,['CONTINGENCY / AID'],0,1);
+ f7Placard284(70.6,1.1,37.58,1.7,.36,['CONTINGENCY / C8'],0,1);
+ const lamps=[];B(64,2.25,32,1.5,.26,.12,false,[.12,.17,.18,1]);
+ for(const x of [63.55,64,64.45]){const o=f6Box256(x,2.25,31.91,.18,.12,.04,a.plain,[.30,.24,.12,1],false,.4);o.f5Moving=true;lamps.push(o);}
+ const beacons=[];for(const [x,z,v]of [[64,51.70,false],[73.70,35,true]]){
+  B(x,3.9,z,v?.18:.5,.32,v?.5:.18,false,[.12,.16,.17,1]);const o=f6Box256(x-(v?.105:0),3.9,z-(v?0:.105),v?.035:.30,.14,v?.30:.035,a.plain,[.38,.16,.06,1],false,.6);o.f5Moving=true;beacons.push(o);
+ }
+ f7.combatArt289={lamps,beacons};
+ for(const e of enemies)if(e.alive&&e.f7Guard&&(e.x>=20&&e.x<=40&&e.z>=-4&&e.z<=16||e.x===19&&e.z===27)){
+  e.f7Muster289=true;e.aware=false;e.state='idle';e.facing=-Math.PI/2;
+  if(!e.f7Overwatch)e.f7Territory289=[21,39,-3,15];
+ }
+ f7CombatVisual289();
+}
+function f7ActivateMuster289(quiet=false){
+ if(f7.combat289.musterActive)return;f7.combat289.musterActive=true;
+ for(const e of enemies)if(e.alive&&e.f7Muster289){e.aware=true;e.last={x:player.x,z:player.z};e.combatState='investigate';e.navClock=0;e.shot=Math.max(e.shot||0,1);}
+ if(!quiet)f7CombatSay289('INSPECTION DETAIL / HOLD FORMATION. Galleries overlook the parade pad.',5);
+}
+function f7SpawnDetail289(specs,group){
+ for(const [i,[kind,x,z]]of specs.entries()){
+  const e=spawn(kind,x,z);e.f7Finale=true;e.f7Detail289=group==='duty'?(i<2?'services':'interview'):'hall';
+  e.y=groundHeight(e.x,e.z)+1.08;e.aware=false;e.f7Held289=true;e.home={x:e.x,z:e.z};e.facing=group==='hall'?-Math.PI/2:0;
+  if(group==='hall'){if(z>24)e.f7Overwatch=[13,46,24.7,29.3];else e.f7Territory289=[21,39,-3,15];}
+ }
+}
+f7Finale276=()=>{
+ if(f7.lockdown)return;f7.lockdown=true;f7.finaleSpawned=true;
+ const c=f7.combat289;c.age=0;f7ActivateMuster289(true);
+ const seal=f6.gates.musterSeal;seal.target=0;seal.scriptLocked=true;seal.lockReason='Duty containment is sealed. Start the manual release at Reception.';
+ for(const id of ['services281','interview']){const d=f6.gates[id];d.target=0;d.scriptLocked=true;d.lockReason='Remote security controls this door during the local lockdown.';}
+ f6.gates.office.target=1;f6.gates.office.scriptLocked=true;f6.gates.office.lockReason='Remote security is holding the Duty route open.';
+ f7SpawnDetail289(F7_RETURN289,'hall');
+ if(restoreCombat289?.dutyStaged)f7SpawnDetail289(F7_DUTY289,'duty');
+ for(const l of f6.lamps)if(l.x>=12&&l.x<=48&&l.z>-12&&l.z<24)l.o.tint=[.85,.35,.22,1];
+ f7CombatSay289('SGT MAJOR / Ottawa has no authority over local movement. Remain at your assigned station.',7);
+ sEnvSwitch();
+};
+function f7Override289(p){
+ if(!f7.lockdown){hudToast('MANUAL RELEASE / STANDBY','The local release is available during a division lockdown.','standard',4);return;}
+ if(f7.released)return;const c=f7.combat289;
+ if(c.resetStarted)return;
+ c.resetStarted=true;c.resetElapsed=0;p.label='MANUAL RELEASE / CONTACTORS CYCLING';
+ f7CombatSay289('Manual release started. Keep moving while the contactors cycle.',5);sEnvSwitch();f7Capture277();
+}
+function f7Release289(){
+ const c=f7.combat289;if(f7.released)return;c.resetElapsed=8;c.resetDone=true;f7.released=true;
+ f6.controls.override.used=true;f6.controls.override.label='MANUAL RELEASE / COMPLETE';
+ const d=f6.gates.musterSeal;d.scriptLocked=false;d.target=1;
+ for(const id of ['services281','interview','office'])f6.gates[id].scriptLocked=false;
+ f6.controls.lift.label='ENTRANCE ELEVATOR / DEPART FOR LOCKDOWN';f6.lift.face.t=b1Label(['08','MOVEMENT RELEASED']);
+ f7CombatSay289('Manual release complete. The inspection detail has occupied the muster hall. Return to the entrance elevator.',7);
+ sEnvSwitch();f7Capture277();
+}
+function f7HiddenDeployment289(){
+ return F7_DUTY289.every(([,x,z])=>Math.hypot(player.x-x,player.z-z)>6&&!lineClear3D(player.x,player.y,player.z,x,groundHeight(x,z)+1.5,z));
+}
+function f7WakeDetail289(group){
+ for(const e of enemies)if(e.f7Detail289===group){e.f7Held289=false;if(e.alive){e.aware=true;e.last={x:player.x,z:player.z};e.combatState='investigate';e.navClock=0;e.shot=Math.max(1,e.shot||0);}}
+}
+function f7CombatVisual289(){
+ const c=f7?.combat289,a=f7?.combatArt289;if(!c||!a)return;
+ f6.controls.override.label=f7.released?'MANUAL RELEASE / COMPLETE':c.resetStarted?'MANUAL RELEASE / CONTACTORS CYCLING':'DUTY SECURITY / START MANUAL RELEASE';
+ for(const [i,o]of a.lamps.entries()){const on=c.resetElapsed>=(i+1)*8/3;o.tint=c.resetDone?[.28,.85,.51,1]:on?[1,.64,.18,1]:[.27,.24,.15,1];o.em=on||c.resetDone?.8:.2;}
+ const pulse=c.age%1<.5;for(const o of a.beacons){o.tint=f7.lockdown&&!f7.released?(pulse?[1,.40,.08,1]:[.32,.12,.04,1]):[.20,.28,.24,1];o.em=f7.lockdown&&!f7.released?.8:.2;}
+}
+function f7CombatHud289(){
+ let el=document.getElementById('f7Encounter289');
+ if(activeLevel!==7||!f7?.combat289||missionDone||f7.departing){if(el)el.style.display='none';return;}
+ const c=f7.combat289,inHall=player.x>12.8&&player.x<54&&player.z>-12&&player.z<30,alive=enemies.some(e=>e.alive&&e.f7Muster289);
+ if(!f7.lockdown&&(!inHall||!alive)){if(el)el.style.display='none';return;}
+ if(!el){el=document.createElement('div');el.id='f7Encounter289';el.innerHTML='<b></b><span></span><div><i></i></div>';document.getElementById('gameHud').append(el);}
+ el.style.display='block';
+ el.querySelector('b').textContent=f7.released?'RETURN TO ENTRANCE ELEVATOR':f7.lockdown?(c.resetStarted?'MANUAL RELEASE / '+Math.floor(c.resetElapsed/8*100)+'%':'DUTY WING / CONTAINMENT ACTIVE'):'INSPECTION DETAIL';
+ el.querySelector('span').textContent=c.captionTime>0?c.caption:f7.released?'Use the gallery or hall perimeter to reach the entrance.':f7.lockdown?(c.resetStarted?'Release is cycling. Use Reception cover.':'Start the manual release at Reception.'):'Both gallery approaches remain open.';
+ el.lastElementChild.style.display=c.resetStarted&&!f7.released?'block':'none';el.querySelector('i').style.width=(c.resetElapsed/8*100)+'%';
+}
+const buildBefore289=f7Build276;f7Build276=()=>{buildBefore289();f7CombatBuild289();};
+const enemyBefore289=updateEnemy;updateEnemy=(e,dt)=>{
+ if(activeLevel===7&&e.alive&&(e.f7Held289||e.f7Muster289&&!f7.combat289.musterActive)){e.anim+=dt;e.state='idle';e.fire=0;e.y=groundHeight(e.x,e.z)+1.08;return;}
+ return enemyBefore289(e,dt);
+};
+const navigateBefore289=enemyNavigate;enemyNavigate=(e,x,z,dt)=>{if(activeLevel===7&&e.f7Territory289){const b=e.f7Territory289;x=Math.max(b[0],Math.min(b[1],x));z=Math.max(b[2],Math.min(b[3],z));}return navigateBefore289(e,x,z,dt);};
+const hitBefore289=applyPlayerHitToEnemy;applyPlayerHitToEnemy=(e,damage,...a)=>{if(activeLevel===7&&e.f7Muster289&&e.alive&&damage>0)f7ActivateMuster289();return hitBefore289(e,damage,...a);};
+const captureBefore289=f7Capture277;f7Capture277=()=>{captureBefore289();if(activeLevel===7&&f7?.combat289&&checkpoint7277&&hp>0&&f6.lift.mode==='idle'&&!f7Lava277(player.x,player.z)){checkpoint7277.flags.combat289=JSON.parse(JSON.stringify(f7.combat289));for(let i=0;i<checkpoint7277.actors.length;i++)checkpoint7277.actors[i].f7Held289=!!enemies[i].f7Held289;}};
+const retryBefore289=f7Retry277;f7Retry277=()=>{restoreCombat289=checkpoint7277?.flags?.combat289;try{retryBefore289();}finally{restoreCombat289=null;}if(activeLevel===7){f7CombatVisual289();f7CombatHud289();}};
+const objectiveBefore289=f7Objective276;f7Objective276=()=>activeLevel===7&&f7?.lockdown&&!f7.released&&f7.combat289?.resetStarted?'DUTY SECURITY / MANUAL RELEASE CYCLING':objectiveBefore289();
+const terminalBefore289=terminalState250;terminalState250=(p,selected)=>activeLevel===7&&p.id==='f7_override'&&f7.combat289?.resetStarted&&!f7.released?'PROCESSING':terminalBefore289(p,selected);
+const hudBefore289=updatePresentationHud;updatePresentationHud=()=>{hudBefore289();f7CombatHud289();};
+const updateBefore289=update;update=dt=>{
+ updateBefore289(dt);if(activeLevel!==7||!f7?.combat289||uiPaused||missionDone||f7.map||f7.departing||f7.fall277||f6.lift.mode!=='idle')return;
+ dt=Math.min(.05,dt);const c=f7.combat289;c.captionTime=Math.max(0,c.captionTime-dt);
+ if(!c.musterActive&&player.x>12.8&&player.x<54&&player.z>-12&&player.z<30&&(player.x>17.5||player.z<-6||player.z>8))f7ActivateMuster289();
+ if(f7.lockdown){
+  c.age+=dt;
+  if(!c.dutyStaged&&c.age>1.2&&f6.gates.services281.open<.05&&f6.gates.interview.open<.05&&f7HiddenDeployment289()){
+   f7SpawnDetail289(F7_DUTY289,'duty');c.dutyStaged=true;for(const id of ['services281','interview'])f6.gates[id].target=1;
+   f7CombatSay289('SECURITY DETAIL / Processing and interview doors opening.',4);tone(130,.25,'sawtooth',.022,45);
+  }
+  for(const [flag,id,group]of [['servicesActive','services281','services'],['interviewActive','interview','interview']])if(c.dutyStaged&&!c[flag]&&f6.gates[id].open>.78){c[flag]=true;f7WakeDetail289(group);}
+  if(c.resetStarted&&!f7.released){c.resetElapsed=Math.min(8,c.resetElapsed+dt);if(c.resetElapsed>=8)f7Release289();}
+  if(f7.released&&!c.hallActive&&f6.gates.musterSeal.open>.28){c.hallActive=true;f7WakeDetail289('hall');}
+ }
+ f7CombatVisual289();f7CombatHud289();
+};
+
+// V290 — quieter working wings, human traces and the maintained command office.
+let atmosphereArt290=null;
+function f7Zone290(x,z){
+ if(x>=24&&x<=40&&z>=30&&z<=42)return 'command';
+ if(x>=94&&z>=4&&z<=24)return 'thermal';
+ if(x>=40&&z>=52)return 'services';
+ if(x>=4&&x<=64&&z<=-12&&(x<48||z<-18))return 'welfare';
+ if(x>=48&&x<=94&&z>=-18&&z<=24&&!(x<=54&&z>=12))return 'training';
+ if(x>=54&&z>=30&&z<=52)return 'duty';
+ return 'hall';
+}
+function f7AtmosphereArt290(){
+ if(atmosphereArt290)return atmosphereArt290;
+ const texture=fn=>f6Readable257(tc(256,fn));
+ const wall=(upper,lower,trim)=>texture(q=>{q.fillStyle=upper;q.fillRect(0,0,256,256);q.fillStyle=lower;q.fillRect(0,0,256,91);q.fillStyle=trim;q.fillRect(0,89,256,3);q.fillStyle='#0e171b';for(const x of [0,128,254])q.fillRect(x,0,2,256);for(let i=0;i<170;i++){q.fillStyle=i%3?'#ffffff04':'#00000008';q.fillRect(i*47%256,i*83%256,1,2);}q.fillStyle='#89928a';for(const x of [10,118,138,246])for(const y of [11,244])q.fillRect(x,y,2,2);});
+ const tile=(base,joint,wear)=>texture(q=>{q.fillStyle=base;q.fillRect(0,0,256,256);for(let i=0;i<900;i++){q.fillStyle=i%3?'#fff7df08':'#101b1910';q.fillRect(i*71%256,i*113%256,1,1);}q.strokeStyle=joint;q.lineWidth=2;q.strokeRect(1,1,254,254);q.strokeStyle=wear;q.lineWidth=.7;for(let i=0;i<8;i++){q.beginPath();q.moveTo(i*53%256,i*83%256);q.lineTo((i*53%256)+12+(i%3)*5,(i*83%256)-6);q.stroke();}});
+ const door=texture(q=>{const g=q.createLinearGradient(0,0,256,0);g.addColorStop(0,'#202b31');g.addColorStop(.4,'#546063');g.addColorStop(.65,'#3c494e');g.addColorStop(1,'#1b292f');q.fillStyle=g;q.fillRect(0,0,256,256);for(let i=0;i<100;i++){q.fillStyle=i%2?'#c5d1ca07':'#050c1412';q.fillRect(0,i*31%256,256,1);}q.strokeStyle='#879089';q.lineWidth=3;q.strokeRect(9,9,238,238);for(const x of [21,235]){q.fillStyle='#111d22';q.fillRect(x,17,4,222);}q.fillStyle='#202d32';q.fillRect(0,108,256,42);q.fillStyle='#89938c';q.fillRect(46,121,36,13);q.fillStyle='#a58f55';q.fillRect(46,121,4,13);});
+ const roster=texture(q=>{q.fillStyle='#c4c0a7';q.fillRect(0,0,256,256);q.fillStyle='#292f2c';q.font='bold 16px monospace';q.fillText('MORNING RETURN / 07',13,25);q.font='11px monospace';for(let i=0;i<5;i++){let y=61+i*36;q.fillStyle='#40473f';q.fillText(['A / ACCOMMODATION','B / CASUALTY CARE','C / RANGE DETAIL','D / DUTY WATCH','E / LOWER WORKS'][i],12,y);q.fillStyle='#704842';q.fillText('NO RETURN',12,y+15);q.strokeStyle='#783936';q.lineWidth=2;q.beginPath();q.moveTo(11,y+10);q.lineTo(94,y+17);q.stroke();q.fillStyle='#264838';q.font='bold 12px monospace';q.fillText('PRESENT',150,y+15);q.font='11px monospace';}q.fillStyle='#733d35';q.font='bold 11px monospace';q.fillText('CORRECTED BY COMMAND',13,250);});
+ const paper=lines=>b1Label(lines,'#bbb8a1','#303b36');
+ const rug=texture(q=>{q.fillStyle='#3f2028';q.fillRect(0,0,256,256);for(let i=0;i<128;i++){q.fillStyle=i%2?'#6d3c4316':'#120f171a';q.fillRect(0,i*2,256,1);}q.strokeStyle='#8c7744';q.lineWidth=3;q.strokeRect(10,10,236,236);});
+ return atmosphereArt290={
+  welfareWall:wall('#6a756d','#344b47','#a6a896'),trainingWall:wall('#3d494f','#202d34','#7b8a8c'),servicesWall:wall('#4e5554','#29353a','#928b71'),
+  welfareFloor:tile('#626a60','#414c47','#c8c5a724'),trainingFloor:tile('#3c464a','#293338','#b1bfbe15'),servicesFloor:tile('#444a49','#252f32','#c5c4ad15'),door,roster,rug,
+  tray:paper(['MOVEMENT REQUESTS','RETURNED / UNAUTHORIZED']),meal:paper(['EVACUATION / HELD','KEEP PERSONNEL AT POSTS']),
+  inspection:b1Label(['INSPECTION / 0600','ALL SECTIONS: PRESENT','NO EXCEPTIONS'],'#10181b','#ccb375')
+ };
+}
+function f7Atmosphere290(){
+ const a=f7AtmosphereArt290(),old=f7Art277(),m=detachmentUpgradeAssets(),b=f6Assets256();
+ const state=f7.atmosphere290={pools:[],materials:0,fixtures:0};
+ // Replace the repeated red-and-gold working-room finish, preserving all existing wall solids.
+ for(const o of objects){const zone=f7Zone290(o.x,o.z),family=['welfare','training','services'].includes(zone)?zone:null;if(!family)continue;
+  if(o.t===old.wall&&!o.mesh&&o.sy<7){o.t=a[family+'Wall'];o.tint=[.90,.94,.92,1];o.fp112Material=3;o.atmosphere290='wall';state.materials++;}
+  else if(o.t===old.brass&&o.y>.10&&!o.mesh){o.t=m.steel;o.tint=[.44,.50,.48,1];o.fp112Material=3;o.atmosphere290='hardware';state.materials++;}
+  else if(o.t===old.floor&&!o.mesh&&o.fp112Material===1){o.t=a[family+'Floor'];o.tint=[.91,.94,.92,1];o.atmosphere290='floor';state.materials++;}
+ }
+ const colors={hall:[1,.88,.67,1],welfare:[.79,.95,.85,1],training:[.79,.89,1,1],services:[.94,.90,.75,1],duty:[1,.90,.74,1],command:[1,.86,.61,1],thermal:[1,.72,.34,1]};
+ for(const l of f6.lamps){l.o.tint=colors[f7Zone290(l.x,l.z)];l.o.em=.88;state.fixtures++;}
+ const B=(x,y,z,w,h,d,t=m.steel,c=[.34,.39,.38,1],solid=false,em=0)=>{const o=f6Box256(x,y,z,w,h,d,t,c,solid,em);o.atmosphere290='detail';if(t===m.steel){o.fp112Material=3;o.impactMaterial154='metal';}return o;};
+ const label=(x,y,z,w,h,t,nx=0,nz=1)=>{const o=f7Face284(x,y,z,w,h,t,nx,nz,.12);o.atmosphere290='story';return o;};
+ const pool=(x,z,r,g,c)=>state.pools.push({x,z,r,g,c});
+ const lamp=(x,z,h,w,c)=>{const o=f6Lamp256(x,z,h,w);o.tint=c;o.em=.9;return o;};
+ // One bunk was left in haste: boots under the lower bed, a packed bag and a folded blanket.
+ for(const x of [5.8,6.3]){B(x,.15,-27.7,.24,.3,.47,m.steel,[.13,.16,.15,1]);B(x,.10,-27.45,.25,.18,.37,m.steel,[.10,.13,.12,1]);}
+ B(8.65,.25,-28.25,.72,.50,.48,b.plain,[.25,.30,.24,1]);B(8.65,.54,-28.25,.42,.08,.10,m.steel,[.18,.21,.17,1]);
+ B(17.5,.87,-37,.84,.12,1.30,b.plain,[.46,.49,.39,1]);B(17.5,.94,-37,.82,.018,1.28,b.plain,[.53,.55,.44,1]);
+ // The stopped meal and denied transport share the existing aid-queue story.
+ for(const [x,z]of [[41,-28.5],[44.2,-35.6]]){B(x,.92,z,.66,.045,.46,m.steel,[.63,.65,.56,1]);const cup=B(x+.28,1.06,z-.32,.18,.25,.18,m.steel,[.57,.62,.57,1]);cup.mesh=m.cylY;B(x-.2,.96,z,.21,.045,.15,b.plain,[.52,.39,.22,1]);}
+ B(15.1,1.12,-20.80,1.42,.32,.06,m.steel,[.29,.34,.30,1]);label(15.1,1.12,-20.76,1.35,.28,a.meal,0,1);
+ lamp(43,-35,4.25,1.8,colors.welfare);pool(16,-21.4,5,.15,[.80,.95,.84]);pool(12,-40,5,.23,[.93,.95,.80]);
+ // Human-scale records on a working processing desk; no additional interaction.
+ B(57.2,1.20,56,.67,.08,.74,m.steel,[.36,.40,.36,1]);B(57.2,1.26,56,.55,.04,.62,b.paper,[.79,.77,.62,1]);
+ B(58.9,1.31,56,.17,.28,.17,m.steel,[.26,.32,.28,1]);B(58.9,1.48,56,.32,.06,.25,m.steel,[.18,.22,.20,1]);
+ label(57.2,1.21,55.62,.62,.15,a.tray,0,-1);
+ // A single maintained office replaces the two identical inspection workstations.
+ B(32,3.025,37,6.5,.04,4.8,a.rug,[1,1,1,1]);
+ B(32,3.88,36,4.2,.18,1.7,m.steel,[.31,.28,.23,1],true);
+ for(const x of [30.4,33.6])B(x,3.4,36,.85,.8,1.45,m.steel,[.20,.25,.26,1],true);
+ B(32,3.99,36,2,.035,1.15,b.plain,[.15,.24,.21,1]);
+ // Two perfectly aligned trays, a closed ledger and a ruler face the empty chair.
+ for(const x of [30.65,31.3]){B(x,4.03,36.25,.55,.08,.75,m.steel,[.46,.48,.41,1]);B(x,4.09,36.25,.46,.025,.62,b.paper,[.82,.79,.65,1]);}
+ B(33.35,4.02,36.22,.75,.10,.9,b.plain,[.22,.29,.24,1]);B(33.05,4.09,36.22,.05,.02,.88,old.brass,[.73,.58,.27,1]);B(32,4.04,35.62,1.6,.018,.06,m.steel,[.63,.62,.47,1]);
+ B(32,3.53,38.1,1.2,.18,1.1,m.steel,[.16,.21,.20,1],true);B(32,4.18,38.55,1.2,1.15,.17,m.steel,[.16,.21,.20,1],true);
+ for(const dx of [-.48,.48])for(const dz of [-.42,.42])B(32+dx,3.22,38.1+dz,.055,.44,.055,m.steel,[.43,.46,.39,1]);
+ // Solid-shaded desk lamp and a physical microphone make the gallery-facing post legible.
+ B(33.6,4.02,36.4,.45,.08,.4,m.steel,[.20,.27,.23,1]);B(33.6,4.35,36.4,.045,.62,.045,old.brass,[.68,.55,.30,1]);B(33.43,4.68,36.4,.7,.16,.4,m.steel,[.17,.26,.22,1]);B(33.43,4.58,36.4,.58,.025,.29,b.plain,[1,.86,.58,1],false,.95);
+ B(32.85,4.05,35.7,.3,.1,.25,m.steel,[.18,.24,.24,1]);B(32.85,4.31,35.7,.035,.48,.035,m.steel,[.50,.53,.45,1]);B(32.85,4.57,35.7,.17,.20,.14,m.steel,[.22,.29,.28,1]);
+ for(const y of [4.53,4.58,4.63])B(32.85,y,35.62,.12,.018,.012,m.steel,[.55,.56,.47,1]);
+ B(32,4.09,35.20,1.25,.22,.10,m.steel,[.15,.21,.21,1]);label(32,4.09,35.14,1.18,.19,b1Label(['SGT MAJOR / DUTY AUTHORITY'],'#101719','#c3af77'),0,-1);
+ B(32,5.15,41.79,6.9,2.7,.08,m.steel,[.16,.21,.22,1]);label(32,5.15,41.73,6.65,2.45,a.roster,0,-1);
+ label(38.5,5.4,41.73,2.05,.94,a.inspection,0,-1);
+ pool(32,36.5,8,.30,[1,.88,.63]);
+ // Remove the anonymous office board repetition at Duty in favour of a modest corrections sheet.
+ for(const o of objects)if(o.t===old.board&&Math.abs(o.x-71.7)<.1&&Math.abs(o.z-45)<.1){o.t=a.roster;o.tint=[1,1,1,1];o.em=.12;}
+ furnishedCollisionIndex=null;f3Nav141=null;
+}
+const atmosphereBuildBefore290=f7Build276;f7Build276=()=>{atmosphereBuildBefore290();f7Atmosphere290();};
+const doorBefore290=doorBox;doorBox=d=>{const o=doorBefore290(d);if(activeLevel===7&&d.f7Gate&&!d.blast7){o.t=f7AtmosphereArt290().door;o.tint=d.scriptLocked?[.74,.69,.54,1]:[.85,.91,.90,1];}return o;};
+// Static room lighting: cooler practical fixtures in training, tired green in welfare, warm command.
+f7Light276=()=>{
+ const N=256,bounds=[-20,-50,134,136],px=new Uint8Array(N*N*4);
+ const tones={hall:[.29,.25,.20],welfare:[.30,.34,.31],training:[.29,.33,.37],services:[.31,.32,.30],duty:[.32,.29,.25],command:[.34,.30,.24],thermal:[.28,.25,.20]};
+ const lampColors={hall:[1,.87,.65],welfare:[.85,1,.91],training:[.83,.93,1],services:[1,.96,.82],duty:[1,.91,.76],command:[1,.88,.64],thermal:[1,.76,.41]};
+ const pools=f7.atmosphere290?.pools||[];
+ const light=(x,z)=>{const zone=f7Zone290(x,z),inside=f7Room276(x,z),c=inside?tones[zone].slice():[.07,.07,.07];
+  for(const l of f6.lamps){const lz=f7Zone290(l.x,l.z),radius=zone==='hall'||zone==='thermal'?11:9,d=((x-l.x)**2+(z-l.z)**2)/(radius*radius);if(d>=1)continue;const gain=(zone==='command'?.56:.48)*(lz===zone?1:.15)*(1-d)**2;for(let k=0;k<3;k++)c[k]+=lampColors[lz][k]*gain;}
+  for(const p of pools){const d=((x-p.x)**2+(z-p.z)**2)/(p.r*p.r);if(d<1&&f7Zone290(p.x,p.z)===zone)for(let k=0;k<3;k++)c[k]+=p.c[k]*p.g*(1-d)**2;}
+  if(zone==='hall'&&x>12&&x<48&&z>-12&&z<24){c[0]+=.15;c[1]+=.045;c[2]+=.006;}
+  const scale=Math.min(1,.94/Math.max(...c));return c.map(v=>Math.round(v*scale*255));
+ };
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=light(bounds[0]+(i+.5)*bounds[2]/N,bounds[1]+(j+.5)*bounds[3]/N),k=(j*N+i)*4;px.set([...c,255],k);}
+ if(fp115LightTexture)gl.deleteTexture(fp115LightTexture);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+ for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ f6.lightTextures257=[t];fp115LightTexture=t;fp115Stats={floor:7,bounds,fixtures:f6.lamps.length,atmosphere290:true,samples:Object.fromEntries([[12,-38],[80,-4],[64,70],[32,36],[101,14]].map(([x,z])=>[f7Zone290(x,z),light(x,z)]))};
+};
+
+// V291 — clear thresholds, a furnished mess, analogue plant controls and a briefing front.
+let detailArt291=null;
+function f7DetailArt291(){
+ if(detailArt291)return detailArt291;
+ const dial=(title,units,value,needle)=>f6Readable257(tc(256,q=>{
+  q.clearRect(0,0,256,256);q.fillStyle='#d7d6bd';q.beginPath();q.arc(128,128,122,0,Math.PI*2);q.fill();q.strokeStyle='#303b37';q.lineWidth=5;q.stroke();
+  for(let i=0;i<=30;i++){const a=(135+i*9)*Math.PI/180,R=i%5?108:112,r=i%5?99:92;q.strokeStyle=i>25?'#923f31':'#35413b';q.lineWidth=i%5?2:4;q.beginPath();q.moveTo(128+Math.cos(a)*r,128+Math.sin(a)*r);q.lineTo(128+Math.cos(a)*R,128+Math.sin(a)*R);q.stroke();}
+  q.fillStyle='#343f39';q.textAlign='center';q.font='bold 19px monospace';q.fillText(title,128,100);q.font='16px monospace';q.fillText(units,128,159);q.fillText(value,128,187);
+  const a=needle*Math.PI/180;q.strokeStyle='#933c2b';q.lineWidth=5;q.beginPath();q.moveTo(128-Math.cos(a)*18,128-Math.sin(a)*18);q.lineTo(128+Math.cos(a)*83,128+Math.sin(a)*83);q.stroke();q.fillStyle='#27372f';q.beginPath();q.arc(128,128,10,0,7);q.fill();
+ }));
+ const boardCanvas=document.createElement('canvas');boardCanvas.width=1024;boardCanvas.height=256;const q=boardCanvas.getContext('2d');
+ q.fillStyle='#202c2c';q.fillRect(0,0,1024,256);q.strokeStyle='#a59a6b';q.lineWidth=6;q.strokeRect(7,7,1010,242);q.fillStyle='#dfd3ac';q.font='bold 30px monospace';q.fillText('DAILY ORDERS / 07',25,44);
+ q.strokeStyle='#76857a';q.lineWidth=2;q.beginPath();q.moveTo(25,59);q.lineTo(998,59);q.moveTo(615,72);q.lineTo(615,223);q.stroke();q.fillStyle='#aabaae';q.font='20px monospace';for(const [i,t]of ['0600 / MUSTER AND RETURN','0615 / KIT INSPECTION','0630 / ASSIGNED POSTS'].entries())q.fillText(t,25,94+i*35);
+ q.fillStyle='#cfb47c';q.font='bold 18px monospace';q.fillText('MOVEMENT HELD / DUTY AUTHORITY REQUIRED',25,210);q.fillStyle='#be8b71';q.font='16px monospace';q.fillText('EVACUATION REQUEST / DENIED',25,236);
+ q.fillStyle='#cfb47c';q.font='bold 17px monospace';q.fillText('DIVISION POSTS',650,91);q.strokeStyle='#8d9d87';q.strokeRect(650,113,120,72);q.strokeRect(822,113,150,37);q.strokeRect(822,182,150,37);q.beginPath();q.moveTo(770,132);q.lineTo(822,132);q.moveTo(897,150);q.lineTo(897,182);q.stroke();q.fillStyle='#c0c8b4';q.font='16px monospace';q.textAlign='center';q.fillText('MUSTER',710,153);q.fillText('DUTY',897,138);q.fillText('SERVICES',897,206);q.textAlign='left';
+ const board=f6Readable257(boardCanvas);
+ const clock=f6Readable257(tc(256,q=>{q.fillStyle='#182523';q.fillRect(0,0,256,256);q.fillStyle='#d6d6bd';q.beginPath();q.arc(128,128,116,0,7);q.fill();q.strokeStyle='#273b32';for(let i=0;i<12;i++){const a=i*Math.PI/6;q.lineWidth=4;q.beginPath();q.moveTo(128+Math.sin(a)*99,128-Math.cos(a)*99);q.lineTo(128+Math.sin(a)*109,128-Math.cos(a)*109);q.stroke();}q.lineWidth=7;q.beginPath();q.moveTo(128,128);q.lineTo(128,188);q.moveTo(128,128);q.lineTo(128,38);q.stroke();q.fillStyle='#39483d';q.font='bold 18px monospace';q.textAlign='center';q.fillText('MP',128,215);}));
+ return detailArt291={clock,pressure:dial('PRESSURE','bar','12.0',-45),flow:dial('FLOW','percent','100',-12),heat:dial('OUTLET','deg C','430',-78),board};
+}
+function f7Box291(x,y,z,w,h,d,c=[.43,.49,.47,1],solid=false,t=detachmentUpgradeAssets().steel){const o=f6Box256(x,y,z,w,h,d,t,c,solid);o.detail291=true;if(t===detachmentUpgradeAssets().steel){o.fp112Material=3;o.impactMaterial154='metal';}return o;}
+function f7Cylinder291(axis,x,y,z,w,h,d,c,solid=false){const o=f7Box291(x,y,z,w,h,d,c,solid);o.mesh=detachmentUpgradeAssets()['cyl'+axis];return o;}
+function f7Mess291(){
+ const B=f7Box291,a=f6Assets256(),m=detachmentUpgradeAssets();
+ // Standard-height dining tables and open steel frames replace the solid wooden blocks.
+ for(const z of [-29,-36]){
+  B(43,.82,z,6.6,.12,1.5,[.54,.61,.57,1],true);
+  for(const x of [40.2,45.8])for(const dz of [-.54,.54])B(x,.38,z+dz,.10,.76,.10,[.30,.37,.36,1],true);
+  for(const dz of [-1.26,1.26]){B(43,.47,z+dz,6.2,.12,.43,[.26,.34,.30,1],true,a.plain);for(const x of [40.3,45.7])B(x,.205,z+dz,.09,.41,.38,[.35,.42,.40,1],true);B(43,.22,z+dz,5.6,.08,.07,[.32,.40,.37,1]);}
+ }
+ // An actual serving counter: panels, inset pans, a plate return and hot-drink station.
+ B(44,.53,-42,12,1.06,1.4,[.32,.41,.41,1],true);B(44,1.11,-42,12.2,.10,1.55,[.60,.65,.60,1]);
+ for(const x of [39,41,43,45,47,49]){B(x,.55,-41.285,1.82,.83,.035,[.39,.47,.45,1]);B(x,.84,-41.24,.46,.045,.055,[.65,.68,.60,1]);}
+ B(44,1.97,-43.80,11.8,1.7,.06,[.38,.46,.45,1]);
+ for(const x of [41.1,43.0,44.9]){B(x,1.21,-42,1.35,.12,.86,[.19,.27,.27,1]);B(x,1.29,-42,1.18,.04,.69,[.59,.63,.55,1]);B(x,1.34,-42,.27,.07,.10,[.25,.32,.29,1]);}
+ for(let i=0;i<5;i++)f7Cylinder291('Y',38.9,1.19+i*.028,-42,.56,.035,.56,[.70,.73,.64,1]);
+ f7Cylinder291('Y',48.2,1.55,-42,.62,.80,.62,[.49,.57,.54,1]);f7Cylinder291('Y',48.2,1.98,-42,.67,.06,.67,[.23,.31,.29,1]);B(48.2,1.29,-41.64,.11,.07,.18,[.22,.28,.26,1]);B(48.2,1.18,-41.56,.85,.04,.37,[.23,.31,.29,1]);
+ for(const x of [47.35,49.05]){f7Cylinder291('Y',x,1.30,-41.9,.19,.27,.19,[.67,.71,.63,1]);B(x,1.17,-41.9,.31,.035,.31,[.44,.52,.47,1]);}
+ for(const x of [40,44,48]){B(x,2.72,-43.55,2.6,.10,.48,[.41,.48,.45,1]);for(const dx of [-.9,.9])B(x+dx,2.51,-43.67,.055,.44,.30,[.28,.36,.34,1]);}
+ for(const x of [39.4,40,40.6,43.4,44,44.6])f7Cylinder291('Y',x,2.98,-43.55,.27,.42,.27,[.52,.57,.48,1]);
+ f7Placard284(44,3.6,-43.72,5.2,.46,['MESS / HOT MEALS'],0,1);
+ f7Placard284(36.2,2.9,-43.73,2.2,1.1,['SERVICE HOURS','0600 / BREAKFAST','1800 / SUPPER'],0,1);
+ B(50.6,3.5,-43.78,.80,.80,.08,[.25,.33,.30,1]);f7Face284(50.6,3.5,-43.72,.70,.70,f7DetailArt291().clock,0,1,.12);
+ B(49.8,.53,-40.2,.70,1.06,.75,[.27,.34,.31,1],true);B(49.8,1.09,-40.2,.77,.08,.82,[.49,.56,.49,1]);f7Placard284(49.8,.72,-39.79,.58,.28,['TRAY','RETURN'],0,1);
+ // A few place settings leave usable table space and preserve the interrupted-meal story.
+ for(const [x,z]of [[42.8,-29],[45.4,-35.6],[40.7,-36.3]]){B(x,.92,z,.62,.04,.43,[.60,.65,.57,1]);B(x,.955,z,.24,.025,.16,[.49,.38,.23,1],false,a.plain);B(x+.29,.94,z,.025,.022,.30,[.66,.68,.59,1]);}
+}
+function f7Governor291(){
+ const B=f7Box291,m=detachmentUpgradeAssets(),a=f7DetailArt291(),plain=f6Assets256().plain;
+ B(101.57,1.85,14,.30,2.0,3.05,[.28,.37,.38,1]);B(101.39,1.85,14,.06,1.83,2.88,[.41,.50,.49,1]);
+ f7Placard284(101.345,2.60,14,2.55,.23,['THERMAL GOVERNOR'], -1,0);
+ for(const [z,t]of [[13,a.pressure],[14,a.flow],[15,a.heat]]){
+  f7Cylinder291('X',101.32,2.08,z,.14,.78,.78,[.61,.66,.60,1]);
+  const face=f7Face284(101.24,2.08,z,.69,.69,t,-1,0,.18);face.detail291=true;
+ }
+ for(const [z,c]of [[13,[.39,.75,.45,1]],[14,[.85,.62,.18,1]],[15,[.38,.70,.45,1]]]){
+  B(101.31,1.49,z,.13,.20,.31,[.16,.24,.24,1]);B(101.23,1.49,z,.035,.11,.19,c,false,plain);
+  B(101.31,1.13,z,.10,.29,.36,[.20,.28,.28,1]);B(101.20,1.17,z,.17,.12,.045,[.65,.67,.57,1]);
+ }
+ for(const y of [1.04,2.69])for(const z of [12.60,15.40])B(101.345,y,z,.055,.065,.065,[.65,.66,.55,1]);
+ const conduit=[];f7Tube283(conduit,[[101.6,.95,13.3],[102,.7,13.3],[103,.7,13.3]],.055);f7PipeMesh283(conduit,m.steel,[.29,.38,.36,1]);
+}
+function f7Briefing291(){
+ const B=f7Box291,a=f6Assets256(),m=detachmentUpgradeAssets();
+ // The front is a speaking position; rows retain a clear entrance and side circulation.
+ for(const z of [57,60,63])for(const x of [80.3,87.7]){
+  B(x,.47,z,1,.12,.92,[.23,.30,.29,1],true);B(x,.99,z+.42,1,.9,.12,[.27,.34,.32,1],true);
+  for(const dx of [-.39,.39])for(const dz of [-.35,.35])B(x+dx,.205,z+dz,.055,.41,.055,[.43,.50,.46,1],true);
+ }
+ B(84,.06,54.1,1.50,.12,1.12,[.24,.31,.30,1],true);B(84,.64,54.1,.96,1.16,.76,[.27,.35,.33,1],true);
+ const data=[],x0=83.1,x1=84.9,z0=53.60,z1=54.60,top0=1.40,top1=1.22;
+ f5Quad207(data,[x0,top0,z0],[x0,top1,z1],[x1,top1,z1],[x1,top0,z0],[0,.985,.177]);
+ f5Quad207(data,[x0,1.12,z0],[x1,1.12,z0],[x1,1.12,z1],[x0,1.12,z1],[0,-1,0]);
+ f5Quad207(data,[x0,1.12,z1],[x1,1.12,z1],[x1,top1,z1],[x0,top1,z1],[0,0,1]);
+ f5Quad207(data,[x1,1.12,z0],[x0,1.12,z0],[x0,top0,z0],[x1,top0,z0],[0,0,-1]);
+ f5Quad207(data,[x0,1.12,z0],[x0,1.12,z1],[x0,top1,z1],[x0,top0,z0],[-1,0,0]);
+ f5Quad207(data,[x1,1.12,z1],[x1,1.12,z0],[x1,top0,z0],[x1,top1,z1],[1,0,0]);
+ const top=f6Mesh257(data,m.steel,[.46,.52,.48,1]);top.detail291=true;top.fp112Material=3;
+ f7Placard284(84,.86,54.495,.82,.27,['DAILY ORDERS'],0,1);
+ B(84.5,1.43,53.98,.035,.39,.035,[.53,.59,.51,1]);B(84.5,1.66,53.98,.15,.16,.13,[.21,.29,.26,1]);
+ B(83.65,1.38,53.9,.48,.035,.40,[.75,.74,.61,1],false,a.paper);
+ // A fixed briefing board, pinned duty sheets and a small front table replace the generic slogan slab.
+ B(84,2.75,52.20,10.5,2.55,.08,[.17,.25,.26,1]);const board=f7Face284(84,2.75,52.255,10.2,2.32,f7DetailArt291().board,0,1,.17);board.detail291=true;
+ B(91.8,.79,54.1,2.0,.12,1.1,[.47,.53,.48,1],true);for(const x of [91,92.6])B(x,.365,54.1,.10,.73,.85,[.31,.40,.36,1],true);
+ B(91.8,.88,54.1,.66,.06,.82,[.65,.66,.55,1],false,a.paper);B(92.35,1.0,54.1,.18,.25,.18,[.58,.63,.55,1]);
+}
+function f7Thresholds291(){
+ // V293: remove the west side partition shown in image 1. The ramp opens to Welfare East here.
+ // Fill the former Equipment Issue opening shown in image 2 completely, from floor to ceiling.
+ f6Internal261('h',-12,52,64,0,4.8);
+ // Match the existing left return with a thin metal facing instead of overlapping solid walls.
+ const facing=f6Box256(50,2.4,-11.865,4,4.8,.025,f6Assets256().wall,[.90,.94,.92,1]);facing.fp112Material=3;
+ // The Comms Control sign stays mounted on the solid cross-wall.
+ f7Box291(53.5,3.3,-11.87,5.55,.96,.08,[.23,.30,.30,1]);
+ for(const x of [50.84,56.16])for(const y of [2.89,3.71])f7Box291(x,y,-11.79,.055,.055,.045,[.59,.62,.54,1]);
+ furnishedCollisionIndex=null;f3Nav141=null;
+}
+const buildBefore291=f7Build276;f7Build276=()=>{buildBefore291();f7Thresholds291();
+ const task=f6Lamp256(84,53.8,5.4,2.2);task.tint=[.96,.90,.75,1];task.em=.88;f7Box291(84,5.76,53.8,.045,.48,.045,[.40,.47,.43,1]);
+ // The new partitions use the existing wing finish and the same geometry for shots and movement.
+ const a=f7AtmosphereArt290(),base=f6Assets256();for(const o of objects)if(o.t===base.wall){o.t=a.trainingWall;o.tint=[.90,.94,.92,1];o.fp112Material=3;}
 };
 
 })();
