@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.284 Readiness Facilities</title>
+  <title>MP SHOOT — V14.6B.289 Inspection Lockdown</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -305,12 +305,21 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 #missionSelectScreen .panelActions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:8px;justify-content:stretch}
 #missionSelectScreen .panelActions .retroButton{min-width:0;min-height:52px;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.35}
 #missionSelectScreen .retroSub{white-space:normal;line-height:1.5}
+/* V287: compact, persistent assignment checklist inside the existing access counter. */
+.counterChip.f7Assignments287{height:auto;min-height:31px;align-items:start}
+.f7Assignments287 .counterTag,.f7Assignments287 .counterName{margin-top:3px}
+.f7Assignments287 #keysText{display:grid;gap:5px;padding:3px 0;font:700 10px/1.2 Consolas,monospace;letter-spacing:.1px;text-align:left}
+.f7Task287{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.f7Task287.pending{color:#c9bd9d}.f7Task287.complete{color:#77cda2}
+.f7Lift287{color:#efc451;text-align:right;border-top:1px solid #756443;padding-top:4px}
+#f7Encounter289{display:none;position:absolute;left:50%;top:78px;transform:translateX(-50%);width:min(400px,38vw);padding:9px 12px;background:#0b131be8;border:1px solid #8c794c;color:#ded3b6;font:11px/1.4 Consolas,monospace;text-align:center;pointer-events:none}
+#f7Encounter289 b{display:block;color:#f0c865;letter-spacing:.6px;font-size:12px}#f7Encounter289 span{display:block;margin-top:3px}#f7Encounter289 div{height:5px;background:#252e32;margin-top:7px}#f7Encounter289 i{display:block;height:100%;background:#d9af58;width:0}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.284 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.289 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -410,7 +419,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.284 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.289 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -8318,7 +8327,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.284 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.289 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -15666,7 +15675,7 @@ const renderBefore250=render;render=()=>{updateTerminals250();return renderBefor
 function terminalDisplay251(p,s,screen,blink){
  const w=screen.sx<screen.sz?screen.sz:screen.sx,H=Math.max(320,Math.min(768,Math.round(1024*screen.sy/w))),state=s.state;
  const title=p.accessTerminal249?p.key.toUpperCase()+' AUTHORIZATION':p.label||'OPERATIONS CONTROL';
- const progress=activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
+ const progress=activeLevel===7&&p.id==='f7_override'&&state==='PROCESSING'?Math.floor(f7.combat289.resetElapsed/8*10)*10:activeLevel===5&&p.id==='f5_override'&&state==='PROCESSING'?Math.floor(f5.overrideTime/8*10)*10:null;
  const id=JSON.stringify([activeLevel,title,s.key,state,s.selected,['AWAITING INPUT','PROCESSING'].includes(state)&&blink,H,progress]);terminalDisplay251.cache??=new Map();if(terminalDisplay251.cache.has(id))return terminalDisplay251.cache.get(id);
  const c=document.createElement('canvas');c.width=1024;c.height=H;const q=c.getContext('2d'),col=terminalColors249[s.key],accent=`rgb(${col.slice(0,3).map(v=>Math.round(255*v)).join(',')})`,hot=s.selected?'#ffda78':accent;
  const bg=q.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#101f2b');bg.addColorStop(1,'#030c13');q.fillStyle=bg;q.fillRect(0,0,1024,H);
@@ -16743,8 +16752,49 @@ function f6RoomMapLabel275(ctx,r,X,Z,s){const names={
 function f6MapPoints275(ctx,X,Z,full){if(!full||!f6?.annex273)return;ctx.save();for(const id of ['dispatch273','support273']){const p=f6.controls[id];ctx.fillStyle=p.used?'#82d29e':'#66dbe8';ctx.fillRect(X(p.x)-3,Z(p.z)-3,6,6);}const p=f6.controls.cache273;ctx.strokeStyle=p.used?'#82d29e':'#c5a066';ctx.lineWidth=1;ctx.strokeRect(X(p.x)-3,Z(p.z)-3,6,6);ctx.restore();}
 // V276 — Garrison: first playable of the Sgt Major arc.
 let f7=null,f7Building=false,f7Entry=null;const roomsBefore7276=F6_ROOMS256.map(r=>r.slice());
+// V287 — one assignment list drives progress, guidance and map markers.
+const F7_TASKS287=[
+ {id:'authority',flag:'authority',name:'WELFARE',letter:'W',place:'ACCOMMODATION',objective:'ACCOMMODATION / RECOVER DUTY AUTHORITY'},
+ {id:'comms',flag:'comms',name:'COMMS',letter:'C',place:'RANGE GALLERY',objective:'RANGE GALLERY / RESTORE COMMUNICATIONS'},
+ {id:'roster281',flag:'roster281',name:'ROSTER',letter:'R',place:'MOVEMENT REGISTRY',objective:'GARRISON SERVICES / RECONCILE MOVEMENT ROSTER'}
+];
+function f7Pending287(){return F7_TASKS287.filter(t=>!f7[t.flag]);}
+function f7NextTask287(){return f7Pending287().reduce((best,t)=>{const p=f6.controls[t.id],q=best&&f6.controls[best.id];return !q||Math.hypot(p.x-player.x,p.z-player.z)<Math.hypot(q.x-player.x,q.z-player.z)?t:best;},null);}
+function f7TaskHud287(){return F7_TASKS287.map(t=>'<span class="f7Task287 '+(f7[t.flag]?'complete':'pending')+'"><span>'+t.name+'</span><span>'+(f7[t.flag]?'✓ DONE':'□ PENDING')+'</span></span>').join('')+(f7.released?'<span class="f7Lift287">LIFT RELEASED</span>':'');}
+function f7TaskMap287(ctx,X,Z){
+ for(const t of F7_TASKS287){const p=f6.controls[t.id],done=!!f7[t.flag];ctx.fillStyle=done?'#77cda2':'#68dbe8';ctx.fillRect(X(p.x)-4,Z(p.z)-4,8,8);ctx.font='bold 12px monospace';ctx.textAlign='left';ctx.fillText(t.letter+(done?' ✓':''),X(p.x)+7,Z(p.z)+4);}
+}
+function f7TaskLegend287(ctx){
+ ctx.fillStyle='#0b141de8';ctx.fillRect(14,65,208,192);ctx.strokeStyle='#756443';ctx.lineWidth=1;ctx.strokeRect(14,65,208,192);ctx.textAlign='left';ctx.fillStyle='#dfd6b2';ctx.font='bold 13px monospace';ctx.fillText('ASSIGNMENTS '+(3-f7Pending287().length)+' / 3',25,86);
+ for(const [i,t]of F7_TASKS287.entries()){const y=113+i*43;ctx.fillStyle=f7[t.flag]?'#77cda2':'#68dbe8';ctx.font='bold 12px monospace';ctx.fillText(t.letter+' / '+t.name+' '+(f7[t.flag]?'✓':'□'),25,y);ctx.fillStyle='#bbc7c9';ctx.font='10px monospace';ctx.fillText(t.place,25,y+15);}
+ ctx.fillStyle='#d9c59c';ctx.font='10px monospace';ctx.fillText('ANY ORDER · GREEN: COMPLETE',25,245);
+}
+function f7RecoverTask287(p,t){
+ if(f7[t.flag]){p.used=true;return;}
+ f7[t.flag]=true;p.used=true;sTerminalAccess();
+ if(t.id==='authority'){blue=true;f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Personnel will remain at their assigned muster points. Missing members will be recorded.');}
+ else if(t.id==='comms')f7Announce276(f7.briefed?'OTTAWA / COMMAND LINK':'READINESS / LOCAL NETWORK','Readiness link restored. The equipment reserve is available if you need supplies.'+(f7.briefed?'':' Report to Duty to establish contact with Ottawa.'));
+ else f7Announce276(f7.briefed?'OTTAWA / COMMAND LINK':'MOVEMENT REGISTRY / LOCAL RECORD','Movement roster recovered. The missing staff were ordered back to their posts. Nobody was authorized to evacuate.',8);
+ if(!f7Pending287().length)hudToast('LOCAL NETWORK READY',f7.briefed?'Return to the duty office and request elevator release.':'All three assignments are secured. Report to the duty office to establish contact; your recoveries are recorded.','standard',6);
+ else if(!f7.briefed)hudToast('RECOVERY RECORDED','This assignment is secured. Report to the duty office to establish contact; you do not need to recover it again.','standard',5);
+}
+function f7Briefing287(){
+ const pending=f7Pending287(),done=3-pending.length;
+ return pending.length?'The lift is held by local accountability. '+(done?'Your '+done+' recovered assignment'+(done===1?' is':'s are')+' already recorded. ':'')+'Outstanding: '+pending.map(t=>t.name+' / '+t.place).join('; ')+'. Complete these in any order. M shows all assignments.':'The lift is held by local accountability. All three assignments are already secured and recorded. Use this desk again to request elevator release.';
+}
+// The shared grid checks height at segment endpoints. Mask the moat itself so
+// its diagonal corner check also rejects a route that clips across empty space.
+const gridBefore287=f3NavGrid141;f3NavGrid141=()=>{
+ const g=gridBefore287();if(activeLevel!==7||g.f7Safe287)return g;
+ for(let j=0;j<g.h;j++)for(let i=0;i<g.w;i++){
+  const x=(i+g.minI)*NAV_STEP,z=(j+g.minJ)*NAV_STEP;
+  if(!f7Room276(x,z)||[[-.35,0],[.35,0],[0,-.35],[0,.35],[-.35,-.35],[-.35,.35],[.35,-.35],[.35,.35]].some(([dx,dz])=>f7Lava277(x+dx,z+dz)))g.staticMask[j*g.w+i]=1;
+ }
+ g.f7Safe287=true;return g;
+};
+
 const F7_ROOMS276=[
- ['Arrival elevator',-14,-4,-8,4,4.8],['Arrival preparation',-8,-6,0,8,5.5],['Security corridor',0,-2,8,2,12],['Blast door vestibule',8,-5,12,5,16],['Muster hall',12,-12,48,24,14],
+ ['Arrival elevator',-14,-4,-8,4,4.8],['Arrival preparation',-8,-6,0,8,5.5],['Security corridor',0,-2,6,2,6.4],['Blast door vestibule',6,-5,12,5,16],['Muster hall',12,-12,48,24,14],
  ['Welfare west',4,-24,28,-12,4.8],['Accommodation',4,-44,20,-24,4.8],['Washrooms',20,-44,34,-24,4.8],['Mess and kitchen',34,-44,52,-24,4.8],['Casualty refuge',52,-44,64,-24,4.8],['Welfare east',28,-24,52,-12,4.8],
  ['Equipment issue',48,-12,64,4,4.8],['Firing range',64,-12,94,4,6.5],['Training passage',48,4,54,12,4.8],['Classrooms',54,4,66,24,4.8],['Exercise hall',66,4,94,24,6],
  ['Range gallery ramp',52,-18,64,-12,7,null,'rangeRamp7'],['Range gallery',64,-18,94,-12,7,null,'gallery7'],
@@ -16753,7 +16803,7 @@ const F7_ROOMS276=[
  ['Medical contingency',64,-40,72,-28,4.8,'f7_medical276'],['Personnel archive',84,42,92,50,4.8,'f7_archive276']
 ];
 function f7Room276(x,z){return F7_ROOMS276.find(r=>x>=r[1]&&x<=r[3]&&z>=r[2]&&z<=r[4]);}
-function f7Floor276(x,z){const r=f7Room276(x,z);if(!r)return -24;if(r[0]==='Muster hall')return f7SafeHall277(x,z)?0:-4;if(r[7]==='gallery7')return 3;if(r[7]==='dutyRamp7')return 3*Math.max(0,Math.min(1,(60-x)/6));if(r[7]==='rangeRamp7')return 3*Math.max(0,Math.min(1,(x-52)/12));if(r[7]==='inspectionRamp7')return 3*Math.max(0,Math.min(1,(z-12)/12));return 0;}
+function f7Floor276(x,z){const r=f7Room276(x,z);if(!r)return -24;if(r[0]==='Muster hall')return f7SafeHall277(x,z)?0:-4;if(r[7]==='gallery7')return 3;if(r[7]==='dutyRamp7')return 3*Math.max(0,Math.min(1,(60-x)/6));if(r[7]==='rangeRamp7')return 3*Math.max(0,Math.min(1,(x-53.6)/10.4));if(r[7]==='inspectionRamp7')return 3*Math.max(0,Math.min(1,(z-12)/12));return 0;}
 const floorBefore7276=f6Floor261;f6Floor261=(x,z)=>f7Building||activeLevel===7?f7Floor276(x,z):floorBefore7276(x,z);
 let art7276=null;function f7Art276(){if(art7276)return art7276;const steel=f6Readable257(tc(256,(q,n)=>{q.fillStyle='#35464e';q.fillRect(0,0,n,n);for(let x=0;x<n;x+=32){q.fillStyle='#18272e';q.fillRect(x,0,3,n);q.fillStyle='#6e7a77';q.fillRect(x+3,0,1,n);}q.fillStyle='#17222b';q.fillRect(0,90,n,76);q.strokeStyle='#a08c56';q.lineWidth=5;q.strokeRect(10,10,236,236);for(let x=-80;x<300;x+=36){q.fillStyle='#b99c43';q.beginPath();q.moveTo(x,220);q.lineTo(x+15,220);q.lineTo(x+51,252);q.lineTo(x+36,252);q.fill();}q.fillStyle='#d8d4b4';q.font='bold 20px monospace';q.textAlign='center';q.fillText('GARRISON',128,121);q.font='bold 13px monospace';q.fillText('MOVEMENT CONTROL',128,145);}));const board=b1Label(['PERSONNEL ACCOUNTABILITY','A / PRESENT     B / PRESENT','C / PRESENT     D / PRESENT','INSPECTION STANDARD: MAINTAINED'],'#10272e','#b8c8b1');return art7276={steel,board};}
 function f7Gate276(id,axis,p,lo,hi,mid,width,label,blast=false,base=0){const roof=f7PartitionTop283(axis,p,lo,hi,blast?(id==='checkpoint'?14:10):base+4.8),h=blast?(id==='checkpoint'?12:8):3.3;f6Internal261(axis,p,lo,hi,base,roof,[[mid,width]]);const d=door(axis==='v'?p:mid,axis==='v'?mid:p,label,null,axis==='v'?1:0);Object.assign(d,{f7Gate:true,blast7:blast,y:base+h/2,sy:h,sx:axis==='v'?.5:width-.1,sz:axis==='v'?width-.1:.5,openingWidth:width,open:blast?1:0,target:blast?1:0});f6.gates[id]=d;f6Box256(d.x,base+h+(roof-base-h)/2,d.z,axis==='v'?.7:width,roof-base-h,axis==='v'?width:.7,T.metal,[.26,.33,.36,1]);for(const s of [-1,1]){const x=d.x+(axis==='h'?s*(width/2+.24):0),z=d.z+(axis==='v'?s*(width/2+.24):0);f6Box256(x,base+h/2,z,axis==='v'?.8:.5,h,axis==='v'?.5:.8,T.metal,[.33,.40,.41,1],true);f6Box256(x,base+h*.65,z,axis==='v'?.82:.08,.9,axis==='v'?.08:.82,f6Assets256().plain,[.85,.57,.12,1],false,.55);}for(const face of [-1,1])f6Sign256(d.x+(axis==='v'?face*.44:0),base+h+.4,d.z+(axis==='h'?face*.44:0),label,axis,Math.min(width,9),.48);return d;}
@@ -16775,13 +16825,13 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  f6Internal261('v',84,42,50,0,4.8,[[46,2.3]]);const sa=secretDoor(84,46,'INSPECT PERSONNEL SERVICE PANEL',1,'f7_archive276');sa.y=1.4;sa.sy=2.8;addSecret('f7_archive276',88,46,{method:'panel',label:'SEALED PERSONNEL ARCHIVE'});
  // Preserve the established entrance elevator, with Floor 7 identification.
  const before=objects.length,saved=f5;try{f5={controls:{}};f5Lift207();f6.lift=f5.lift;}finally{f5=saved;}for(const o of objects.slice(before)){o.x+=18;o.f5Moving=true;}const lift=f6.lift;lift.control.x+=18;lift.control.type='f7control';lift.control.id='f7_lift';lift.control.label='ENTRANCE ELEVATOR / ACCOUNTABILITY LOCK';f6.controls.lift=lift.control;lift.display.t=b1Label(['07','GARRISON']);lift.face.t=b1Label(['CAR HELD','REPORT TO DUTY']);
- f7Terminal276('duty',64,48,'DUTY NETWORK / MOVEMENT CONTROL');f7Terminal276('authority',12,-40,'WELFARE / RECOVER DUTY AUTHORITY');f7Terminal276('comms',66,-9,'READINESS / RESTORE COMMUNICATIONS');f7Terminal276('reserve',60,-9,'EQUIPMENT ISSUE / RESERVE RELEASE');f7Terminal276('override',64,32,'DUTY SECURITY / LOCAL LOCKDOWN OVERRIDE');
+ f7Terminal276('duty',64,48,'DUTY NETWORK / MOVEMENT CONTROL');f7Register288();f7Terminal276('comms',84,-16.2,'RANGE GALLERY / RESTORE COMMUNICATIONS',3);f7Terminal276('reserve',60,-9,'EQUIPMENT ISSUE / RESERVE RELEASE');f7Terminal276('override',64,32,'DUTY SECURITY / LOCAL LOCKDOWN OVERRIDE');
  // Formal muster markings; the hall remains a useful, open landmark.
  for(const x of [23,29,35])for(const z of [-1,4,9,14]){for(const dx of [-1.4,1.4])f6Box256(x+dx,.012,z,.055,.018,2.1,a.plain,[.69,.65,.41,1]);for(const dz of [-1.05,1.05])f6Box256(x,.013,z+dz,2.8,.018,.055,a.plain,[.69,.65,.41,1]);}
  for(const x of [13.5,46.5])for(const z of [-10,22])f6Box256(x,3.9,z,.5,7.8,.5,T.metal,[.30,.38,.41,1],true);
  f6Box256(31,2.8,-11.8,13,2,.05,f7Art276().board,[1,1,1,1],false,.4);f6Sign256(30,5.6,-11.75,'GARRISON / ALL PERSONNEL ACCOUNTED FOR','h',19,.7);
  // Reception and duty administration.
- f6Sign256(7.7,9.7,0,'ORDER IS ABSOLUTE','v',3.5,.7);
+
  f6Desk261(58,34,'PERSONNEL / UNANSWERED');f6Desk261(69,35,'RETENTION ORDERS');for(const x of [56,60,68,72])f6Box256(x,1.1,51,1.3,2.2,.8,T.metal,[.31,.40,.43,1],true);
  f6Box256(71.7,2.4,45,.08,2.3,4,f7Art276().board,[1,1,1,1],false,.35);f6Sign256(64,3.9,40.2,'DUTY OFFICE / PERSONNEL ACCOUNTABILITY','h',14,.55);
  for(const x of [76.5,81.5])f6Box256(x,.6,35,1,1.2,1,T.metal,[.32,.38,.37,1],true);f6Box256(79,.7,35,2,1.4,1.5,T.desk,[.43,.36,.27,1],true);
@@ -16794,7 +16844,7 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  f6Box256(44,.8,-42,12,1.6,1.4,T.metal,[.48,.54,.49,1],true);for(const x of [39,42,46,49])f6Box256(x,1.67,-42,.55,.07,.6,a.plain,[.65,.69,.59,1]);
  for(const z of [-29,-34,-39]){f6Box256(57,.55,z,5,1.1,1.7,T.metal,[.37,.43,.42,1],true);f6Box256(57,1.17,z,4.8,.15,1.6,a.plain,[.61,.66,.58,1]);}f6Sign256(58,3.8,-43.8,'WELFARE REFUGE / REMAIN IN PLACE','h',10,.55);
  // Training: equipment issue, desks, targets approached from the wrong end, exercise apparatus.
- for(const x of [50,54,58])for(const y of [.45,1.2,1.95]){f6Box256(x,y,-10.9,2.5,.1,.65,T.metal,[.38,.45,.44,1]);f6Box256(x,y+.22,-10.9,1.8,.35,.6,T.crate,[.48,.42,.29,1]);}
+ for(const x of [50])for(const y of [.45,1.2,1.95]){f6Box256(x,y,-10.9,2.5,.1,.65,T.metal,[.38,.45,.44,1]);f6Box256(x,y+.22,-10.9,1.8,.35,.6,T.crate,[.48,.42,.29,1]);}
 
  for(const z of [8,14,20])for(const x of [57,63])f6Desk261(x,z,'READINESS / LESSON CANCELLED');f6Sign256(60,3.8,4.2,'TRAINING / READINESS / ACCOUNTABILITY','h',10,.55);
 
@@ -16811,7 +16861,7 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  for(const [type,x,z]of [['health_large',2,5],['ammo_smg',10,5],['b1_shells',17,-20],['health_small',15,-27],['ammo_smg',29,-39],['health_large',61,-27],['b1_armour',68,-36],['ammo_rocket',69,-34],['ammo_smg',60,2],['b1_shells',88,15],['health_large',70,28],['ammo_smg',70,50],['health_small',15,27],['ammo_9mm',46,27],['armour_heavy',88,48]])addGameplayPickup(type,x,z,{authored:true,tag:'F7_'+x+'_'+z});
  for(const [i,[x,z]]of [[1,2],[18,-19],[10,-42],[29,-27],[48,-42],[62,-40],[71,-1],[89,22],[59,38],[88,44]].entries())ndi20s.push({id:'floor7_ndi_'+String(i+1).padStart(2,'0'),x,z,y:f7Floor276(x,z)+.12,taken:false,authored:true});
  for(const r of F7_ROOMS276){const x=(r[1]+r[3])/2,z=(r[2]+r[4])/2;if(r[0]==='Muster hall'){for(const X of [20,40])for(const Z of [-7,17])f6Lamp256(X,Z,7.4,2.8);}else f6Lamp256(x,z,r[5]-.5,1.8);f6Pool265(x,z,12,.32,[.74,.88,.95]);}
- for(const [kind,x,z]of [['shooter',22,-2],['shooter',46,17],['flanker',17,-20],['charger',14,-30],['shooter',28,-32],['shooter',44,-26],['flanker',59,-30],['shooter',53,-4],['shield',76.5,-5],['shooter',85,-1.5],['grenadier',86,-15],['shooter',70,-15],['shooter',62,16],['charger',73,12],['flanker',89,15],['shooter',58,35],['shooter',70,44],['shield',79,46],['shooter',19,27]]){const e=spawn(kind,x,z);e.f7Guard=true;e.aware=false;if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,46,24.7,29.3];}
+ for(const [kind,x,z]of [['shield',27,2],['shooter',33,0],['shooter',34,9],['shooter',28,-32],['shooter',44,-26],['flanker',59,-30],['shooter',53,-4],['shield',76.5,-5],['shooter',85,-1.5],['grenadier',86,-15],['shooter',70,-15],['shooter',62,16],['charger',73,12],['flanker',89,15],['shooter',58,35],['shooter',70,44],['shield',79,46],['shooter',19,27]]){const e=spawn(kind,x,z);e.f7Guard=true;e.aware=false;e.y=1.08+f7Floor276(e.x,e.z);if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,46,24.7,29.3];}
 }
 function f7Light276(){const N=256,b=[-20,-50,120,108],px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=b[0]+(i+.5)*b[2]/N,z=b[1]+(j+.5)*b[3]/N,r=f7Room276(x,z);let v=r?.30:.06;for(const l of f6.lamps){const d=((x-l.x)**2+(z-l.z)**2)/100;if(d<1)v+=.38*(1-d)**2;}const k=(j*N+i)*4;px[k]=Math.min(238,v*231);px[k+1]=Math.min(240,v*247);px[k+2]=Math.min(240,v*255);px[k+3]=255;}const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);f6.lightTextures257=[t];fp115LightTexture=t;fp115Stats={floor:7,bounds:b,fixtures:f6.lamps.length};}
 const prepareBefore7276=fp115Prepare;fp115Prepare=()=>{if(activeLevel!==7)return prepareBefore7276();if(f6.prepared)return;f6.prepared=true;f7Light276();const s=f5;try{f5=f6;f5Batch207();}finally{f5=s;}};
@@ -16824,15 +16874,16 @@ const shooterBefore7276=updateShooter;updateShooter=(e,dt,d)=>{if(activeLevel!==
 const projectileBefore7276=spawnEnemyProjectile;spawnEnemyProjectile=(e,o={})=>projectileBefore7276(e,activeLevel===7&&e.f7Overwatch?{...o,life:Math.max(o.life||3.2,Math.min(7,Math.hypot(player.x-e.x,player.z-e.z)/(o.speed||6.4)+.6))}:o);
 const navigateBefore7276=enemyNavigate;enemyNavigate=(e,x,z,dt)=>{if(activeLevel===7&&e.f7Overwatch){const a=e.f7Overwatch;x=Math.max(a[0],Math.min(a[1],x));z=Math.max(a[2],Math.min(a[3],z));}return navigateBefore7276(e,x,z,dt);};
 const startBefore7276=startLevel6;startLevel6=(...a)=>{if(!f7Building){f7=null;F6_ROOMS256.splice(0,F6_ROOMS256.length,...roomsBefore7276.map(r=>r.slice()));document.getElementById('f7PA276')?.remove();document.getElementById('f7Map276')?.remove();}return startBefore7276(...a);};
-function startLevel7(entry=null,developer=true){const build=f6Build256,record=recordEntry191;f7Entry=JSON.parse(JSON.stringify(entry||campaignEntryLoadout(7)||{weapons:['sidearm','shotgun','smg','baton'],equipped:'smg',ammo:{sidearm:12,sidearmReserve:96,shotgun:6,shotgunReserve:30,smg:30,smgReserve:180},health:100,armour:50}));f7={briefed:false,authority:false,comms:false,reserve:false,lockdown:false,released:false,map:false,pa:0,clock:0,events:[],developer,finaleSpawned:false};f7Building=true;F6_ROOMS256.splice(0,F6_ROOMS256.length,...F7_ROOMS276.map(r=>r.slice()));try{f6Build256=f7Build276;recordEntry191=()=>{};startBefore7276(f7Entry,developer);}finally{f6Build256=build;recordEntry191=record;f7Building=false;}activeLevel=7;navigationBounds={minX:-16,maxX:96,minZ:-46,maxZ:54};f3Nav141=null;currentObjective=()=> 'PRIMARY // '+f7Objective276();updateMissionFlow=()=>{};failureRestartBtnEl.textContent='RESTART FLOOR 7';restoreCampaignCards();recordEntry191();document.getElementById('f7PA276')?.remove();document.getElementById('f7Map276')?.remove();updatePresentationHud();drawMap();}
-function f7Objective276(){if(f7.departing)return 'DESCENDING / DIVISION LOCKDOWN';if(f7.released)return 'RETURN TO THE ENTRANCE ELEVATOR / DEPART GARRISON';if(f7.lockdown)return 'DUTY SECURITY / OVERRIDE LOCAL LOCKDOWN';if(!f7.briefed)return 'DUTY OFFICE / ESTABLISH CONTACT WITH OTTAWA';if(f7.authority&&f7.comms&&!f7.roster281)return 'GARRISON SERVICES / RECONCILE MOVEMENT ROSTER';if(f7.authority&&f7.comms)return 'DUTY OFFICE / REQUEST ELEVATOR RELEASE';if(!f7.authority&&!f7.comms)return 'GARRISON / RECOVER DUTY AUTHORITY AND RESTORE COMMUNICATIONS';return !f7.authority?'ACCOMMODATION / RECOVER DUTY AUTHORITY':'FIRING RANGE / RESTORE COMMUNICATIONS';}
-function f7Target276(){if(f7.released)return[f6.controls.lift.x,f6.controls.lift.z];if(f7.lockdown)return[64,31.05];if(f7.briefed&&f7.authority&&f7.comms&&!f7.roster281)return[64,74.05];if(!f7.briefed||f7.authority&&f7.comms)return[64,47.05];const p=!f7.authority?f6.controls.authority:f6.controls.comms;return[p.x,p.z];}
-function f7Finale276(){f7.lockdown=true;const d=f6.gates.musterSeal;d.scriptLocked=true;d.lockReason='Duty wing sealed. Use the reception security override.';d.target=0;f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Ottawa has no authority over local movement. Remain at your assigned duty station.',9);f7.events.push({at:f7.clock+10,name:'OTTAWA / COMMAND LINK',text:'He has sealed the duty wing. Reception has a local security override. Release it, then return to the entrance elevator.'});for(const [kind,x,z]of [['shooter',39,16],['flanker',14,16],['shooter',26,27],['grenadier',37,27],['charger',74,12],['shooter',61,32],['shooter',71,-15],['flanker',42,-20]]){const e=spawn(kind,x,z);e.f7Finale=true;e.aware=Math.hypot(x-player.x,z-player.z)<30;if(f7Floor276(x,z)>2.5)e.f7Overwatch=x>60?[65,92,-17.3,-12.7]:[13,42,24.7,29.3];}f7.finaleSpawned=true;for(const l of f6.lamps)if(l.x>12&&l.x<48)l.o.tint=[.85,.35,.22,1];}
+function startLevel7(entry=null,developer=true){const build=f6Build256,record=recordEntry191;f7Entry=JSON.parse(JSON.stringify(entry||campaignEntryLoadout(7)||{weapons:['sidearm','shotgun','smg','baton'],equipped:'smg',ammo:{sidearm:12,sidearmReserve:96,shotgun:6,shotgunReserve:30,smg:30,smgReserve:180},health:100,armour:50}));f7={briefed:false,authority:false,comms:false,roster281:false,reserve:false,lockdown:false,released:false,map:false,pa:0,clock:0,events:[],developer,finaleSpawned:false};f7Building=true;F6_ROOMS256.splice(0,F6_ROOMS256.length,...F7_ROOMS276.map(r=>r.slice()));try{f6Build256=f7Build276;recordEntry191=()=>{};startBefore7276(f7Entry,developer);}finally{f6Build256=build;recordEntry191=record;f7Building=false;}activeLevel=7;navigationBounds={minX:-16,maxX:96,minZ:-46,maxZ:54};f3Nav141=null;currentObjective=()=> 'PRIMARY // '+f7Objective276();updateMissionFlow=()=>{};failureRestartBtnEl.textContent='RESTART FLOOR 7';restoreCampaignCards();recordEntry191();document.getElementById('f7PA276')?.remove();document.getElementById('f7Map276')?.remove();updatePresentationHud();drawMap();}
+function f7Objective276(){if(f7.departing)return 'DESCENDING / DIVISION LOCKDOWN';if(f7.released)return 'RETURN TO THE ENTRANCE ELEVATOR / DEPART GARRISON';if(f7.lockdown)return 'DUTY SECURITY / OVERRIDE LOCAL LOCKDOWN';if(!f7.briefed)return 'DUTY OFFICE / ESTABLISH CONTACT WITH OTTAWA';const pending=f7Pending287();if(!pending.length)return 'DUTY OFFICE / REQUEST ELEVATOR RELEASE';if(pending.length===1)return pending[0].objective;return 'GARRISON / DUTY ASSIGNMENTS '+(3-pending.length)+'/3 COMPLETE / M: MAP';}
+function f7Target276(){if(f7.released)return[f6.controls.lift.x,f6.controls.lift.z];if(f7.lockdown)return[f6.controls.override.x,f6.controls.override.z];const t=f7.briefed&&f7NextTask287(),p=t?f6.controls[t.id]:f6.controls.duty;return[p.x,p.z];}
+// V289: staged inspection detail is installed below.
+function f7Finale276(){}
 function f7Use276(p){if(p.id.startsWith('f7_log_')){p.used=true;hudToast(p.title,p.text,'standard',9);return;}
- if(p.id==='f7_duty'){if(!f7.briefed){f7.briefed=true;f7Announce276('OTTAWA / COMMAND LINK','The lift is held by local accountability. Recover welfare duty authority, restore the readiness link, and reconcile the movement roster in Garrison Services. Choose your route.',9);p.label='DUTY OFFICE / REQUEST ELEVATOR RELEASE';return;}if(!f7.authority||!f7.comms||!f7.roster281){hudToast('ACCOUNTABILITY LOCK','Recover welfare duty authority in Accommodation and restore communications at the Firing Range. Reconcile the movement roster in Garrison Services as well. The three assignments can be completed in any order.','standard',6);return;}if(!f7.lockdown&&!f7.released){p.used=true;f7Finale276();}return;}
- if(p.id==='f7_authority'||p.id==='f7_comms'){if(!f7.briefed){hudToast('REPORT TO DUTY','The duty office must establish your assignment first.','standard',4);return;}if(p.used)return;p.used=true;sTerminalAccess();if(p.id==='f7_authority'){f7.authority=true;blue=true;f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Personnel will remain at their assigned muster points. Missing members will be recorded.');}else{f7.comms=true;f7Announce276('OTTAWA / COMMAND LINK','Readiness link restored. The equipment reserve is available if you need supplies.');}if(f7.authority&&f7.comms&&f7.roster281)hudToast('LOCAL NETWORK READY','Return to the duty office and request elevator release.','standard',6);return;}
- if(p.id==='f7_reserve'){if(f7.reserve)return;if(!f7.comms){hudToast('RESERVE HELD','Restore the readiness communications link at the firing range. Optional reserve supplies will then be available.','standard',5);return;}p.used=true;f7.reserve=true;for(const [type,x,z]of [['armour_heavy',57,-6],['ammo_smg',55,-6],['b1_shells',59,-5],['ammo_762',60,-3]])addGameplayPickup(type,x,z,{authored:true,tag:'F7_RESERVE_'+type});sTerminalAccess();hudToast('RESERVE RELEASED','Emergency armour and ammunition are beside Equipment Issue.','standard',5);return;}
- if(p.id==='f7_override'){if(!f7.lockdown){hudToast('LOCAL OVERRIDE / STANDBY','Emergency authority becomes available during a division lockdown.','standard',4);return;}if(f7.released)return;f7.released=true;p.used=true;f6.gates.musterSeal.scriptLocked=false;f6.gates.musterSeal.target=1;f6.controls.lift.label='ENTRANCE ELEVATOR / DEPART FOR LOCKDOWN';f6.lift.face.t=b1Label(['08','MOVEMENT RELEASED']);f7Announce276('SGT MAJOR / PUBLIC ADDRESS','Your departure has been recorded. This matter remains unresolved.',8);sTerminalAccess();return;}
+ if(p.id==='f7_duty'){if(!f7.briefed){f7.briefed=true;f7Announce276('OTTAWA / COMMAND LINK',f7Briefing287(),9);return;}if(f7Pending287().length){hudToast('OUTSTANDING ASSIGNMENTS',f7Pending287().map(t=>t.name+' / '+t.place).join(' · ')+'. Complete these in any order. M shows every assignment.','standard',6);return;}if(!f7.lockdown&&!f7.released){p.used=true;f7Finale276();}return;}
+ const task=F7_TASKS287.find(t=>p.id==='f7_'+t.id);if(task){f7RecoverTask287(p,task);return;}
+ if(p.id==='f7_reserve'){if(f7.reserve)return;if(!f7.comms){hudToast('RESERVE HELD','Restore the communications relay in the range gallery. Optional reserve supplies will then be available.','standard',5);return;}p.used=true;f7.reserve=true;for(const [type,x,z]of [['armour_heavy',57,-6],['ammo_smg',55,-6],['b1_shells',59,-5],['ammo_762',60,-3]])addGameplayPickup(type,x,z,{authored:true,tag:'F7_RESERVE_'+type});sTerminalAccess();hudToast('RESERVE RELEASED','Emergency armour and ammunition are beside Equipment Issue.','standard',5);return;}
+ if(p.id==='f7_override'){f7Override289(p);return;}
  if(p.id==='f7_lift'){if(!f7.released){hudToast('ACCOUNTABILITY LOCK','Report to duty and restore the local network. The entrance elevator will be used for departure.','standard',5);return;}if(!(player.x>-13&&player.x<-7&&Math.abs(player.z)<2.5)){hudToast('ENTER THE ELEVATOR','Operate the control from inside the cabin.','standard',3);return;}if(f7.departing)return;f7.departing=true;f7.exitTime=0;cancelC8Burst();for(const k in keys)keys[k]=false;sEnvSwitch();}
 }
 const nearBefore7276=nearUseInteractable;nearUseInteractable=()=>{if(activeLevel!==7)return nearBefore7276();let best=null,dist=1.7;for(const p of new Set([...worldInteractables,...Object.values(f6.controls)])){if(p.type!=='f7control'||p.broken||Math.abs(p.y-player.y)>2.1)continue;const d=Math.hypot(p.x-player.x,p.z-player.z);if(d<dist&&lineClear3D(player.x,player.y,player.z,p.x,p.y,p.z)){best=p;dist=d;}}return best;};
@@ -16840,14 +16891,14 @@ const useBefore7276=useWorldInteractable;useWorldInteractable=p=>activeLevel===7
 const targetBefore7276=terminalTarget250;terminalTarget250=()=>activeLevel===7?f7Target276():targetBefore7276();
 const stateBefore7276=terminalState250;terminalState250=(p,selected)=>activeLevel===7&&p.type==='f7control'?(p.used?'COMPLETE':selected?'AWAITING INPUT':'STANDBY'):stateBefore7276(p,selected);
 const accessBefore7276=hasAccess253;hasAccess253=k=>activeLevel===7?(k==='blue'?f7.authority:k==='red'?f7.lockdown:k==='gold'?f7.released:k==='green'?f7.comms:accessBefore7276(k)):accessBefore7276(k);
-const hudBefore7276=updatePresentationHud;updatePresentationHud=()=>{hudBefore7276();if(activeLevel!==7||!f7)return;objEl.textContent=currentObjective();document.getElementById('bossHud').style.display='none';document.querySelector('#mapWrap .legend').textContent='GOLD: OBJECTIVE · M: FLOOR PLAN';const p=nearUseInteractable(),d=nearDoor(),sd=nearSecretDoor();hintEl.textContent=p?'E — '+p.label:sd?'E — '+(sd.revealed?'OPEN / CLOSE SERVICE PANEL':'INSPECT SERVICE PANEL'):d?(d.scriptLocked?'ACCESS HELD — '+d.label:'E — '+(d.target?'CLOSE ':'OPEN ')+d.label):'LMB FIRE · R RELOAD · E INTERACT · M MAP';keysEl.innerHTML=[f7.authority?'<span class="keyB">DUTY</span>':'',f7.comms?'<span style="color:#77cca4">COMMS</span>':'',f7.released?'<span style="color:#efc451">LIFT</span>':''].filter(Boolean).join(' · ')||'—';};
-function f7Map276(ctx,W,H,full=false){const b=full?[-16,-46,128,132]:[player.x-27,player.z-18,54,36],s=Math.min((W-24)/b[2],(H-(full?90:30))/b[3]),ox=(W-b[2]*s)/2-b[0]*s,oy=(full?40:20)-b[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.fillStyle='#111f28';ctx.fillRect(0,0,W,H);for(const r of F7_ROOMS276){if(r[6]&&!secretById(r[6])?.found)continue;ctx.fillStyle=r[7]?'#53696c':r[0]==='Muster hall'?'#716d52':'#415b66';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(r[0]==='Muster hall')f7MoatMap277(ctx,X,Z,s);ctx.strokeStyle='#a0b7b5';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(full)f6RoomMapLabel275(ctx,r,X,Z,s);}for(const d of Object.values(f6.gates)){ctx.strokeStyle=d.scriptLocked?'#f06e55':d.blast7?'#cbb36a':'#8cc9b5';ctx.lineWidth=d.blast7?4:2;ctx.beginPath();ctx.moveTo(X(d.x-(d.rot?0:d.openingWidth/2)),Z(d.z-(d.rot?d.openingWidth/2:0)));ctx.lineTo(X(d.x+(d.rot?0:d.openingWidth/2)),Z(d.z+(d.rot?d.openingWidth/2:0)));ctx.stroke();}if(full&&f7.briefed)for(const id of ['authority','comms']){const p=f6.controls[id];ctx.fillStyle=p.used?'#77cda2':'#68dbe8';ctx.fillRect(X(p.x)-3,Z(p.z)-3,6,6);}const t=f7Target276();ctx.fillStyle='#ffdc77';ctx.fillRect(Math.max(7,Math.min(W-7,X(t[0])))-3,Math.max(20,Math.min(H-15,Z(t[1])))-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#b3eeed';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.fill();ctx.restore();ctx.textAlign='left';ctx.fillStyle='#dfd6b2';ctx.font=full?'bold 19px monospace':'bold 9px monospace';ctx.fillText('FLOOR 7 / GARRISON',12,full?26:12);if(full){ctx.font='13px monospace';ctx.fillText(f7Objective276(),14,H-36);ctx.fillText('M / ESC: CLOSE · GOLD: OBJECTIVE · CYAN: DUTY NETWORK · RED: LOCKDOWN · GALLERY HEIGHT +3 M',14,H-14);}}
+const hudBefore7276=updatePresentationHud;updatePresentationHud=()=>{hudBefore7276();keysEl.closest('.counterChip')?.classList.toggle('f7Assignments287',activeLevel===7&&!!f7);if(activeLevel!==7||!f7)return;f6.controls.duty.label=f7.released?'DUTY OFFICE / DEPARTURE RECORDED':f7.lockdown?'DUTY OFFICE / DIVISION LOCKDOWN':!f7.briefed?'DUTY OFFICE / ESTABLISH CONTACT WITH OTTAWA':f7Pending287().length?'DUTY OFFICE / CHECK ASSIGNMENTS':'DUTY OFFICE / REQUEST ELEVATOR RELEASE';objEl.textContent=currentObjective();document.getElementById('bossHud').style.display='none';document.querySelector('#mapWrap .legend').textContent='GOLD: OBJECTIVE · M: FLOOR PLAN';const p=nearUseInteractable(),d=nearDoor(),sd=nearSecretDoor();hintEl.textContent=p?'E — '+p.label:sd?'E — '+(sd.revealed?'OPEN / CLOSE SERVICE PANEL':'INSPECT SERVICE PANEL'):d?(d.scriptLocked?'ACCESS HELD — '+d.label:'E — '+(d.target?'CLOSE ':'OPEN ')+d.label):'LMB FIRE · R RELOAD · E INTERACT · M MAP';keysEl.innerHTML=f7TaskHud287();};
+function f7Map276(ctx,W,H,full=false){const b=full?[-16,-46,128,132]:[player.x-27,player.z-18,54,36],s=Math.min((W-24)/b[2],(H-(full?90:30))/b[3]),ox=(W-b[2]*s)/2-b[0]*s,oy=(full?40:20)-b[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;ctx.fillStyle='#111f28';ctx.fillRect(0,0,W,H);for(const r of F7_ROOMS276){if(r[6]&&!secretById(r[6])?.found)continue;ctx.fillStyle=r[7]?'#53696c':r[0]==='Muster hall'?'#716d52':'#415b66';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(r[0]==='Muster hall')f7MoatMap277(ctx,X,Z,s);ctx.strokeStyle='#a0b7b5';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);if(full)f6RoomMapLabel275(ctx,r,X,Z,s);}for(const d of Object.values(f6.gates)){ctx.strokeStyle=d.scriptLocked?'#f06e55':d.blast7?'#cbb36a':'#8cc9b5';ctx.lineWidth=d.blast7?4:2;ctx.beginPath();ctx.moveTo(X(d.x-(d.rot?0:d.openingWidth/2)),Z(d.z-(d.rot?d.openingWidth/2:0)));ctx.lineTo(X(d.x+(d.rot?0:d.openingWidth/2)),Z(d.z+(d.rot?d.openingWidth/2:0)));ctx.stroke();}if(full)f7TaskMap287(ctx,X,Z);const t=f7Target276();ctx.fillStyle='#ffdc77';ctx.fillRect(Math.max(7,Math.min(W-7,X(t[0])))-3,Math.max(20,Math.min(H-15,Z(t[1])))-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#b3eeed';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.fill();ctx.restore();ctx.textAlign='left';ctx.fillStyle='#dfd6b2';ctx.font=full?'bold 19px monospace':'bold 9px monospace';ctx.fillText('FLOOR 7 / GARRISON',12,full?26:12);if(full){f7TaskLegend287(ctx);ctx.font='13px monospace';ctx.fillStyle='#dfd6b2';ctx.fillText(f7Objective276(),14,H-36);ctx.fillText('M / ESC: CLOSE · GOLD: GUIDANCE · CYAN: PENDING · GREEN: COMPLETE · RED: LOCKDOWN · GALLERY +3 M',14,H-14);}}
 const mapBefore7276=drawMap;drawMap=()=>activeLevel===7?f7Map276(mapCtx,300,190):mapBefore7276();
 function f7FullMap276(){let el=document.getElementById('f7Map276');if(!el){el=document.createElement('div');el.id='f7Map276';el.style.cssText='display:none;position:fixed;inset:0;z-index:31;background:#000d;align-items:center;justify-content:center';const c=document.createElement('canvas');c.width=1250;c.height=900;c.style.cssText='max-width:96vw;max-height:94vh;border:2px solid #a18d55';el.append(c);document.body.append(el);}el.style.display=f7.map?'flex':'none';if(f7.map)f7Map276(el.firstChild.getContext('2d'),1250,900,true);}
 window.addEventListener('keydown',ev=>{if(activeLevel!==7||!f7||uiPaused||missionDone)return;if(ev.code==='KeyM'||f7.map&&ev.code==='Escape'){ev.preventDefault();ev.stopImmediatePropagation();if(ev.repeat)return;f7.map=!f7.map;for(const k in keys)keys[k]=false;cancelC8Burst();f7FullMap276();}else if(f7.map){ev.preventDefault();ev.stopImmediatePropagation();}else if(ev.code==='KeyO'){ev.preventDefault();ev.stopImmediatePropagation();if(!ev.repeat)hudToast('OBJECTIVE',f7Objective276(),'standard',5);}},true);
 window.addEventListener('mousedown',ev=>{if(activeLevel===7&&(f7?.map||f6?.lift.mode!=='idle'||f7?.departing)){ev.preventDefault();ev.stopImmediatePropagation();}},true);
 const updateBefore7276=update;update=dt=>{if(activeLevel!==7)return updateBefore7276(dt);if(!f7||uiPaused||missionDone||f7.map)return;dt=Math.min(dt,.05);const a=f6.lift;if(a.mode==='arriving'){a.time+=dt;const drop=.22*Math.max(0,1-a.time/1.15);for(const o of a.parts)o.y=o.liftBaseY+drop;player.y=1.62+drop;const u=Math.max(0,Math.min(1,a.time-1.3)),v=u*u*(3-2*u);for(const o of a.doors)o.z=a.originZ+o.arrivalSide*(a.closed+(a.opened-a.closed)*v);if(a.time>=2.3){a.mode='idle';f7Announce276('SGT MAJOR / GARRISON PUBLIC ADDRESS','Incoming personnel will report to the duty desk. Remain within designated movement areas.',8);}updatePresentationHud();drawMap();return;}if(f7.departing){f7.exitTime+=dt;const v=Math.max(0,1-f7.exitTime/.8);for(const o of a.doors)o.z=a.originZ+o.arrivalSide*(a.closed+(a.opened-a.closed)*v);b1Fade(Math.max(0,Math.min(1,(f7.exitTime-.8)/.8)));if(f7.exitTime>=3.2)f7Finish276();return;}f7.clock+=dt;f6.clock=f7.clock;const blastBefore=Object.values(f6.gates).filter(d=>d.blast7).map(d=>[d,d.open]);updateBefore7276(dt);for(const [d,b]of blastBefore)d.open=b+Math.sign(d.target-b)*Math.min(Math.abs(d.target-b),dt*(d.blast7?.15:.32));if(f7.pa>0){f7.pa-=dt;if(f7.pa<=0){const el=document.getElementById('f7PA276');if(el)el.style.display='none';}}for(const ev of f7.events.filter(e=>!e.done&&e.at<=f7.clock)){ev.done=true;f7Announce276(ev.name,ev.text);}updatePresentationHud();};
-function f7Finish276(){if(missionDone)return;missionDone=true;completeCampaignLevel();uiPaused=true;document.exitPointerLock();b1Fade(0);document.getElementById('f7PA276')?.remove();const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 7 / GARRISON';el.querySelector('h1').textContent='DEPARTURE RECORDED';el.querySelector('.debriefMission').textContent='DUTY AUTHORITY / COMMUNICATIONS / LOCKDOWN OVERRIDE';document.getElementById('summary').innerHTML='<div class="debriefStatus"><b>GARRISON COMPLETE</b><p>The Sgt Major has recorded your unauthorized departure. His authority extends into the next division.</p></div><div class="debriefStats"><div class="debriefStat"><span>SCORE</span><strong>'+score+'</strong></div><div class="debriefStat"><span>LOST IDs</span><strong>'+ndiFound+'/10</strong></div><div class="debriefStat"><span>SECRETS</span><strong>'+secretsFound+'/2</strong></div></div><div class="debriefQuip"></div>';el.querySelector('.debriefQuip').textContent='Level 8 — Lockdown is next in development. The timed blast-door escape is planned for that level.';for(const b of el.querySelectorAll('.completeActions button'))b.style.display='none';for(const [id,text,fn]of [['replayF7_276','REPLAY FLOOR 7',()=>startLevel7(f7Entry,f7.developer)],['menuF7_276','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=text;b.onclick=fn;b.style.display='';}el.style.display='flex';}
+function f7Finish276(){if(missionDone)return;missionDone=true;completeCampaignLevel();uiPaused=true;document.exitPointerLock();b1Fade(0);document.getElementById('f7PA276')?.remove();const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 7 / GARRISON';el.querySelector('h1').textContent='DEPARTURE RECORDED';el.querySelector('.debriefMission').textContent='DUTY AUTHORITY / COMMUNICATIONS / MOVEMENT ROSTER / LOCKDOWN OVERRIDE';document.getElementById('summary').innerHTML='<div class="debriefStatus"><b>GARRISON COMPLETE</b><p>The Sgt Major has recorded your unauthorized departure. His authority extends into the next division.</p></div><div class="debriefStats"><div class="debriefStat"><span>SCORE</span><strong>'+score+'</strong></div><div class="debriefStat"><span>LOST IDs</span><strong>'+ndiFound+'/10</strong></div><div class="debriefStat"><span>SECRETS</span><strong>'+secretsFound+'/2</strong></div></div><div class="debriefQuip"></div>';el.querySelector('.debriefQuip').textContent='Level 8 — Lockdown is next in development. The timed blast-door escape is planned for that level.';for(const b of el.querySelectorAll('.completeActions button'))b.style.display='none';for(const [id,text,fn]of [['replayF7_276','REPLAY FLOOR 7',()=>startLevel7(f7Entry,f7.developer)],['menuF7_276','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=text;b.onclick=fn;b.style.display='';}el.style.display='flex';}
 const restartBefore7276=restartCurrentMission;restartCurrentMission=()=>activeLevel===7?startLevel7(f7Entry,f7.developer):restartBefore7276();restartBtnEl.onclick=restartCurrentMission;const failureBefore7276=failureRestartBtnEl.onclick;failureRestartBtnEl.onclick=()=>activeLevel===7?startLevel7(f7Entry,f7.developer):failureBefore7276();
 FLOOR_NAMES191.push('Garrison');floors209.push(7);
 const campaignStartBefore7276=startCampaignFloor191;startCampaignFloor191=n=>n===7?(document.getElementById('devLoadoutToggle').checked=false,startLevel7(campaignEntryLoadout(7),false)):campaignStartBefore7276(n);
@@ -16875,8 +16926,8 @@ const buildBefore277=f7Build276;f7Build276=()=>{buildBefore277();const a=f7Art27
  f7Terminal276('thermal277',101,21,'THERMAL REGULATION / RESOURCE ALLOCATION');
  for(const o of objects){if(o.t===base.wall){o.t=a.wall;o.tint=[.92,.89,.85,1];}else if(o.t===base.floor){o.t=a.floor;o.tint=[.91,.90,.88,1];o.fp112Material=1;}else if(o.t===T.metal){const trim=o.sy<.2&&o.y>.2||(o.sx<.2||o.sz<.2)&&o.sy>1;o.t=trim?a.brass:T.metal;o.tint=trim?[.90,.68,.23,1]:[.15,.17,.18,1];}else if(o.t===T.desk)o.tint=[.25,.19,.16,1];}
  // Cavern vault and exposed rock above the controlled military structures.
- const rock=[],p=(x,z)=>13.4+1.1*Math.sin(x*.19)*Math.cos(z*.17);for(let x=10;x<50;x+=4)for(let z=-14;z<26;z+=4)f5Quad207(rock,[x,p(x,z),z],[x,p(x,z+4),z+4],[x+4,p(x+4,z+4),z+4],[x+4,p(x+4,z),z],[0,-1,0]);
- for(const [axis,pos,lo,hi]of [['v',11.6,-12,24],['v',48.4,-12,24],['h',-12.4,12,48],['h',24.4,12,48]])for(let u=lo;u<hi;u+=4){const pt=(q,y)=>axis==='v'?[pos+.32*Math.sin(q),y,q]:[q,y,pos+.32*Math.sin(q)];const n=axis==='v'?[pos<30?1:-1,0,0]:[0,0,pos<6?1:-1];f5Quad207(rock,pt(u,5),pt(u+4,5),pt(u+4,15),pt(u,15),n);}const cave=f6Mesh257(rock,f6CaveAssets257().rock,[.56,.45,.37,1],.12);cave.fp112Material=8;
+ const rock=[],p=(x,z)=>13.4+1.1*Math.sin(x*.19)*Math.cos(z*.17);for(let x=10;x<50;x+=4)for(let z=-14;z<26;z+=4){const X=Math.max(12,x);f5Quad207(rock,[X,p(X,z),z],[X,p(X,z+4),z+4],[x+4,p(x+4,z+4),z+4],[x+4,p(x+4,z),z],[0,-1,0]);}
+ for(const [axis,pos,lo,hi]of [['v',11.6,-12,24],['v',48.4,-12,24],['h',-12.4,12,48],['h',24.4,12,48]])for(let u=lo;u<hi;u+=4){const pt=(q,y)=>axis==='v'?[pos+.32*Math.sin(q),y,q]:[q,y,pos+.32*Math.sin(q)];const n=axis==='v'?[pos<30?1:-1,0,0]:[0,0,pos<6?1:-1];const cuts=[u,u+4];if(axis==='v'&&pos===11.6)for(const e of [-5.5,5.5])if(e>u&&e<u+4)cuts.push(e);cuts.sort((a,b)=>a-b);for(let k=1;k<cuts.length;k++){const A=cuts[k-1],C=cuts[k],bottom=axis==='v'&&pos===11.6&&Math.abs((A+C)/2)<5.5?12.3:5;f5Quad207(rock,pt(A,bottom),pt(C,bottom),pt(C,15),pt(A,15),n);}}const cave=f6Mesh257(rock,f6CaveAssets257().rock,[.56,.45,.37,1],.12);cave.fp112Material=8;
  // Engineered channels, gate foundations and maintenance access show control over the lava.
  for(const z of [-4.12,16.12])f6Box256(30,-2,z,20.3,3.7,.18,a.brass,[.72,.51,.20,1]);for(const x of [19.88,40.12])f6Box256(x,-2,6,.18,3.7,20,a.brass,[.72,.51,.20,1]);
  for(const [x,z]of [[12,5.5],[12,-5.5]]){f6Box256(x,-2.5,z,1.1,5,1.1,T.metal,[.22,.22,.20,1]);f6Box256(x,4.4,z,.6,8.8,.6,a.brass,[.82,.61,.23,1]);}
@@ -16894,17 +16945,17 @@ const buildBefore277=f7Build276;f7Build276=()=>{buildBefore277();const a=f7Art27
  for(const [x,z]of [[98,8],[105,17]]){const e=spawn('shooter',x,z);e.f7Guard=true;e.aware=false;}addGameplayPickup('ammo_lidar',99,8,{authored:true,tag:'F7_THERMAL_SPARES'});
  // White route lights, red standards and lava illumination replace the blue-grey facility palette.
  for(const l of f6.lamps){l.o.tint=[.96,.94,.84,1];if(l.x>=12&&l.x<=48){const old=l.o.y,delta=11.5-old;for(const o of objects)if(o!==l.o&&Math.abs(o.x-l.x)<.01&&Math.abs(o.z-l.z)<.01&&Math.abs(o.y-old-.07)<.03&&o.sy<.2)o.y+=delta;l.o.y=11.5;l.o.em=.95;const roof=p(l.x,l.z);f6Box256(l.x,(11.65+roof)/2,l.z,.07,roof-11.65,.07,a.brass,[.8,.6,.25,1]);}}
- f6Lamp256(-4,1,4.9,2);f6Lamp256(6,0,7.8,2.2);f6Lamp256(101,14,6.3,2.3);
+ f6Lamp256(-4,1,4.9,2);f6Lamp256(6,0,5.9,2.2);f6Lamp256(101,14,6.3,2.3);
 };
 const lightBefore277=f7Light276;f7Light276=()=>{lightBefore277();const N=256,b=[-20,-50,134,136],px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=b[0]+(i+.5)*b[2]/N,z=b[1]+(j+.5)*b[3]/N,r=f7Room276(x,z);let v=r?.43:.08;for(const l of f6.lamps){const d=((x-l.x)**2+(z-l.z)**2)/130;if(d<1)v+=.46*(1-d)**2;}const hall=x>12&&x<48&&z>-12&&z<24,glow=hall?.19:0,k=(j*N+i)*4;px[k]=Math.min(245,(v+glow)*255);px[k+1]=Math.min(240,(v*.90+glow*.34)*255);px[k+2]=Math.min(235,(v*.79+glow*.05)*255);px[k+3]=255;}gl.bindTexture(gl.TEXTURE_2D,fp115LightTexture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);fp115Stats.bounds=b;};
 const dynamicBefore277=currentDynamicColliders;currentDynamicColliders=index=>{const a=dynamicBefore277(index);return activeLevel===7?a.filter(o=>!o.blast7||o.y-o.sy/2<2.15):a;};
 const enemyBefore277=updateEnemy;updateEnemy=(e,dt)=>{return enemyBefore277(e,dt);};
 let checkpoint7277=null;
-function f7Capture277(){if(activeLevel!==7||!f7||hp<=0||f7Lava277(player.x,player.z)||f6.lift.mode!=='idle')return;checkpoint7277={developer:f7.developer,entry:JSON.parse(JSON.stringify(f7Entry)),inventory:JSON.parse(JSON.stringify(b1Inventory())),player:{x:player.x,z:player.z,y:player.y,yaw:player.yaw,pitch:player.pitch},flags:{roster281:!!f7.roster281,briefed:f7.briefed,authority:f7.authority,comms:f7.comms,reserve:f7.reserve,lockdown:f7.lockdown,released:f7.released,formationReleased277:!!f7.formationReleased277,reachedHall277:!!f7.reachedHall277,clock:f7.clock},actors:enemies.map(e=>({alive:e.alive,hp:e.hp,x:e.x,y:e.y,z:e.z,aware:e.aware})),pickups:JSON.parse(JSON.stringify(gameplayPickups)),cards:ndi20s.map(c=>c.taken),secrets:secrets.map(s=>({id:s.id,found:s.found})),gates:Object.fromEntries(Object.entries(f6.gates).map(([id,d])=>[id,{open:d.open,target:d.target,scriptLocked:!!d.scriptLocked,lockReason:d.lockReason}])),panels:secretDoors.map(d=>({secretId:d.secretId,open:d.open,target:d.target,revealed:d.revealed})),used:Object.fromEntries([...worldInteractables,...Object.values(f6.controls)].map(p=>[p.id,!!p.used])),score,kills};}
+function f7Capture277(){if(activeLevel!==7||!f7||hp<=0||f7Lava277(player.x,player.z)||f6.lift.mode!=='idle')return;checkpoint7277={developer:f7.developer,entry:JSON.parse(JSON.stringify(f7Entry)),inventory:JSON.parse(JSON.stringify(b1Inventory())),player:{x:player.x,z:player.z,y:player.y,yaw:player.yaw,pitch:player.pitch},flags:{welfareSeen288:!!f7.welfareSeen288,roster281:!!f7.roster281,briefed:f7.briefed,authority:f7.authority,comms:f7.comms,reserve:f7.reserve,lockdown:f7.lockdown,released:f7.released,formationReleased277:!!f7.formationReleased277,reachedHall277:!!f7.reachedHall277,clock:f7.clock},actors:enemies.map(e=>({alive:e.alive,hp:e.hp,x:e.x,y:e.y,z:e.z,aware:e.aware})),pickups:JSON.parse(JSON.stringify(gameplayPickups)),cards:ndi20s.map(c=>c.taken),secrets:secrets.map(s=>({id:s.id,found:s.found})),gates:Object.fromEntries(Object.entries(f6.gates).map(([id,d])=>[id,{open:d.open,target:d.target,scriptLocked:!!d.scriptLocked,lockReason:d.lockReason}])),panels:secretDoors.map(d=>({secretId:d.secretId,open:d.open,target:d.target,revealed:d.revealed})),used:Object.fromEntries([...worldInteractables,...Object.values(f6.controls)].map(p=>[p.id,!!p.used])),score,kills};}
 const startBefore277=startLevel7;startLevel7=(...a)=>{checkpoint7277=null;startBefore277(...a);navigationBounds.maxX=112;f3Nav141=null;};
 function f7Retry277(){const cp=checkpoint7277;if(!cp)return startLevel7(f7Entry,f7.developer);startLevel7(cp.entry,cp.developer);Object.assign(f7,{briefed:cp.flags.briefed,authority:cp.flags.authority,comms:cp.flags.comms});if(cp.flags.reserve)f7Use276(f6.controls.reserve);if(cp.flags.lockdown)f7Finale276();Object.assign(f7,cp.flags);f7.pa=0;f7.events=[];f7.departing=false;f7.fall277=null;document.getElementById('f7PA276')?.remove();applyB1Inventory(cp.inventory,true);Object.assign(player,cp.player);for(let i=0;i<cp.actors.length&&i<enemies.length;i++){Object.assign(enemies[i],cp.actors[i]);if(!enemies[i].alive){enemies[i].state='dead';enemies[i].deathTime=performance.now()-4000;}}gameplayPickups.splice(0,gameplayPickups.length,...JSON.parse(JSON.stringify(cp.pickups)));for(let i=0;i<ndi20s.length;i++)ndi20s[i].taken=cp.cards[i]||(!cp.developer&&campaign.levels.floor7?.ndi20Ids?.includes(ndi20s[i].id));for(const s of cp.secrets){const a=secretById(s.id);if(a)a.found=s.found;}for(const [id,s]of Object.entries(cp.gates))if(f6.gates[id])Object.assign(f6.gates[id],s);for(const s of cp.panels){const d=secretDoors.find(d=>d.secretId===s.secretId);if(d)Object.assign(d,s);}for(const p of [...worldInteractables,...Object.values(f6.controls)])p.used=cp.used[p.id]||false;score=cp.score;kills=cp.kills;ndiFound=ndi20s.filter(c=>c.taken).length;secretsFound=secrets.filter(s=>s.found).length;blue=f7.authority;enemyProjectiles.length=playerProjectiles.length=particles.length=0;f6.lift.mode='idle';for(const o of f6.lift.doors)o.z=f6.lift.originZ+o.arrivalSide*f6.lift.opened;if(f7.released){f6.controls.lift.label='ENTRANCE ELEVATOR / DEPART FOR LOCKDOWN';f6.lift.face.t=b1Label(['08','MOVEMENT RELEASED']);}checkpoint7277=cp;missionDone=false;uiPaused=false;b1Fade(0);failureScreen.style.display='none';updatePresentationHud();drawMap();hudToast('SAFE CHECKPOINT','Duty status, supplies and the encounter have been restored.','standard',3);}
 const failBefore277=failureRestartBtnEl.onclick;failureRestartBtnEl.onclick=()=>activeLevel===7&&checkpoint7277?f7Retry277():failBefore277();
-const useBefore277=f7Use276;f7Use276=p=>{if(p.id==='f7_thermal277'){hudToast('THERMAL REGULATION / COMPLIANT','Lava channel pressure is maintained. All replacement parts and inspection staff have been allocated here. Casualty evacuation remains unauthorized.','standard',8);return;}const before=JSON.stringify([f7.briefed,f7.authority,f7.comms,f7.reserve,f7.lockdown,f7.released]);useBefore277(p);if(before!==JSON.stringify([f7.briefed,f7.authority,f7.comms,f7.reserve,f7.lockdown,f7.released]))f7Capture277();};
+const useBefore277=f7Use276;f7Use276=p=>{if(p.id==='f7_thermal277'){hudToast('THERMAL REGULATION / COMPLIANT','Lava channel pressure is maintained. All replacement parts and inspection staff have been allocated here. Casualty evacuation remains unauthorized.','standard',8);return;}const before=JSON.stringify([f7.briefed,f7.authority,f7.comms,f7.roster281,f7.reserve,f7.lockdown,f7.released]);useBefore277(p);if(before!==JSON.stringify([f7.briefed,f7.authority,f7.comms,f7.roster281,f7.reserve,f7.lockdown,f7.released]))f7Capture277();};
 const updateBefore277=update;update=dt=>{if(activeLevel!==7||!f7)return updateBefore277(dt);dt=Math.min(.05,dt);if(uiPaused||missionDone||f7.map){if(hp<=0&&checkpoint7277)failureRestartBtnEl.textContent='RETRY SAFE CHECKPOINT';return updateBefore277(dt);}if(f7.fall277){const f=f7.fall277;f.time+=dt;player.x=f.x;player.z=f.z;player.y=f.y-6*f.time*f.time;if(f.time>.85){hp=0;armor=0;missionDone=true;showFailure();failureRestartBtnEl.textContent='RETRY SAFE CHECKPOINT';}updatePresentationHud();drawMap();return;}for(const d of Object.values(f6.gates).filter(d=>d.blast7)){if(d.lastTarget277!==undefined&&d.lastTarget277!==d.target){tone(45,6.4,'sawtooth',.025,12);noiseBurst(.35,.03,160);}d.lastTarget277=d.target;}const oldY=player.y;updateBefore277(dt);for(const q of f7.blastDetails277||[]){if(q.bolt){const u=Math.min(1,q.d.open/.08)*.65*q.side;q.o.x=q.x+(q.v?0:u);q.o.z=q.z+(q.v?u:0);}else{const moving=Math.abs(q.d.target-q.d.open)>.01,blink=Math.sin(f7.clock*11)>0;q.o.tint=moving?[1,.55,.04,1]:q.d.open>.98?[.28,.78,.46,1]:[.9,.10,.035,1];q.o.em=moving?(blink?1:.12):.6;}}if(uiPaused||missionDone)return;if(f7Lava277(player.x,player.z)&&f6.lift.mode==='idle'){f7.fall277={time:0,x:player.x,z:player.z,y:oldY};player.y=oldY;cancelC8Burst();for(const k in keys)keys[k]=false;hudToast('LAVA CONTACT','Personnel will maintain their footing.','standard',2);return;}if(f6.lift.mode==='idle'&&!checkpoint7277)f7Capture277();if(f7.pendingCheckpoint277){f7.pendingCheckpoint277=false;f7Capture277();}if(!f7.reachedHall277&&player.x>12.7&&player.x<16&&Math.abs(player.z)<2){f7.reachedHall277=true;f7Capture277();}const d=f6.gates.arrival277;if(!f7.formationReleased277&&d.open>.85){f7.formationClock277=(f7.formationClock277||0)+dt;if(f7.formationClock277>2.2){f7.formationReleased277=true;for(const e of enemies)if(e.f7Formation277)e.aware=true;}}};
 // V278 — rigid blast-door leaves translate into fixed overhead storage pockets.
 function blastPose278(d){const u=Math.max(0,Math.min(1,d.open)),travel=d.sy+.35;return {...d,rot:0,y:d.y+u*travel,sy:d.sy,t:f7Art277().steel,tint:d.scriptLocked?[.77,.55,.44,1]:[.82,.87,.83,1],solid:u*travel<2.15,fpInvisiblePortal:u>=.999};}
@@ -16923,7 +16974,7 @@ const segmentsBefore278=segmentCollision;segmentCollision=(ax,az,bx,bz,pad=.04)=
 const shootBefore278=shootRay;shootRay=(yo=0,po=0)=>{let best=shootBefore278(yo,po);if(activeLevel!==7||!f6)return best;const yaw=player.yaw+yo,pitch=player.pitch+po,cp=Math.cos(pitch);for(const d of Object.values(f6.gates).filter(d=>d.blast7)){const o=blastPose278(d);if(o.fpInvisiblePortal)continue;const h=rayBox(player.x,player.y,player.z,Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp,o);if(h&&h.t>.02&&(!best||h.t<best.t))best=h;}return best;};
 // V279 — movement and navigation use the same elevation as the visible structure.
 function bodyOverlap279(o,x,z){const g=groundHeight(x,z);return o.y-o.sy/2<g+1.85&&o.y+o.sy/2>g+.12;}
-const nearbyBefore279=nearbyCollision;nearbyCollision=(x,z,r=.3)=>{const a=nearbyBefore279(x,z,r);return activeLevel===7?a.filter(o=>bodyOverlap279(o,x,z)):a;};
+const nearbyBefore279=nearbyCollision;nearbyCollision=(x,z,r=.3)=>{const a=nearbyBefore279(x,z,r);return activeLevel===7||f7Building?a.filter(o=>bodyOverlap279(o,x,z)):a;};
 const rasterBefore279=f3NavRaster141;f3NavRaster141=(g,mask,o)=>{if(activeLevel!==7)return rasterBefore279(g,mask,o);const [sx,sz]=colliderExtent(o),r=.30,x0=Math.max(g.minI,Math.ceil((o.x-sx/2-r)/NAV_STEP)),x1=Math.min(g.minI+g.w-1,Math.floor((o.x+sx/2+r)/NAV_STEP)),z0=Math.max(g.minJ,Math.ceil((o.z-sz/2-r)/NAV_STEP)),z1=Math.min(g.minJ+g.h-1,Math.floor((o.z+sz/2+r)/NAV_STEP));for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const x=i*NAV_STEP,z=j*NAV_STEP;if(bodyOverlap279(o,x,z)&&colliderContains(o,x,z,r))mask[(j-g.minJ)*g.w+i-g.minI]=1;}};
 const buildBefore279=f7Build276;f7Build276=()=>{buildBefore279();const a=f7Art277(),skins=[];
  // Close the visible underside of raised galleries and the office, while retaining clear top surfaces.
@@ -16974,11 +17025,11 @@ const buildBefore280=f7Build276;f7Build276=()=>{buildBefore280();const a=f7Art27
 // V281 — garrison routines and continuous architectural joins.
 F7_ROOMS276.push(['Garrison processing',54,52,74,62,5.5],['Kit inspection',40,52,54,66,5.5],['Uniform stores',40,66,54,80,5.5],['Movement registry',54,62,74,80,5.5],['Orders briefing',74,52,94,66,6],['Duty watch',74,66,94,80,5.5]);
 const startBefore281=startLevel7;startLevel7=(...a)=>{startBefore281(...a);navigationBounds.maxZ=82;f3Nav141=null;};
-const useBefore281=f7Use276;f7Use276=p=>{if(p.id==='f7_roster281'){if(!f7.briefed){hudToast('DUTY ASSIGNMENT REQUIRED','Report to the duty office first.','standard',4);return;}if(f7.roster281)return;f7.roster281=true;p.used=true;sTerminalAccess();f7Announce276('OTTAWA / COMMAND LINK','Movement roster recovered. The missing staff were ordered back to their posts. Nobody was authorized to evacuate.',8);f7Capture277();return;}return useBefore281(p);};
+// V287: roster recovery shares the assignment flow and checkpoint capture above.
 const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art277(),base=f6Assets256();
  const B=(x,y,z,w,h,d,t=a.wall,c=[.9,.86,.8,1],solid=false)=>f6Box256(x,y,z,w,h,d,t,c,solid);
  // Angled, solid splayed walls preserve the narrow combat lane and reveal a wider bulkhead.
- for(const side of [-1,1]){const o=B(10,8,side*3.5,5,16,.24,a.wall,undefined,true);o.rot=side*-Math.atan2(3,4);o.collisionRot=o.rot;}
+ for(const side of [-1,1]){const o=B(8.25,8,side*3.5,Math.sqrt(29.25),16,.24,a.wall,undefined,true);o.rot=side*-Math.atan2(3,4.5);o.collisionRot=o.rot;}
  // Continuous skirting under the slope, plus obvious guards where a high landing meets a lower room.
  for(const r of F7_ROOMS276.filter(r=>r[7]?.includes('Ramp7'))){const ax=r[7]!=='inspectionRamp7',lo=ax?r[1]:r[2],hi=ax?r[3]:r[4];for(let u=lo;u<hi;u+=.25){const v=Math.min(hi,u+.25),X=ax?(u+v)/2:(r[1]+r[3])/2,Z=ax?(r[2]+r[4])/2:(u+v)/2,H=f7Floor276(X,Z);if(H<.04)continue;for(const side of [-1,1]){const x=ax?X:(side<0?r[1]:r[3]),z=ax?(side<0?r[2]:r[4]):Z;B(x,H/2,z,ax?v-u+.03:.16,H+.03,ax?.16:v-u+.03,a.wall);}}}
  f7Gate276('dutyApproach281','h',24,54,68,64,3.6,'DUTY APPROACH / DESIGNATED ACCESS');
@@ -17001,7 +17052,7 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  f7Terminal276('roster281',64,75,'MOVEMENT REGISTRY / RECONCILE ROSTER');
  f7Log276('kit281',46,58,'KIT INSPECTION / FAILED','Equipment deficiencies were recorded after the evacuation request. Staff were returned to stores for replacement uniforms while the lower floors were being overrun.');
  f7Log276('watch281',88,77,'DUTY WATCH / STANDING ORDER','Personnel remain at their assigned posts. No movement without authority. The last watch logged the missing staff as PRESENT.');
- for(const [kind,x,z]of [['shield',64,56],['shooter',49,58],['flanker',46,72],['shooter',60,71],['charger',69,68],['shooter',83,60],['grenadier',90,75],['shooter',80,72]]){const e=spawn(kind,x,z);e.f7Services281=true;e.aware=false;}
+ for(const [kind,x,z]of [['shield',66.2,57.6],['shooter',50.7,63.4],['flanker',47,71.2],['shooter',60.6,72.5],['charger',69.5,69.2],['shooter',88,60.7],['grenadier',89,73.5],['shooter',79,77]]){const e=spawn(kind,x,z);e.f7Services281=true;e.aware=false;}
  addGameplayPickup('ammo_smg',51,78,{authored:true,tag:'F7_STORES281_AMMO'});addGameplayPickup('armour_heavy',42,78,{authored:true,tag:'F7_STORES281_ARMOUR'});
  for(const [x,z]of [[62,59],[70,70],[89,69]]){f6LostStaff266(x,z,.5);f6Stain265(x,z,1.1);for(let k=0;k<4;k++)f6Paper265(x+k*.25,z-.5,k);}
  // New construction uses the same finish and true solid walls.
@@ -17015,18 +17066,8 @@ const poseBefore282=blastPose278;blastPose278=d=>{const o=poseBefore282(d);if(ac
 const buildBefore282=f7Build276;f7Build276=()=>{buildBefore282();const a=f7Art277(),base=f6Assets256();
  const B=(x,y,z,w,h,d,t=T.metal,c=[.13,.15,.17,1],solid=false,em=0)=>f6Box256(x,y,z,w,h,d,t,c,solid,em);
  const brass=(x,y,z,w,h,d)=>B(x,y,z,w,h,d,a.brass,[1,.78,.36,1]);
- // Monumental portal. Decoration sits outside the nine-metre opening.
- for(const side of [-1,1]){const Z=side*5.45;B(11.9,7,Z,1.4,14,1.35,T.metal,undefined,true);for(const dz of [-.44,.44])brass(11.13,7,Z+dz,.18,14,.18);for(const Y of [.45,2.8,5.5,8.2,11.3,13.4])brass(11.0,Y,Z,.38,.25,1.65);brass(11,13.8,Z,.55,.7,2);for(let k=0;k<3;k++)brass(11.2+k*.13,14.25+k*.22,Z,.38,.24,1.7-k*.25);
- const panel=B(10.9,9.8,side*4.6,.08,5.5,1.1,f7Standard280(),[1,1,1,1],false,.2);panel.rot=side*.08;
- B(11.03,1.1,side*4.9,.12,1.5,.13,base.plain,[1,.75,.25,1],false,1);}
- B(11.55,14.25,0,1.5,1.0,12.5,T.metal);for(const Y of [13.7,14.8])brass(10.7,Y,0,.22,.18,13);
- B(10.52,14.9,0,.09,2.2,4.6,f7GateArt282(),[1,1,1,1],false,.35);
- f6Sign256(10.49,12.9,0,'GARRISON / THE STANDARD IS ORDER','v',8.8,.65);
- // Receding brass ribs and floor inlays make the narrow approach a ceremonial procession.
- for(const X of [2,4,6]){for(const Z of [-1.82,1.82])brass(X,5.7,Z,.16,11.4,.16);brass(X,11.45,0,.22,.16,3.8);for(const Z of [-1.65,1.65])B(X,3,Z,.06,2,.08,base.plain,[1,.72,.3,1],false,.7);}
- for(const Z of [-1.45,1.45])brass(6,.025,Z,11.5,.04,.055);
- for(const X of [8.5,10,11.5])brass(X,.028,0,.07,.045,3.5+(X-8)*1.5);
- f6Lamp256(10,0,12.4,6.5);f6Pool265(10,0,14,.8,[1,.78,.43]);
+ // Restrained ceremonial approach and a mechanically legible bulkhead.
+ f7Entrance285();
  for(const o of objects)if(o.t===base.wall){o.t=a.wall;o.tint=[.92,.89,.85,1];o.fp112Material=3;}
  // Thermal plant: three different pressure trains feed a central governor/turbine.
  for(const [X,Z,H]of [[102,7,6.2],[107,9,7.4],[107,21,6.4]]){const v=B(X,H/2,Z,2.6,H,2.6,T.metal,[.12,.17,.18,1],true);v.mesh=base.cylY;for(const Y of [.3,H*.25,H*.65,H-.2]){const ring=brass(X,Y,Z,2.85,.16,2.85);ring.mesh=base.cylY;}brass(X,H+.4,Z,.35,1,.35);B(X-1.36,2.8,Z,.08,.7,.7,b1Label(['PRESSURE','MAINTAINED'],'#0c1314','#ddc27b'),[1,1,1,1],false,.2);}
@@ -17220,6 +17261,384 @@ function f7Readiness284(){
  for(const [x,z]of [[75,20.9],[86,20.9],[83,8]])f6Lamp256(x,z,5.65,2.5);
  for(const o of objects.slice(first))if(!o.readiness284)o.readiness284='fixture';
 }
+
+// V285 — a restrained approach reveals the monumental garrison bulkhead.
+let entranceArt285=null;
+function f7EntranceArt285(){
+ if(entranceArt285)return entranceArt285;
+ const c=document.createElement('canvas');c.width=768;c.height=1024;const q=c.getContext('2d');
+ const g=q.createLinearGradient(0,0,768,0);for(const [u,col]of [[0,'#20292d'],[.18,'#4a5356'],[.46,'#303b40'],[.55,'#465156'],[.82,'#333e43'],[1,'#1a2328']])g.addColorStop(u,col);q.fillStyle=g;q.fillRect(0,0,768,1024);
+ for(let i=0;i<650;i++){q.fillStyle=i%3?'#c3cdd009':'#070e1115';q.fillRect(16,(i*37)%1024,736,1);}
+ for(const x of [26,266,506]){q.fillStyle='#162024';q.fillRect(x,25,222,974);q.strokeStyle='#788385';q.lineWidth=3;q.strokeRect(x+4,29,214,966);q.fillStyle=g;q.fillRect(x+8,34,206,956);q.strokeStyle='#111b20';q.lineWidth=5;for(const y of [435,670,865]){q.beginPath();q.moveTo(x+14,y);q.lineTo(x+208,y);q.stroke();}}
+ q.fillStyle='#091217';q.fillRect(376,20,16,984);q.fillStyle='#8c7946';q.fillRect(24,15,720,5);q.fillRect(24,1004,720,5);
+ // The red authority crest occupies the upper door, leaving the lower leaf visibly engineered.
+ q.fillStyle='#651b24';q.fillRect(216,115,336,292);q.strokeStyle='#a98f53';q.lineWidth=5;q.strokeRect(220,119,328,284);
+ q.fillStyle='#10171b';q.beginPath();q.moveTo(277,155);q.lineTo(491,155);q.lineTo(491,298);q.lineTo(384,366);q.lineTo(277,298);q.closePath();q.fill();q.stroke();
+ q.fillStyle='#d4b96b';q.font='bold 88px serif';q.textAlign='center';q.fillText('MP',384,276);
+ for(const x of [43,248,520,725])for(const y of [48,403,638,971]){q.fillStyle='#b0aa86';q.fillRect(x-4,y-4,8,8);q.fillStyle='#343e40';q.fillRect(x-2,y-2,4,4);}
+ q.fillStyle='#d0bc7a';q.font='bold 33px monospace';q.textAlign='left';q.fillText('07',558,928);q.font='16px monospace';q.fillText('GARRISON',558,955);
+ const runner=f6Readable257(tc(128,(p,n)=>{p.fillStyle='#242b2d';p.fillRect(0,0,n,n);p.fillStyle='#323a3b';for(let y=5;y<n;y+=14)for(let x=4;x<n;x+=20){p.beginPath();p.moveTo(x,y);p.lineTo(x+8,y+4);p.lineTo(x+6,y+7);p.lineTo(x-2,y+3);p.closePath();p.fill();}p.fillStyle='#131b1e';p.fillRect(0,0,3,n);p.fillRect(125,0,3,n);}));
+ return entranceArt285={leaf:f6Readable257(c),runner};
+}
+f7GateArt282=()=>f7EntranceArt285().leaf;
+function f7Entrance285(){
+ const a=f7Art277(),b=f6Assets256(),m=detachmentUpgradeAssets(),art=f7EntranceArt285(),d=f6.gates.checkpoint;
+ const steel=[.38,.44,.46,1],dark=[.12,.16,.19,1],brass=[.73,.57,.28,1];
+ const B=(x,y,z,w,h,depth,t=m.steel,c=steel,solid=false,em=0)=>{const o=f6Box256(x,y,z,w,h,depth,t,c,solid,em);o.entrance285=true;return o;};
+ f7.entrance285={leafDetails:[],ribs:[],roofs:[],ceiling:6.4};
+ // The visible entrance roofs also stop projectiles.
+ for(const r of F7_ROOMS276.filter(r=>r[0]==='Security corridor'||r[0]==='Blast door vestibule')){
+  const roof=objects.find(o=>Math.abs(o.x-(r[1]+r[3])/2)<.001&&Math.abs(o.z-(r[2]+r[4])/2)<.001&&Math.abs(o.y-r[5]-.1)<.001&&Math.abs(o.sy-.2)<.001&&Math.abs(o.sx-r[3]+r[1])<.001&&Math.abs(o.sz-r[4]+r[2])<.001);
+  if(roof){f6Ray261({...roof,entranceRoof285:true});f7.entrance285.roofs.push(roof);}
+ }
+ // Replace duplicate generic nameplates with one readable heading above the opening.
+ for(let i=objects.length-1;i>=0;i--){const o=objects[i];if(Math.abs(o.y-12.4)<.025&&Math.abs(o.sy-.48)<.025&&o.sx<.1&&o.sz>8&&Math.abs(o.z)<.01&&o.x>10.8&&o.x<13.2)objects.splice(i,1);}
+ // Flush steel ribs and modest brass reveals replace the freestanding gold rods.
+ for(const X of [2,5.5]){
+  for(const side of [-1,1]){
+   const rib=B(X,3.18,side*1.90,.26,6.36,.18,m.steel,dark,true);f7.entrance285.ribs.push(rib);
+   B(X-.14,3.18,side*1.79,.035,6.2,.025,a.brass,brass);
+   B(X-.16,1.35,side*1.78,.06,.7,.045,b.plain,[.90,.77,.49,1],false,.45);
+  }
+  B(X,6.28,0,.28,.24,4,m.steel,dark);
+ }
+ B(4,.023,0,7.8,.04,3.25,art.runner,[.82,.84,.80,1]);
+ for(const Z of [-1.63,1.63])B(4,.046,Z,7.8,.018,.025,a.brass,brass);
+ // Stepped reveal at the end of the compressed approach, supported by the splayed chamber walls.
+ for(const side of [-1,1]){B(6.05,3.2,side*2.02,.32,6.4,.26,m.steel,steel,true);B(5.87,3.2,side*1.86,.04,6.2,.025,a.brass,brass);}
+ B(6.04,6.36,0,.36,.28,4.3,m.steel,dark);
+ // Two substantial jambs frame the complete nine-metre opening.
+ for(const side of [-1,1]){
+  const Z=side*4.95;
+  B(11.45,6.0,Z,1.35,12,.90,m.steel,dark,true);
+  B(11.18,.32,Z,1.7,.64,1.00,m.steel,steel,true);
+  B(11.26,11.75,Z,1.65,.50,1.05,m.steel,steel);
+  B(10.74,6.05,Z-.36*side,.08,11.4,.06,a.brass,brass);
+  B(10.72,6.05,Z+.36*side,.08,11.4,.035,m.steel,[.56,.59,.56,1]);
+  for(const Y of [.75,11.25])B(10.69,Y,Z,.08,.12,.8,a.brass,brass);
+  B(10.72,1.65,Z,.08,.50,.80,m.steel,[.24,.28,.28,1]);
+  // Existing live red/amber/green movement beacons are retained at a usable viewing height.
+  const light=f7.blastDetails277.find(q=>q.d===d&&!q.bolt&&q.side===side);if(light){Object.assign(light.o,{x:10.655,y:1.65,z:Z,sx:.045,sy:.14,sz:.43});light.x=light.o.x;light.z=Z;light.o.entrance285=true;}
+ }
+ B(11.3,12.15,0,1.65,.30,11.4,m.steel,steel);
+ B(10.95,13.85,0,.55,3.25,11.35,m.steel,dark);
+ for(const Y of [12.4,15.3])B(10.64,Y,0,.08,.10,11.2,a.brass,brass);
+ B(11.0,15.68,0,.95,.70,11.75,m.steel,steel);
+ // No text or banner hangs across the combat sightline.
+ f7Placard284(10.62,13.6,0,9.4,.80,['ORDER IS ABSOLUTE'],-1,0);
+ f7Placard284(10.61,14.55,0,7.7,.34,['SGT MAJOR / GARRISON AUTHORITY'],-1,0);
+ f7Placard284(13.15,12.75,0,8.8,.50,['GARRISON / SECURITY BULKHEAD'],1,0);
+ B(11.65,.026,0,.9,.045,8.8,m.steel,[.42,.46,.43,1]);
+ for(const X of [11.22,12.05])B(X,.052,0,.045,.018,8.8,a.brass,brass);
+ // Modest relief on the leaf follows its rigid translation into the overhead cassette.
+ for(const Y of [1.05,4.85,10.85]){
+  const o=B(11.66,Y,0,.14,.17,8.35,m.steel,[.56,.61,.60,1]);o.f5Moving=true;f7.entrance285.leafDetails.push({o,y:Y});
+  for(const side of [-1,1]){const cap=B(11.575,Y,side*4.0,.055,.26,.28,a.brass,brass);cap.f5Moving=true;f7.entrance285.leafDetails.push({o:cap,y:Y});}
+ }
+ // Directional-looking inset light bars separate the steel door from its dark frame.
+ for(const side of [-1,1])B(10.70,5.3,side*4.72,.05,7.0,.07,b.plain,[.92,.81,.58,1],false,.65);
+ f6Lamp256(9.8,0,14.9,4.2);f6Pool265(10.1,0,12,.50,[1,.80,.49]);
+}
+const updateBefore285=update;update=dt=>{updateBefore285(dt);if(activeLevel!==7||!f7?.entrance285)return;const d=f6.gates.checkpoint,travel=d.open*(d.sy+.35);for(const q of f7.entrance285.leafDetails)q.o.y=q.y+travel;};
+
+// V286 — rooted, irregular stalactite clusters in the muster cavern.
+function f7VaultHeight286(x,z){
+ const p=(a,b)=>13.4+1.1*Math.sin(a*.19)*Math.cos(b*.17),x0=10+4*Math.floor((x-10)/4),a=Math.max(12,x0),b=x0+4,c=-14+4*Math.floor((z+14)/4),u=(x-a)/(b-a),v=(z-c)/4,A=p(a,c),B=p(a,c+4),C=p(b,c+4),D=p(b,c);
+ return v>=u?A+(B-A)*v+(C-B)*u:A+(D-A)*u+(C-D)*v;
+}
+function f7Stalactites286(){
+ const noise=n=>{const q=Math.sin(n*12.9898+78.233)*43758.5453;return q-Math.floor(q);},groups=[[],[],[]];
+ f7.stalactites286={spires:[],meshes:[]};
+ const clear=(x,z,r)=>{
+  const R=r*1.65;if(x-R<12.8||x+R>47.3||z-R< -11||z+R>23)return false;
+  if(x-R<17.2&&Math.abs(z)-R<6.6)return false;
+  for(const l of f6.lamps.filter(l=>l.x>=12&&l.x<=48&&l.z>=-12&&l.z<=24)){
+   const dx=Math.max(0,Math.abs(x-l.x)-l.o.sx/2-.35),dz=Math.max(0,Math.abs(z-l.z)-.55);if(Math.hypot(dx,dz)<R+.35)return false;
+  }return true;
+ };
+ const spire=(x,z,r,length,seed)=>{
+  if(!clear(x,z,r))return;
+  const roof=f7VaultHeight286(x,z),n=8+Math.floor(noise(seed+8)*3),phase=noise(seed+9)*6.28,leanX=(noise(seed+10)-.5)*.50,leanZ=(noise(seed+11)-.5)*.50,levels=[[0,1.25],[.13,.83],[.35,.58],[.60,.34],[.81,.17],[.94,.055]],rings=[],data=[];
+  const sides=Array.from({length:n},(_,j)=>.79+noise(seed+j*7)*.42);
+  for(const [i,[t,scale]]of levels.entries()){
+   rings.push(Array.from({length:n},(_,j)=>{
+    const q=phase+j*2*Math.PI/n+.07*Math.sin(seed+j+i*.8),rr=r*scale*sides[j]*(1+(noise(seed+i*23+j)-.5)*.13),X=x+leanX*t*t+Math.cos(q)*rr,Z=z+leanZ*t*t+Math.sin(q)*rr;
+    return [X,i?roof-length*(t+(noise(seed+i*37+j)-.5)*.045):f7VaultHeight286(X,Z)+.24,Z];
+   }));
+  }
+  const cap=[x,roof+.7,z],tip=[x+leanX,roof-length,z+leanZ];
+  for(let j=0;j<n;j++)f5Tri207(data,cap,rings[0][(j+1)%n],rings[0][j],[0,1,0]);
+  for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++)f5Quad207(data,rings[i-1][j],rings[i-1][(j+1)%n],rings[i][(j+1)%n],rings[i][j]);
+  for(let j=0;j<n;j++)f5Tri207(data,rings[rings.length-1][j],rings[rings.length-1][(j+1)%n],tip);
+  const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];for(let i=0;i<data.length;i+=8)for(let k=0;k<3;k++){bounds[k]=Math.min(bounds[k],data[i+k]);bounds[k+3]=Math.max(bounds[k+3],data[i+k]);}
+  const body={x:(bounds[0]+bounds[3])/2,y:(bounds[1]+bounds[4])/2,z:(bounds[2]+bounds[5])/2,sx:bounds[3]-bounds[0],sy:bounds[4]-bounds[1],sz:bounds[5]-bounds[2],stalactite286:true,impactMaterial154:'concrete'};
+  f7.stalactites286.spires.push({x,z,r,length,roof,tip,rings,data:new Float32Array(data),body});
+  // Three restrained facet tones give the low-poly stone relief under the static cavern lighting.
+  for(let i=0;i<data.length;i+=24){const light=-.27*data[i+5]-.83*data[i+6]+.47*data[i+7],bin=light<-.08?0:light<.40?1:2;for(let k=0;k<24;k++)groups[bin].push(data[i+k]);}
+ };
+ const clusters=[[27,4.5,1.02,3.65,4],[35.4,11,.85,3.15,3],[20.3,10.8,.74,2.65,3],[38,-2.5,.80,2.95,3],[31.8,-8.4,.74,2.45,3],[18.2,-9.4,.65,2.55,3],[44.6,6.5,.68,2.65,3],[41.3,21,.66,2.10,2],[25.4,21,.64,2.40,2],[45,-9.2,.56,2.10,2],[15.6,13.5,.58,2.35,2]];
+ for(const [i,[x,z,r,len,buds]]of clusters.entries()){
+  const seed=31+i*137;spire(x,z,r,len,seed);
+  for(let j=0;j<buds;j++){const q=noise(seed+j*17+71)*6.28,reach=r*(1.05+noise(seed+j*19+42)*.8);spire(x+Math.cos(q)*reach,z+Math.sin(q)*reach,r*(.25+.22*noise(seed+j*13+4)),len*(.28+.37*noise(seed+j*11+6)),seed+400+j*59);}
+ }
+ for(const [i,data]of groups.entries())if(data.length){const tint=[[.52,.45,.38,1],[.78,.67,.55,1],[1.04,.90,.74,1]][i],o=f6Mesh257(data,f6CaveAssets257().rock,tint,.12);o.fp112Material=8;o.stalactite286=true;f7.stalactites286.meshes.push(o);}
+}
+const buildBefore286=f7Build276;f7Build276=()=>{buildBefore286();f7Stalactites286();};
+// Match upward bullet hits to the visible faceted surface, with a cheap early-out for normal combat shots.
+function f7RockRay286(s,dx,dy,dz,maxT){
+ const b=rayBox(player.x,player.y,player.z,dx,dy,dz,s.body);if(!b||b.t>maxT)return null;
+ let best=null;const a=s.data;
+ for(let i=0;i<a.length;i+=24){
+  const ax=a[i],ay=a[i+1],az=a[i+2],e1x=a[i+8]-ax,e1y=a[i+9]-ay,e1z=a[i+10]-az,e2x=a[i+16]-ax,e2y=a[i+17]-ay,e2z=a[i+18]-az,
+   px=dy*e2z-dz*e2y,py=dz*e2x-dx*e2z,pz=dx*e2y-dy*e2x,det=e1x*px+e1y*py+e1z*pz;
+  if(Math.abs(det)<1e-7)continue;const inv=1/det,tx=player.x-ax,ty=player.y-ay,tz=player.z-az,u=(tx*px+ty*py+tz*pz)*inv;if(u<0||u>1)continue;
+  const qx=ty*e1z-tz*e1y,qy=tz*e1x-tx*e1z,qz=tx*e1y-ty*e1x,v=(dx*qx+dy*qy+dz*qz)*inv;if(v<0||u+v>1)continue;
+  const t=(e2x*qx+e2y*qy+e2z*qz)*inv;if(t<=.02||t>=maxT)continue;maxT=t;best={t,x:player.x+dx*t,y:player.y+dy*t,z:player.z+dz*t,nx:a[i+5],ny:a[i+6],nz:a[i+7],obj:s.body};
+ }return best;
+}
+const rayBefore286=shootRay;shootRay=(yawOffset=0,pitchOffset=0)=>{
+ let best=rayBefore286(yawOffset,pitchOffset);if(activeLevel!==7||!f7?.stalactites286)return best;
+ const yaw=player.yaw+yawOffset,pitch=player.pitch+pitchOffset,dy=Math.sin(pitch);if(dy<=0&&player.y<8)return best;
+ const cp=Math.cos(pitch),dx=Math.sin(yaw)*cp,dz=-Math.cos(yaw)*cp;let limit=Math.min(best?.t??Infinity,playerRange263());
+ for(const s of f7.stalactites286.spires){const hit=f7RockRay286(s,dx,dy,dz,limit);if(hit){best=hit;limit=hit.t;}}return best;
+};
+
+// V288 — welfare discovery, gallery communications and the services circuit.
+let wingArt288=null;
+function f7WingArt288(){
+ if(wingArt288)return wingArt288;
+ const label=(lines,green=false)=>b1Label(lines,'#111b20',green?'#91d1ad':'#d7c493');
+ return wingArt288={
+  register:b1Label(['WELFARE DUTY REGISTER','ORIGINAL / RELEASE AUTHORITY','EVACUATION REQUEST: HELD'],'#c9c1a4','#2b302a'),
+  secured:b1Label(['ORIGINAL REGISTER SECURED','DUTY AUTHORITY RECOVERED','COPY RETAINED'],'#c9c1a4','#2b302a'),
+  welfareOff:label(['EVACUATION REQUEST / HELD','DUTY REGISTER IN ACCOMMODATION']),
+  welfareOn:label(['DUTY AUTHORITY RECOVERED','EVACUATION REQUEST STILL DENIED'],true),
+  commsOff:label(['RANGE GALLERY / RELAY','LOCAL ONLY / NO COMMAND LINK']),
+  commsOn:label(['OTTAWA LINK / ONLINE','EQUIPMENT RESERVE AVAILABLE'],true),
+  servicesOff:label(['MOVEMENT REGISTRY / HOLD','USE KIT OR DAILY ORDERS ROUTE']),
+  servicesOn:label(['ROSTER RECONCILED','DIRECT RETURN / RELEASED'],true),
+  reserveOff:label(['EQUIPMENT RESERVE','COMMAND LINK REQUIRED']),
+  reserveReady:label(['EQUIPMENT RESERVE / ONLINE','OPERATE ISSUE DESK'],true),
+  reserveOpen:label(['RESERVE RELEASED','COLLECT ISSUED SUPPLIES'],true)
+ };
+}
+function f7Register288(){
+ const art=f7WingArt288(),m=detachmentUpgradeAssets(),a=f6Assets256();
+ // A physical original, retained with the abandoned welfare desk.
+ f6Box256(12,.51,-40,2.8,1.02,1.3,m.steel,[.22,.27,.28,1],true);
+ f6Box256(12,1.06,-40,2.95,.08,1.42,m.steel,[.43,.46,.43,1]);
+ f6Box256(12,1.14,-40,1.65,.12,1.03,m.steel,[.11,.15,.16,1]);
+ for(const x of [11.17,12.83])f6Box256(x,1.32,-40,.07,.42,1.05,m.steel,[.43,.46,.43,1]);
+ const screen=f6Box256(12,1.55,-40.45,1.58,.74,.07,art.register,[1,1,1,1],false,0);screen.f5Moving=true;
+ f6Box256(12,1.27,-39.95,1.37,.08,.77,a.paper,[.83,.80,.65,1]);
+ f6Box256(11.42,1.33,-39.87,.18,.08,.16,m.steel,[.67,.53,.29,1]);
+ const p={type:'f7control',id:'f7_authority',x:12,z:-39.05,y:1.28,label:'RECOVER / ORIGINAL WELFARE DUTY REGISTER',screen,used:false};
+ worldInteractables.push(p);f6.controls.authority=p;
+ return p;
+}
+function f7Wings288(){
+ const m=detachmentUpgradeAssets(),a=f6Assets256(),art=f7WingArt288();
+ const B=(x,y,z,w,h,d,t=m.steel,c=[.35,.40,.40,1],solid=false)=>{const o=f6Box256(x,y,z,w,h,d,t,c,solid);o.wing288=true;if(t===m.steel)o.fp112Material=3;return o;};
+ const screen=(x,y,z,w,h,t,nz=1)=>{B(x,y,z-.08*nz,w+.16,h+.16,.12,m.steel,[.12,.17,.18,1]);const o=B(x,y,z,w,h,.04,t,[1,1,1,1]);o.f5Moving=true;o.em=.28;return o;};
+ const lamp=(x,y,z,nz=1)=>{B(x,y,z-.08*nz,.27,.20,.12,m.steel,[.11,.15,.16,1]);const o=B(x,y,z,.18,.10,.04,a.plain,[.85,.52,.16,1]);o.f5Moving=true;o.em=.8;return o;};
+ const w=f7.wings288={key:null,shutterOpen:0,lamps:{},screens:{}};
+ // Welfare: an abandoned aid queue leads naturally to the original register.
+ B(16,1.03,-21.4,3.4,.18,1.15,m.steel,[.28,.32,.31,1],true);
+ B(16,1.16,-21.4,3.1,.12,1.0,a.plain,[.43,.47,.39,1]);
+ for(const x of [14.6,17.4])for(const z of [-21.82,-20.98])B(x,.50,z,.08,1,.08,m.steel,[.30,.34,.34,1],true);
+ for(const z of [-21.84,-20.96])B(16,1.24,z,3.6,.08,.08,m.steel,[.48,.51,.47,1]);
+ B(15.1,1.26,-21.4,.6,.10,.8,a.plain,[.72,.72,.62,1]);
+ const bottle=B(18.7,.69,-22.1,.32,1.38,.32,m.steel,[.21,.30,.27,1],true);bottle.mesh=m.cylY;
+ B(18.7,1.44,-22.1,.12,.15,.12,m.steel,[.45,.43,.31,1]);
+ for(const x of [21.5,24]){B(x,.46,-21.8,1.5,.17,.65,m.steel,[.22,.27,.27,1],true);for(const dx of [-.57,.57])B(x+dx,.22,-21.8,.09,.44,.55,m.steel,[.30,.35,.34,1],true);}
+ w.screens.welfare=screen(20.3,3.0,-23.77,5.8,.95,art.welfareOff);w.lamps.welfare=lamp(23.7,3.0,-23.70);
+ f7Placard284(12,3.0,-43.8,5.4,.45,['ORIGINAL DUTY REGISTER / RETAINED HERE'],0,1);
+ f6LostStaff266(14,-30,.7);
+ for(const [i,x]of [11.8,12.5,13.4].entries())f6Paper265(x,-36-i*.6,i*.4);
+ f6Lamp256(13,-38.5,4.2,1.5);
+ // Communications: the existing terminal now occupies the range gallery.
+ // Equipment relay and readable wayfinding make that elevated position a destination.
+ for(const x of [81.5,82.3]){
+  B(x,4.1,-17.25,.55,2.2,.65,m.steel,[.14,.20,.21,1],true);
+  for(const y of [3.45,3.85,4.25,4.65])B(x,y,-16.90,.43,.15,.035,m.steel,[.39,.45,.43,1]);
+ }
+ for(const x of [81.5,82.3])B(x,5.75,-17.25,.045,1.1,.045,m.steel,[.54,.56,.48,1]);
+ w.screens.comms=screen(86.8,5.6,-17.8,4.3,.85,art.commsOff);
+ w.lamps.comms=lamp(89.4,5.6,-17.72);
+ f7Placard284(78,5.5,-12.13,9,.6,['GALLERY / COMMUNICATIONS RELAY'],0,1);
+ f7Placard284(53.5,3.3,-11.8,5.4,.8,['COMMS CONTROL / UPPER GALLERY','RAMP FOOT / EQUIPMENT ISSUE'],0,1);
+ for(const z of [-10.8,-11.5])B(52.8,.025,z,1.25,.035,.08,a.plain,[.69,.66,.47,1]);
+ f6Lamp256(84,-15,6.6,1.8);
+ // A real issue cabinet shows the network coming back and the optional cache opening.
+ for(const x of [56.65,59.35])B(x,1.45,-10.5,.12,2.9,1.35,m.steel,[.27,.32,.33,1],true);
+ B(58,1.45,-11.1,2.8,2.9,.12,m.steel,[.15,.20,.21,1],true);
+ for(const y of [.12,2.85])B(58,y,-10.5,2.8,.20,1.35,m.steel,[.34,.39,.38,1],true);
+ for(const x of [57.35,58.65])B(x,.65,-10.5,.85,1.05,.75,T.crate,[.44,.44,.31,1],true);
+ w.shutter=B(58,1.48,-9.80,2.6,2.55,.10,m.steel,[.34,.40,.40,1]);w.shutter.f5Moving=true;f6Ray261(w.shutter);
+ for(const y of [.5,1,1.5,2,2.5]){const o=B(58,y,-9.73,2.5,.035,.035,m.steel,[.18,.24,.25,1]);o.f5Moving=true;(w.shutterRibs||(w.shutterRibs=[])).push({o,y});}
+ for(const x of [56.65,59.35])f6Ray261(B(x,3.8,-9.8,.12,1.9,.14,m.steel,[.27,.32,.33,1]));
+ f6Ray261(B(58,4.73,-9.8,2.9,.12,.35,m.steel,[.25,.30,.31,1]));
+ w.screens.reserve=screen(61.7,3.3,-11.72,3.8,.72,art.reserveOff);w.lamps.reserve=lamp(59.65,3.3,-11.65);
+ // Services: two existing side circuits lead around a held central return.
+ const d=f6.gates.registry281;d.scriptLocked=true;d.target=d.open=0;d.label='REGISTRY HOLD / USE KIT OR DAILY ORDERS';d.lockReason='Central movement is held. Reach the registry through Kit Inspection and Stores, or Daily Orders and Duty Watch.';
+ w.screens.services=screen(58,2.6,61.70,5.2,1.2,art.servicesOff,-1);w.lamps.services=lamp(61,2.6,61.62,-1);
+ f7Placard284(70.5,2.7,61.75,4.4,.85,['WEST / KIT AND STORES','EAST / ORDERS AND WATCH'],0,-1);
+ for(const [x,z]of [[58,71],[70.4,73.2]]){B(x,.52,z,3.0,1.04,1.0,m.steel,[.28,.32,.31,1],true);B(x,1.08,z,3.1,.08,1.10,m.steel,[.44,.43,.35,1]);}
+ f7Placard284(64,3.3,79.8,9,.8,['MOVEMENT ROSTER / RECONCILE HERE','CENTRAL RETURN / ROSTER CONTROLLED'],0,-1);
+ f7ApplyWings288(true);
+}
+function f7ApplyWings288(snap=false){
+ const w=f7?.wings288;if(!w)return;const key=[f7.authority,f7.comms,f7.roster281,f7.reserve].map(Boolean).join(',');if(key===w.key&&!snap)return;w.key=key;
+ const a=f7WingArt288();
+ f6.controls.authority.screen.t=f7.authority?a.secured:a.register;
+ f6.controls.authority.label=f7.authority?'WELFARE DUTY REGISTER / ORIGINAL SECURED':'RECOVER / ORIGINAL WELFARE DUTY REGISTER';
+ w.screens.welfare.t=f7.authority?a.welfareOn:a.welfareOff;
+ w.screens.comms.t=f7.comms?a.commsOn:a.commsOff;
+ w.screens.services.t=f7.roster281?a.servicesOn:a.servicesOff;
+ w.screens.reserve.t=f7.reserve?a.reserveOpen:f7.comms?a.reserveReady:a.reserveOff;
+ for(const [id,on]of Object.entries({welfare:f7.authority,comms:f7.comms,services:f7.roster281,reserve:f7.comms}))w.lamps[id].tint=on?[.27,.85,.52,1]:[.85,.52,.16,1];
+ const d=f6.gates.registry281;if(f7.roster281){d.scriptLocked=false;d.target=1;d.label='REGISTRY / DIRECT RETURN RELEASED';}
+ if(snap){w.shutterOpen=f7.reserve?1:0;f7Shutter288();}
+}
+function f7Shutter288(){const w=f7.wings288;w.shutter.y=1.48+w.shutterOpen*2;for(const q of w.shutterRibs)q.o.y=q.y+w.shutterOpen*2;}
+const wingsBuildBefore288=f7Build276;f7Build276=()=>{wingsBuildBefore288();f7Wings288();};
+const recoverBefore288=f7RecoverTask287;f7RecoverTask287=(p,t)=>{const done=!!f7[t.flag];recoverBefore288(p,t);f7ApplyWings288();if(!done&&t.flag==='roster281')hudToast('ROSTER RECONCILED','The central registry door is released. Use the direct return to Duty.','standard',5);};
+const useBefore288=f7Use276;f7Use276=p=>{useBefore288(p);f7ApplyWings288();};
+const retryBefore288=f7Retry277;f7Retry277=()=>{retryBefore288();if(activeLevel===7){const d=f6.gates.registry281,pose={open:d.open,target:d.target};f7ApplyWings288(true);Object.assign(d,pose);}};
+const updateBefore288=update;update=dt=>{
+ updateBefore288(dt);if(activeLevel!==7||!f7?.wings288)return;f7ApplyWings288();if(uiPaused||missionDone||f7.map||f6.lift.mode!=='idle')return;
+ const w=f7.wings288,target=f7.reserve?1:0;w.shutterOpen+=Math.sign(target-w.shutterOpen)*Math.min(Math.abs(target-w.shutterOpen),Math.min(.05,dt)*.8);f7Shutter288();
+ if(!f7.welfareSeen288&&player.x>7&&player.x<26&&player.z<-16&&player.z>-24){f7.welfareSeen288=true;hudToast('WELFARE / EVACUATION HELD','The aid queue was abandoned. The original duty register is retained in Accommodation.','standard',5);}
+};
+
+// V289 — inspection formations and a staged local lockdown, without an escape deadline.
+const F7_RETURN289=[['shield',30,6],['shooter',36,9],['shooter',26,27],['shooter',37,27]];
+const F7_DUTY289=[['shield',64,55.3],['shooter',67,54.5],['flanker',77,33],['shooter',81,38.2]];
+let restoreCombat289=null;
+function f7CombatState289(){return {musterActive:false,age:0,dutyStaged:false,servicesActive:false,interviewActive:false,hallActive:false,resetStarted:false,resetElapsed:0,resetDone:false,caption:'',captionTime:0};}
+function f7CombatSay289(text,time=5){const c=f7.combat289;c.caption=text;c.captionTime=time;tone(330,.09,'triangle',.025,60);}
+function f7CombatBuild289(){
+ const m=detachmentUpgradeAssets(),a=f6Assets256();f7.combat289=f7CombatState289();
+ const B=(x,y,z,w,h,d,solid=true,c=[.34,.39,.39,1])=>{const o=f6Box256(x,y,z,w,h,d,m.steel,c,solid);o.fp112Material=3;o.impactMaterial154='metal';o.combatCover289=true;return o;};
+ // Cover breaks the first sightline without closing the pad or any of its bridges.
+ B(22.7,.675,0,.55,1.35,2.8);B(30,.925,12.8,4.2,1.85,.55);
+ B(22.7,1.39,0,.66,.08,2.92,false,[.58,.56,.43,1]);
+ B(30,1.90,12.8,4.32,.10,.66,false,[.53,.55,.49,1]);
+ for(const x of [28.15,31.85])B(x,.93,12.8,.10,1.86,.63,false,[.48,.51,.47,1]);
+ for(const x of [28.4,31.6])for(const y of [.28,1.55])B(x,y,12.49,.07,.07,.04,false,[.67,.64,.49,1]);
+ f7Placard284(22.40,.82,0,2.2,.34,['INSPECTION / HOLD'],-1,0);
+ for(const x of [21.5,33.3]){B(x,3.675,27,.45,1.35,2.6);B(x,4.39,27,.53,.08,2.7,false,[.58,.56,.43,1]);}
+ // Reception has a side screen and the existing desks to move between during release.
+ B(66.5,1.3,34.6,.45,2.6,2.8);
+ for(const [x,z,type,tag]of [[58,32,'health_small','F7_END_AID289'],[70.6,37.2,'ammo_smg','F7_END_AMMO289']]){
+  B(x,.29,z,1.05,.58,.7,true,[.19,.24,.24,1]);B(x,.60,z,1.12,.06,.76,false,[.45,.46,.39,1]);
+  addGameplayPickup(type,x,z,{y:1.05,authored:true,tag});
+ }
+ f7Placard284(58,1.1,32.38,1.4,.36,['CONTINGENCY / AID'],0,1);
+ f7Placard284(70.6,1.1,37.58,1.7,.36,['CONTINGENCY / C8'],0,1);
+ const lamps=[];B(64,2.25,32,1.5,.26,.12,false,[.12,.17,.18,1]);
+ for(const x of [63.55,64,64.45]){const o=f6Box256(x,2.25,31.91,.18,.12,.04,a.plain,[.30,.24,.12,1],false,.4);o.f5Moving=true;lamps.push(o);}
+ const beacons=[];for(const [x,z,v]of [[64,51.70,false],[73.70,35,true]]){
+  B(x,3.9,z,v?.18:.5,.32,v?.5:.18,false,[.12,.16,.17,1]);const o=f6Box256(x-(v?.105:0),3.9,z-(v?0:.105),v?.035:.30,.14,v?.30:.035,a.plain,[.38,.16,.06,1],false,.6);o.f5Moving=true;beacons.push(o);
+ }
+ f7.combatArt289={lamps,beacons};
+ for(const e of enemies)if(e.alive&&e.f7Guard&&(e.x>=20&&e.x<=40&&e.z>=-4&&e.z<=16||e.x===19&&e.z===27)){
+  e.f7Muster289=true;e.aware=false;e.state='idle';e.facing=-Math.PI/2;
+  if(!e.f7Overwatch)e.f7Territory289=[21,39,-3,15];
+ }
+ f7CombatVisual289();
+}
+function f7ActivateMuster289(quiet=false){
+ if(f7.combat289.musterActive)return;f7.combat289.musterActive=true;
+ for(const e of enemies)if(e.alive&&e.f7Muster289){e.aware=true;e.last={x:player.x,z:player.z};e.combatState='investigate';e.navClock=0;e.shot=Math.max(e.shot||0,1);}
+ if(!quiet)f7CombatSay289('INSPECTION DETAIL / HOLD FORMATION. Galleries overlook the parade pad.',5);
+}
+function f7SpawnDetail289(specs,group){
+ for(const [i,[kind,x,z]]of specs.entries()){
+  const e=spawn(kind,x,z);e.f7Finale=true;e.f7Detail289=group==='duty'?(i<2?'services':'interview'):'hall';
+  e.y=groundHeight(e.x,e.z)+1.08;e.aware=false;e.f7Held289=true;e.home={x:e.x,z:e.z};e.facing=group==='hall'?-Math.PI/2:0;
+  if(group==='hall'){if(z>24)e.f7Overwatch=[13,46,24.7,29.3];else e.f7Territory289=[21,39,-3,15];}
+ }
+}
+f7Finale276=()=>{
+ if(f7.lockdown)return;f7.lockdown=true;f7.finaleSpawned=true;
+ const c=f7.combat289;c.age=0;f7ActivateMuster289(true);
+ const seal=f6.gates.musterSeal;seal.target=0;seal.scriptLocked=true;seal.lockReason='Duty containment is sealed. Start the manual release at Reception.';
+ for(const id of ['services281','interview']){const d=f6.gates[id];d.target=0;d.scriptLocked=true;d.lockReason='Remote security controls this door during the local lockdown.';}
+ f6.gates.office.target=1;f6.gates.office.scriptLocked=true;f6.gates.office.lockReason='Remote security is holding the Duty route open.';
+ f7SpawnDetail289(F7_RETURN289,'hall');
+ if(restoreCombat289?.dutyStaged)f7SpawnDetail289(F7_DUTY289,'duty');
+ for(const l of f6.lamps)if(l.x>=12&&l.x<=48)l.o.tint=[.85,.35,.22,1];
+ f7CombatSay289('SGT MAJOR / Ottawa has no authority over local movement. Remain at your assigned station.',7);
+ sEnvSwitch();
+};
+function f7Override289(p){
+ if(!f7.lockdown){hudToast('MANUAL RELEASE / STANDBY','The local release is available during a division lockdown.','standard',4);return;}
+ if(f7.released)return;const c=f7.combat289;
+ if(c.resetStarted)return;
+ c.resetStarted=true;c.resetElapsed=0;p.label='MANUAL RELEASE / CONTACTORS CYCLING';
+ f7CombatSay289('Manual release started. Keep moving while the contactors cycle.',5);sEnvSwitch();f7Capture277();
+}
+function f7Release289(){
+ const c=f7.combat289;if(f7.released)return;c.resetElapsed=8;c.resetDone=true;f7.released=true;
+ f6.controls.override.used=true;f6.controls.override.label='MANUAL RELEASE / COMPLETE';
+ const d=f6.gates.musterSeal;d.scriptLocked=false;d.target=1;
+ for(const id of ['services281','interview','office'])f6.gates[id].scriptLocked=false;
+ f6.controls.lift.label='ENTRANCE ELEVATOR / DEPART FOR LOCKDOWN';f6.lift.face.t=b1Label(['08','MOVEMENT RELEASED']);
+ f7CombatSay289('Manual release complete. The inspection detail has occupied the muster hall. Return to the entrance elevator.',7);
+ sEnvSwitch();f7Capture277();
+}
+function f7HiddenDeployment289(){
+ return F7_DUTY289.every(([,x,z])=>Math.hypot(player.x-x,player.z-z)>6&&!lineClear3D(player.x,player.y,player.z,x,groundHeight(x,z)+1.5,z));
+}
+function f7WakeDetail289(group){
+ for(const e of enemies)if(e.f7Detail289===group){e.f7Held289=false;if(e.alive){e.aware=true;e.last={x:player.x,z:player.z};e.combatState='investigate';e.navClock=0;e.shot=Math.max(1,e.shot||0);}}
+}
+function f7CombatVisual289(){
+ const c=f7?.combat289,a=f7?.combatArt289;if(!c||!a)return;
+ f6.controls.override.label=f7.released?'MANUAL RELEASE / COMPLETE':c.resetStarted?'MANUAL RELEASE / CONTACTORS CYCLING':'DUTY SECURITY / START MANUAL RELEASE';
+ for(const [i,o]of a.lamps.entries()){const on=c.resetElapsed>=(i+1)*8/3;o.tint=c.resetDone?[.28,.85,.51,1]:on?[1,.64,.18,1]:[.27,.24,.15,1];o.em=on||c.resetDone?.8:.2;}
+ const pulse=c.age%1<.5;for(const o of a.beacons){o.tint=f7.lockdown&&!f7.released?(pulse?[1,.40,.08,1]:[.32,.12,.04,1]):[.20,.28,.24,1];o.em=f7.lockdown&&!f7.released?.8:.2;}
+}
+function f7CombatHud289(){
+ let el=document.getElementById('f7Encounter289');
+ if(activeLevel!==7||!f7?.combat289||missionDone||f7.departing){if(el)el.style.display='none';return;}
+ const c=f7.combat289,inHall=player.x>12.8&&player.x<54&&player.z>-12&&player.z<30,alive=enemies.some(e=>e.alive&&e.f7Muster289);
+ if(!f7.lockdown&&(!inHall||!alive)){if(el)el.style.display='none';return;}
+ if(!el){el=document.createElement('div');el.id='f7Encounter289';el.innerHTML='<b></b><span></span><div><i></i></div>';document.getElementById('gameHud').append(el);}
+ el.style.display='block';
+ el.querySelector('b').textContent=f7.released?'RETURN TO ENTRANCE ELEVATOR':f7.lockdown?(c.resetStarted?'MANUAL RELEASE / '+Math.floor(c.resetElapsed/8*100)+'%':'DUTY WING / CONTAINMENT ACTIVE'):'INSPECTION DETAIL';
+ el.querySelector('span').textContent=c.captionTime>0?c.caption:f7.released?'Use the gallery or hall perimeter to reach the entrance.':f7.lockdown?(c.resetStarted?'Release is cycling. Use Reception cover.':'Start the manual release at Reception.'):'Both gallery approaches remain open.';
+ el.lastElementChild.style.display=c.resetStarted&&!f7.released?'block':'none';el.querySelector('i').style.width=(c.resetElapsed/8*100)+'%';
+}
+const buildBefore289=f7Build276;f7Build276=()=>{buildBefore289();f7CombatBuild289();};
+const enemyBefore289=updateEnemy;updateEnemy=(e,dt)=>{
+ if(activeLevel===7&&e.alive&&(e.f7Held289||e.f7Muster289&&!f7.combat289.musterActive)){e.anim+=dt;e.state='idle';e.fire=0;e.y=groundHeight(e.x,e.z)+1.08;return;}
+ return enemyBefore289(e,dt);
+};
+const navigateBefore289=enemyNavigate;enemyNavigate=(e,x,z,dt)=>{if(activeLevel===7&&e.f7Territory289){const b=e.f7Territory289;x=Math.max(b[0],Math.min(b[1],x));z=Math.max(b[2],Math.min(b[3],z));}return navigateBefore289(e,x,z,dt);};
+const hitBefore289=applyPlayerHitToEnemy;applyPlayerHitToEnemy=(e,damage,...a)=>{if(activeLevel===7&&e.f7Muster289&&e.alive&&damage>0)f7ActivateMuster289();return hitBefore289(e,damage,...a);};
+const captureBefore289=f7Capture277;f7Capture277=()=>{captureBefore289();if(activeLevel===7&&f7?.combat289&&checkpoint7277&&hp>0&&f6.lift.mode==='idle'&&!f7Lava277(player.x,player.z)){checkpoint7277.flags.combat289=JSON.parse(JSON.stringify(f7.combat289));for(let i=0;i<checkpoint7277.actors.length;i++)checkpoint7277.actors[i].f7Held289=!!enemies[i].f7Held289;}};
+const retryBefore289=f7Retry277;f7Retry277=()=>{restoreCombat289=checkpoint7277?.flags?.combat289;try{retryBefore289();}finally{restoreCombat289=null;}if(activeLevel===7){f7CombatVisual289();f7CombatHud289();}};
+const objectiveBefore289=f7Objective276;f7Objective276=()=>activeLevel===7&&f7?.lockdown&&!f7.released&&f7.combat289?.resetStarted?'DUTY SECURITY / MANUAL RELEASE CYCLING':objectiveBefore289();
+const terminalBefore289=terminalState250;terminalState250=(p,selected)=>activeLevel===7&&p.id==='f7_override'&&f7.combat289?.resetStarted&&!f7.released?'PROCESSING':terminalBefore289(p,selected);
+const hudBefore289=updatePresentationHud;updatePresentationHud=()=>{hudBefore289();f7CombatHud289();};
+const updateBefore289=update;update=dt=>{
+ updateBefore289(dt);if(activeLevel!==7||!f7?.combat289||uiPaused||missionDone||f7.map||f7.departing||f7.fall277||f6.lift.mode!=='idle')return;
+ dt=Math.min(.05,dt);const c=f7.combat289;c.captionTime=Math.max(0,c.captionTime-dt);
+ if(!c.musterActive&&player.x>12.8&&player.x<54&&player.z>-12&&player.z<30&&(player.x>17.5||player.z<-6||player.z>8))f7ActivateMuster289();
+ if(f7.lockdown){
+  c.age+=dt;
+  if(!c.dutyStaged&&c.age>1.2&&f6.gates.services281.open<.05&&f6.gates.interview.open<.05&&f7HiddenDeployment289()){
+   f7SpawnDetail289(F7_DUTY289,'duty');c.dutyStaged=true;for(const id of ['services281','interview'])f6.gates[id].target=1;
+   f7CombatSay289('SECURITY DETAIL / Processing and interview doors opening.',4);tone(130,.25,'sawtooth',.022,45);
+  }
+  for(const [flag,id,group]of [['servicesActive','services281','services'],['interviewActive','interview','interview']])if(c.dutyStaged&&!c[flag]&&f6.gates[id].open>.78){c[flag]=true;f7WakeDetail289(group);}
+  if(c.resetStarted&&!f7.released){c.resetElapsed=Math.min(8,c.resetElapsed+dt);if(c.resetElapsed>=8)f7Release289();}
+  if(f7.released&&!c.hallActive&&f6.gates.musterSeal.open>.28){c.hallActive=true;f7WakeDetail289('hall');}
+ }
+ f7CombatVisual289();f7CombatHud289();
+};
 
 })();
 
