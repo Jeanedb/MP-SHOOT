@@ -47,3 +47,5 @@ This plan and map are produced **before** rebuilding the game. Implementation fo
 5. Inspect representative scenes and the final full map; correct defects before publishing a new review candidate on `level8/facility-redesign`. Main remains unchanged.
 
 The final report must state what was actually tested, compare the built topology with this plan, and identify human pacing/navigation judgement separately from automated traversal.
+
+Implementation result: the tested west gallery landing brings the final data to69 room/surface records and18,930.4 walkable square world units. Both wing orders and the planned circuits were traversed. See the [V297 report](V14_6B_297_REPORT.md) for the final map, evidence and limits.
