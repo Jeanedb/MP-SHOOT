@@ -1,0 +1,35 @@
+WALK {"error":null,"x":-46.53675000000013,"z":-1.4693964903211669e-18,"y":1.62,"phase":"explore","frames":149,"rooms":2}
+WALK {"error":null,"x":-29.7562500000003,"z":-6.7963383725474385e-18,"y":1.62,"phase":"explore","frames":226,"rooms":3}
+WALK {"error":null,"x":10.274754480146528,"z":-7.0747578155788275,"y":1.62,"phase":"explore","frames":576,"rooms":5}
+WALK {"error":null,"x":21.599999999999998,"z":23.815349881726572,"y":1.62,"phase":"explore","frames":477,"rooms":6}
+WALK {"error":null,"x":21.599999999999998,"z":36.66059988172645,"y":1.62,"phase":"explore","frames":173,"rooms":8}
+WALK {"error":null,"x":-5.460790709933205,"z":37.47969448168691,"y":1.62,"phase":"explore","frames":368,"rooms":8}
+WALK {"error":null,"x":-5.6,"z":52.617999777245785,"y":1.62,"phase":"explore","frames":204,"rooms":9}
+WALK {"error":null,"x":21.48407361801759,"z":52.8,"y":1.62,"phase":"explore","frames":365,"rooms":10}
+WALK {"error":null,"x":53.41157361801727,"z":52.8,"y":1.62,"phase":"explore","frames":430,"rooms":11}
+WALK {"error":null,"x":53.599999999999994,"z":71.04712835534409,"y":4.62,"phase":"explore","frames":246,"rooms":13}
+WALK {"error":null,"x":29.783547809541624,"z":69.60000000000002,"y":4.62,"phase":"explore","frames":329,"rooms":13}
+PASS thermal-first central-bridge route; pressure alone leaves command sealed
+WALK {"error":null,"x":53.47508628527951,"z":71.19999999999999,"y":4.62,"phase":"explore","frames":327,"rooms":13}
+WALK {"error":null,"x":53.599999999999994,"z":52.94272389466622,"y":1.62,"phase":"explore","frames":246,"rooms":13}
+WALK {"error":null,"x":63.03135887489514,"z":49.60055669083248,"y":1.62,"phase":"explore","frames":144,"rooms":14}
+WALK {"error":null,"x":63.199999999999996,"z":24.147600410298587,"y":1.62,"phase":"explore","frames":343,"rooms":14}
+WALK {"error":null,"x":53.60056823150616,"z":8.163861974122339,"y":1.62,"phase":"explore","frames":265,"rooms":15}
+WALK {"error":null,"x":10.506313640282524,"z":-7.095618219566391,"y":1.62,"phase":"explore","frames":663,"rooms":15}
+WALK {"error":null,"x":-4.678458969699433,"z":-9.599998219165071,"y":1.62,"phase":"explore","frames":216,"rooms":16}
+WALK {"error":null,"x":-4.8,"z":-24.66495632413931,"y":4.62,"phase":"explore","frames":203,"rooms":18}
+WALK {"error":null,"x":-4.8,"z":-38.252706324139176,"y":1.6594536631770078,"phase":"explore","frames":183,"rooms":19}
+WALK {"error":null,"x":2.269903671342319,"z":-43.8702759944386,"y":1.62,"phase":"explore","frames":126,"rooms":20}
+WALK {"error":null,"x":27.828561079735977,"z":-55.999999576208985,"y":1.62,"phase":"explore","frames":409,"rooms":21}
+PASS reverse objective order opens both command entrances
+PASS retry restores both wing objectives, finite supplies and actor count
+PASS real campaign save/reload resumes the safe checkpoint with both objectives
+PASS malformed checkpoint extension is discarded by the original campaign reader wrapper
+PASS intentional mission restart clears saved macro checkpoint
+PASS actual walking off new cistern exposure causes lethal fall and safe retry
+PASS intact cistern bridge rail physically retains the player
+PASS all ten relocated IDs have walkable positions and correct heights
+WALK {"error":null,"x":-39.87474999999995,"z":-59.2,"y":1.62,"phase":"explore","frames":67,"rooms":3}
+WALK {"error":null,"x":150.39995683799913,"z":48.98208708703414,"y":1.62,"phase":"explore","frames":55,"rooms":5}
+PASS both actual secret panel entrances and interiors
+PASS startup/render on all seven earlier floors

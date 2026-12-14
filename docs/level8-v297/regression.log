@@ -1,0 +1,4 @@
+PASS late A failure retains both wing objectives, resources and untimed pre-lockdown checkpoint
+PASS late B failure restores untimed relay without replaying the facility
+PASS eight actual shared weapon damage profiles and bounded CEW controller disruption
+PASS exact uninstrumented standalone HTML with every external request blocked

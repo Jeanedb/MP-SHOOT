@@ -1,0 +1,2 @@
+PROFILE {"renderMs":2.987500000046566,"drawCalls":493,"objects":3086,"meshes":12,"enemies":38,"verticesFinite":true}
+PASS final native geometry views and revised full-map render

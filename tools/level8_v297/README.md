@@ -35,6 +35,7 @@ Node.js, Playwright and Chromium are test-only dependencies. The development env
 node tools/level8_v297/tests/topology.cjs
 node tools/level8_v297/tests/qa.cjs
 node tools/level8_v297/tests/regression.cjs
+node tools/level8_v297/tests/offline.cjs
 node tools/level8_v297/tests/edgecases.cjs
 node tools/level8_v297/tests/live.cjs
 MP_SHOOT_DIFFICULTY=hard node tools/level8_v297/tests/live.cjs

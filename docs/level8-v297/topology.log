@@ -1,0 +1,85 @@
+WALK {"error":null,"x":-46.53675000000013,"z":-1.4693964903211669e-18,"y":1.62,"phase":"explore","frames":149,"rooms":2}
+WALK {"error":null,"x":-29.7562500000003,"z":-6.7963383725474385e-18,"y":1.62,"phase":"explore","frames":226,"rooms":3}
+WALK {"error":null,"x":10.274754480146528,"z":-7.0747578155788275,"y":1.62,"phase":"explore","frames":576,"rooms":5}
+PASS command sealed before both objectives
+WALK {"error":null,"x":-29.49255624447471,"z":-20.692389398332317,"y":1.62,"phase":"explore","frames":675,"rooms":7}
+WALK {"error":null,"x":-27.31773779435222,"z":-35.06465886152168,"y":1.62,"phase":"explore","frames":205,"rooms":8}
+WALK {"error":null,"x":-17.62100346611994,"z":-43.02674276163705,"y":1.62,"phase":"explore","frames":190,"rooms":8}
+WALK {"error":null,"x":2.2203008638410187,"z":-43.99999999999585,"y":1.62,"phase":"explore","frames":271,"rooms":9}
+WALK {"error":null,"x":27.84069907368861,"z":-55.99999963005529,"y":1.62,"phase":"explore","frames":410,"rooms":10}
+PASS north wing reached and warrant alone cannot open command
+WALK {"error":null,"x":44.68836693200165,"z":-44.89194169263134,"y":1.62,"phase":"explore","frames":299,"rooms":11}
+WALK {"error":null,"x":47.90748392222102,"z":-38.512319621868215,"y":1.62,"phase":"explore","frames":102,"rooms":11}
+WALK {"error":null,"x":47.99999999999999,"z":-24.928495341303858,"y":4.62,"phase":"explore","frames":183,"rooms":13}
+WALK {"error":null,"x":21.7241948019484,"z":-24.800000000000004,"y":4.62,"phase":"explore","frames":354,"rooms":14}
+WALK {"error":null,"x":-4.634555198051478,"z":-24.800000000000004,"y":4.62,"phase":"explore","frames":355,"rooms":15}
+WALK {"error":null,"x":-4.8,"z":-9.741518811976952,"y":1.62,"phase":"explore","frames":203,"rooms":16}
+WALK {"error":null,"x":10.295096335308836,"z":-7.287346629886335,"y":1.62,"phase":"explore","frames":215,"rooms":16}
+PASS two real gallery ramps and return sightline loop
+WALK {"error":null,"x":21.599999999999998,"z":23.861701173865036,"y":1.62,"phase":"explore","frames":479,"rooms":17}
+WALK {"error":null,"x":21.599999999999998,"z":36.63270117386491,"y":1.62,"phase":"explore","frames":172,"rooms":19}
+WALK {"error":null,"x":-5.457997207013168,"z":37.47785784254938,"y":1.62,"phase":"explore","frames":368,"rooms":19}
+WALK {"error":null,"x":-5.6,"z":51.87269891899846,"y":1.62,"phase":"explore","frames":194,"rooms":20}
+WALK {"error":null,"x":-5.6,"z":63.82694891899834,"y":3.716504174731697,"phase":"explore","frames":161,"rooms":21}
+WALK {"error":null,"x":2.24073003431622,"z":71.18270839285822,"y":4.62,"phase":"explore","frames":147,"rooms":22}
+WALK {"error":null,"x":29.48421860531178,"z":69.60000000000002,"y":4.62,"phase":"explore","frames":375,"rooms":22}
+PASS thermal perimeter and upper pressure gallery
+WALK {"error":null,"x":53.4737062862346,"z":71.19999999999999,"y":4.62,"phase":"explore","frames":331,"rooms":22}
+WALK {"error":null,"x":53.599999999999994,"z":52.94290385314397,"y":1.62,"phase":"explore","frames":246,"rooms":24}
+WALK {"error":null,"x":63.031304818102214,"z":49.60055733100609,"y":1.62,"phase":"explore","frames":144,"rooms":25}
+WALK {"error":null,"x":63.199999999999996,"z":24.147610268074594,"y":1.62,"phase":"explore","frames":343,"rooms":25}
+WALK {"error":null,"x":53.60056825655017,"z":8.163863847601554,"y":1.62,"phase":"explore","frames":265,"rooms":26}
+WALK {"error":null,"x":10.50631385552909,"z":-7.09561801648925,"y":1.62,"phase":"explore","frames":663,"rooms":26}
+PASS thermal service return closes the south loop
+WALK {"error":null,"x":53.46653481885918,"z":0.13346181999482726,"y":1.62,"phase":"explore","frames":656,"rooms":26}
+WALK {"error":null,"x":74.24816892078576,"z":-6.8347473961530765e-18,"y":1.62,"phase":"explore","frames":280,"rooms":27}
+WALK {"error":null,"x":69.6000000010245,"z":-21.454446704298597,"y":1.62,"phase":"explore","frames":314,"rooms":28}
+WALK {"error":null,"x":88.67649563177078,"z":-19.999990732039777,"y":1.7866647358416203,"phase":"explore","frames":329,"rooms":29}
+WALK {"error":null,"x":88.79999999999988,"z":-31.8719488594196,"y":3.62,"phase":"explore","frames":160,"rooms":30}
+WALK {"error":null,"x":88.8,"z":-20.140448859419717,"y":1.8159268457124407,"phase":"explore","frames":158,"rooms":30}
+WALK {"error":null,"x":69.68128574734763,"z":-21.50377685333597,"y":1.62,"phase":"explore","frames":330,"rooms":30}
+WALK {"error":null,"x":69.60000000001963,"z":-31.078899407464828,"y":1.62,"phase":"explore","frames":129,"rooms":30}
+WALK {"error":null,"x":55.35173633759071,"z":-31.2,"y":1.62,"phase":"explore","frames":192,"rooms":31}
+WALK {"error":null,"x":45.68897420057413,"z":-32.10359563591903,"y":3.3065368832359754,"phase":"explore","frames":245,"rooms":32}
+PASS both command entrances and command dais loop
+METRICS {
+  phase: 'explore',
+  visited: [
+    'Arrival elevator',
+    'Transfer vestibule',
+    'Personnel processing',
+    'Outer command arcade',
+    'Adjudication Court',
+    'West court landing',
+    'North intake passage',
+    'Inspection barracks',
+    'Corrective holding',
+    'Movement registry',
+    'Warrant reading room',
+    'East north gallery ramp',
+    'East gallery landing',
+    'Court inspection gallery',
+    'West gallery landing',
+    'West court ramp',
+    'South cloister',
+    'Foundry threshold',
+    'Thermal north deck',
+    'Thermal west deck',
+    'Thermal west ascent',
+    'Thermal south gallery',
+    'Thermal east ascent',
+    'Thermal east deck',
+    'Pump service return',
+    'Dispatch concourse',
+    'Command reception',
+    'Command strategy hall',
+    'Command dais ramp',
+    'Command observation dais',
+    'North command link',
+    'Orders archive'
+  ],
+  guards: 38,
+  objects: 3086,
+  doors: 42
+}
+PASS native continuous macro traversal, two-order interlock prerequisite and late-lockdown separation

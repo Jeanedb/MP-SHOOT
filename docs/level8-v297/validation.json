@@ -1,0 +1,17 @@
+{
+  "file": "MP_SHOOT_V14_6B_297_DISCIPLINARY_COMPLEX.html",
+  "bytes": 51313994,
+  "sha256": "c5b4cfed2106b5243d9e6c65f4ea9d052704cf3ae5cf9a08e485e57faca62794",
+  "baseline_build": 296,
+  "baseline_commit": "5f0b87ec507599271db39e812da857f9db5403f8",
+  "pre_floor8_source_preserved_except_title_version": true,
+  "shipping_test_hook": false,
+  "human_playthrough": false,
+  "main_merged": false,
+  "known_test_scope": "Live C8 route plus controlled topology, hazards, save/reload and regression checks; report identifies iteration provenance and limits.",
+  "delta_bytes_from_v296": 28747,
+  "final_batch_draw_calls": 493,
+  "final_warmed_software_render_ms": 2.9875,
+  "syntax": "passed",
+  "exact_offline_launch_log": "offline.log"
+}
