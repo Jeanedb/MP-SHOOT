@@ -1,0 +1,20 @@
+{
+  "build": 296,
+  "file": "MP_SHOOT_V14_6B_296_AUTHORITY_RELIEVED.html",
+  "bytes": 51285247,
+  "sha256": "a095ceb32d04c0cd1bac97de270f65f825e92fff10608d7e173bf38bc08226c8",
+  "baseline": "e3fc1efd9f18e9b8f8997ae3f6b02647f9e2e7be",
+  "delta_bytes_from_v295": 1745202,
+  "engine_and_floors_1_to_7_source_preserved_except_metadata": true,
+  "shipping_test_hook": false,
+  "syntax_check": "passed",
+  "live_standard": "Passed final gameplay revision; subsequent change only narrows local boss HUD",
+  "live_recruit_hard": "Passed during refinement before final clearance/perimeter boundary changes",
+  "final_boundary_checks": "Passed on final gameplay revision",
+  "earlier_floor_scope": "startup/render plus source preservation; not full playthroughs",
+  "offline_scope": "exact uninstrumented HTML over loopback with all external requests blocked; direct file:// prohibited by managed browser",
+  "human_playtest_performed": false,
+  "main_merged": false,
+  "screenshots": "staged runtime camera and encounter poses; not continuous gameplay",
+  "final_presentation_check": "Passed compact boss HUD runtime capture, no page/WebGL errors"
+}

@@ -2,13 +2,17 @@
 
 A military police FPS.
 
-[Download the latest build — V295: Lockdown Architecture — Level 8, Stage 1](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html)
+[Download the Level 8 review candidate — V296: Authority Relieved](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/autonomous-lockdown/MP_SHOOT_V14_6B_296_AUTHORITY_RELIEVED.html)
+
+This branch contains the complete Level 8 candidate: involuntary six-barrier containment, lethal lava, recovery, the Sergeant Major's Final Inspection and actual service-lift completion. **It has not been merged into main.** [Stable main build — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Download the HTML file and open it in your browser to play. For the new architecture review, choose Mission Select → Floor 8 · Lockdown / Stage 1 Layout. Campaign continuation from Floor 7 carries your remaining equipment and health into Level 8. Earlier floors remain available.
+Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Lockdown / Sergeant Major. Campaign continuation from Floor 7 carries your remaining equipment and health into Level 8. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
 
-This implements **Stage 1 only** of the [Level 8 development specification](LEVEL8_DEVELOPMENT_SPEC.md): disciplinary complex, six-shutter containment route, elevated catwalk, recovery, Sergeant Major arena and extraction. Shutters remain in standby. Use the marked development release on the arena inspection platform to open extraction. This review exit does not record a boss victory or complete Floor 8. [V295 report and validation](V14_6B_295_NOTES.md).
+The [new autonomous brief](LEVEL8_AUTONOMOUS_BRIEF.md) supersedes the earlier Stage 1 stopping point. V295's architecture is retained and developed; shutters now function and defeating the boss releases extraction. [Full V296 report, tests and known limits](V14_6B_296_REPORT.md) · [Labelled blueprint](docs/level8-v296/blueprint.png) · [Editable source and test instructions](tools/level8_v296/README.md) · [Development journal](LEVEL8_AUTONOMOUS_JOURNAL.md).
+
+Automated live routes passed on Standard, Recruit and Hard; the final build passed a fresh Standard route and boundary checks. Human navigation, subjective balance, audio mix and Windows/Edge hardware performance remain review tasks. [V295 architecture report](V14_6B_295_NOTES.md) remains available for the baseline.
 
 The previous timed-shutter prototype remains available as [V294](MP_SHOOT_V14_6B_294_LOCKDOWN_FIRST_PLAYABLE.html), with its [development notes](V14_6B_294_NOTES.md).
 
@@ -18,11 +22,11 @@ The previous timed-shutter prototype remains available as [V294](MP_SHOOT_V14_6B
 
 | Version | Build |
 | --- | --- |
+| V296 | [Authority Relieved — Complete Level 8 candidate](MP_SHOOT_V14_6B_296_AUTHORITY_RELIEVED.html) |
 | V295 | [Lockdown Architecture — Level 8, Stage 1](MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html) |
 | V294 | [Lockdown First Playable — Level 8](MP_SHOOT_V14_6B_294_LOCKDOWN_FIRST_PLAYABLE.html) |
 | V293 | [Ramp Wall Correction — Level 7](MP_SHOOT_V14_6B_293_RAMP_WALL_CORRECTION.html) |
 | V292 | [Gallery Entrance Wall — Level 7](MP_SHOOT_V14_6B_292_GALLERY_ENTRANCE_WALL.html) |
-| V291 | [Garrison Facilities — Level 7](MP_SHOOT_V14_6B_291_GARRISON_FACILITIES.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 
