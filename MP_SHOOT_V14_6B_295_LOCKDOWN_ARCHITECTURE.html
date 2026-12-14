@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>MP SHOOT — V14.6B.290 Garrison Atmosphere</title>
+  <title>MP SHOOT — V14.6B.295 Lockdown Architecture</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#05070a;font-family:Arial,Helvetica,sans-serif;color:#fff}#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}#hud{position:fixed;inset:0;pointer-events:none}#status{position:absolute;left:18px;top:18px;background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.45;min-width:250px}#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);background:rgba(4,8,14,.84);border:1px solid #415066;border-radius:8px;padding:9px 14px;font-size:14px;white-space:nowrap}#cross{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%)}#cross:before,#cross:after{content:"";position:absolute;background:#fff;box-shadow:0 0 2px #000}#cross:before{left:8px;top:1px;width:2px;height:16px}#cross:after{left:1px;top:8px;width:16px;height:2px}#weapon{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);width:500px;height:430px;image-rendering:pixelated;filter:drop-shadow(0 5px 4px #000)}#flash{position:absolute;left:50%;bottom:212px;transform:translateX(-50%);width:132px;height:100px;opacity:0;mix-blend-mode:screen;image-rendering:pixelated}.small{font-size:12px;color:#9eabbc}.obj{color:#fbbf24;font-weight:700;margin-top:5px}.keyB{color:#38bdf8}.keyR{color:#ef4444}
 #mapWrap{position:absolute;right:18px;top:86px;background:rgba(4,8,14,.80);border:1px solid #415066;border-radius:8px;padding:8px}#map{width:300px;height:190px;image-rendering:pixelated}.legend{font-size:11px;color:#b8c4d4;margin-top:4px}
@@ -314,12 +314,13 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
 .f7Lift287{color:#efc451;text-align:right;border-top:1px solid #756443;padding-top:4px}
 #f7Encounter289{display:none;position:absolute;left:50%;top:78px;transform:translateX(-50%);width:min(400px,38vw);padding:9px 12px;background:#0b131be8;border:1px solid #8c794c;color:#ded3b6;font:11px/1.4 Consolas,monospace;text-align:center;pointer-events:none}
 #f7Encounter289 b{display:block;color:#f0c865;letter-spacing:.6px;font-size:12px}#f7Encounter289 span{display:block;margin-top:3px}#f7Encounter289 div{height:5px;background:#252e32;margin-top:7px}#f7Encounter289 i{display:block;height:100%;background:#d9af58;width:0}
+#f8Status294{display:none;position:absolute;left:50%;top:78px;transform:translateX(-50%);width:min(440px,40vw);padding:9px 12px;background:#0b181ee8;border:1px solid #8c794c;color:#ded3b6;font:11px/1.4 Consolas,monospace;text-align:center;pointer-events:none}#f8Status294 b{display:block;color:#f0c865;font-size:13px}#f8Status294 span{display:block;margin-top:3px}#f8Status294 div{height:6px;background:#243133;margin-top:7px}#f8Status294 i{display:block;height:100%;background:#d9af58}#f8Status294.urgent{border-color:#dd6945}#f8Status294.urgent b{color:#ff9869}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <div id="hud">
-  <div id="status"><b>MP SHOOT — V14.6B.290 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
+  <div id="status"><b>MP SHOOT — V14.6B.295 DEBUG</b><div id="debugStats">PRESENTATION LAYER ACTIVE</div></div>
   <div id="gameHud">
     <div id="objectiveStrip"><span id="objective">PRIMARY // LOCATE BLUE ACCESS CARD</span><span id="objectiveRecallHint">O // RECALL OBJECTIVE</span></div>
     <div id="bossHud">
@@ -419,7 +420,7 @@ body.noScanlines #mainMenu:after,body.noScanlines .scanlineLayer:after{display:n
     <div class="menuStatus"><span>OPS STATUS <b>ACTIVE</b></span><span>CLEARANCE <b>RED</b></span></div>
   </div>
   <div class="menuFlavor" id="menuFlavor"><span>OPS COMMENT // UNOFFICIAL</span>TO SERVE. TO PROTECT. TO COMPLETE THE APPROPRIATE PAPERWORK.</div>
-  <div class="menuVersion">MP SHOOT // V14.6B.290 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
+  <div class="menuVersion">MP SHOOT // V14.6B.295 FINAL REVIEW TRIBUNAL // AUTHORIZED PERSONNEL ONLY</div>
 </div>
 
 <!-- Mission Select -->
@@ -507,7 +508,7 @@ function cleanExitLoadout(old){
 }
 function readCampaign(raw=null){
   try{const value=JSON.parse(raw??localStorage.getItem(CAMPAIGN_SAVE_KEY)??'null');if(!value||value.version!==1||!value.levels||typeof value.levels!=='object')return emptyCampaign();
-    const safe=emptyCampaign();if(Number.isInteger(value.resumeFloor)&&value.resumeFloor>=1&&value.resumeFloor<=7)safe.resumeFloor=value.resumeFloor;for(let level=1;level<=10;level++){const id='floor'+level,old=value.levels[id];if(!old||typeof old!=='object')continue;
+    const safe=emptyCampaign();if(Number.isInteger(value.resumeFloor)&&value.resumeFloor>=1&&value.resumeFloor<=8)safe.resumeFloor=value.resumeFloor;for(let level=1;level<=10;level++){const id='floor'+level,old=value.levels[id];if(!old||typeof old!=='object')continue;
       const allowed=new Set(Array.from({length:10},(_,i)=>id+'_ndi_'+String(i+1).padStart(2,'0')));
       safe.levels[id]={ndi20Ids:[...new Set(Array.isArray(old.ndi20Ids)?old.ndi20Ids.filter(v=>allowed.has(v)):[])],completed:old.completed===true,bestScore:Math.max(0,Math.min(1000000000,Number(old.bestScore)||0)),exitLoadout:cleanExitLoadout(old.exitLoadout),completedAt:Math.max(0,Math.min(32503680000000,Number(old.completedAt)||0))};
     }return safe;
@@ -8327,7 +8328,7 @@ function startV14GreyboxMission(){
   gameHud.style.display='block';uiGameStarted=true;uiPaused=false;
   simulationRemainder=0;last=performance.now();updatePresentationHud();
   canvas.requestPointerLock();
-  message('V14.6B.290 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
+  message('V14.6B.295 // THE DETACHMENT','FLOOR 1 · RECOVER ACCESS · RESTORE THE COMMAND LIFT',4.5);
   setTimeout(()=>hudToast('AUTHORED COMBAT PASS','Eight encounters active. Patrol and O.R. are pre-staged; Mechanical has a two-contact response.','standard',4.4),700);
   setTimeout(()=>hudToast('OBJECTIVE RECALL','Press O at any time to repeat your current objective.','standard',3.2),5400);
 }
@@ -11466,7 +11467,7 @@ function f3FindNav141(sx,sz,gx,gz){
  const heuristic=(i,j)=>{const dx=Math.abs(i-ti),dz=Math.abs(j-tj);return Math.max(dx,dz)+.4142135623730951*Math.min(dx,dz);};
  g.seen[start]=stamp;g.cost[start]=0;g.heapPos[start]=-1;g.parent[start]=-1;push(start,heuristic(si,sj));
  let iterations=0;const dirs=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
- while(count&&iterations++<(activeLevel===6||activeLevel===7?18000:2600)){const cur=pop();g.closed[cur]=stamp;g.expanded++;
+ while(count&&iterations++<(activeLevel===6||activeLevel===7||activeLevel===8?18000:2600)){const cur=pop();g.closed[cur]=stamp;g.expanded++;
   if(cur===goal){const path=[];for(let id=cur;id!==start;id=g.parent[id])path.push([(id%g.w+g.minI)*NAV_STEP,(Math.floor(id/g.w)+g.minJ)*NAV_STEP]);return path.reverse();}
   const ci=cur%g.w,cj=Math.floor(cur/g.w),cx=(ci+g.minI)*NAV_STEP,cz=(cj+g.minJ)*NAV_STEP;
   for(const [di,dj]of dirs){const i=ci+di,j=cj+dj;if(i<0||i>=g.w||j<0||j>=g.h)continue;const id=j*g.w+i;if(g.closed[id]===stamp||!free(id))continue;if(di&&dj&&(!free(cj*g.w+i)||!free(j*g.w+ci)))continue;
@@ -16837,11 +16838,11 @@ function f7Build276(){const a=f6Assets256();f6.rayOnly261=[];f6.lightPools265=[]
  for(const x of [76.5,81.5])f6Box256(x,.6,35,1,1.2,1,T.metal,[.32,.38,.37,1],true);f6Box256(79,.7,35,2,1.4,1.5,T.desk,[.43,.36,.27,1],true);
  for(const z of [43,47,50]){f6Box256(82.7,.45,z,1.6,.9,1.3,T.metal,[.31,.38,.38,1],true);f6Box256(82.7,.94,z,1.6,.12,1.3,a.plain,[.49,.56,.51,1]);}
  // Bunks, personal lockers, showers, a mess pressed into emergency service.
- for(const x of [6.5,17.5])for(const z of [-28,-33,-38]){for(const y of [.55,2.05]){f6Box256(x,y,z,3.1,.2,1.5,T.metal,[.35,.42,.44,1],true);f6Box256(x,y+.16,z,2.9,.15,1.4,a.plain,[.39,.47,.39,1]);f6Box256(x-.95,y+.28,z,.6,.12,1.1,a.plain,[.72,.74,.65,1]);}for(const dx of [-1.4,1.4])f6Box256(x+dx,1.25,z,.09,2.5,1.5,T.metal,[.34,.41,.41,1],true);}
+ for(const x of [6.5,17.5])for(const z of (x>12?[-27,-37,-40.5]:[-28,-33,-38])){for(const y of [.55,2.05]){f6Box256(x,y,z,3.1,.2,1.5,T.metal,[.35,.42,.44,1],true);f6Box256(x,y+.16,z,2.9,.15,1.4,a.plain,[.39,.47,.39,1]);f6Box256(x-.95,y+.28,z,.6,.12,1.1,a.plain,[.72,.74,.65,1]);}for(const dx of [-1.4,1.4])f6Box256(x+dx,1.25,z,.09,2.5,1.5,T.metal,[.34,.41,.41,1],true);}
  for(const x of [6,9,15,18])f6Box256(x,1.1,-43.1,1.2,2.2,.7,T.metal,[.30,.41,.43,1],true);
 
- for(const z of [-29,-36]){f6Box256(43,.65,z,7,1.3,2,T.desk,[.44,.35,.24,1],true);for(const x of [40,43,46])for(const dz of [-1.65,1.65])f6Box256(x,.42,z+dz,.9,.84,.8,T.metal,[.32,.40,.38,1],true);}
- f6Box256(44,.8,-42,12,1.6,1.4,T.metal,[.48,.54,.49,1],true);for(const x of [39,42,46,49])f6Box256(x,1.67,-42,.55,.07,.6,a.plain,[.65,.69,.59,1]);
+ f7Mess291();
+ // V291: the serving area is part of the detailed mess furniture.
  for(const z of [-29,-34,-39]){f6Box256(57,.55,z,5,1.1,1.7,T.metal,[.37,.43,.42,1],true);f6Box256(57,1.17,z,4.8,.15,1.6,a.plain,[.61,.66,.58,1]);}f6Sign256(58,3.8,-43.8,'WELFARE REFUGE / REMAIN IN PLACE','h',10,.55);
  // Training: equipment issue, desks, targets approached from the wrong end, exercise apparatus.
  for(const x of [50])for(const y of [.45,1.2,1.95]){f6Box256(x,y,-10.9,2.5,.1,.65,T.metal,[.38,.45,.44,1]);f6Box256(x,y+.22,-10.9,1.8,.35,.6,T.crate,[.48,.42,.29,1]);}
@@ -16974,8 +16975,8 @@ const segmentsBefore278=segmentCollision;segmentCollision=(ax,az,bx,bz,pad=.04)=
 const shootBefore278=shootRay;shootRay=(yo=0,po=0)=>{let best=shootBefore278(yo,po);if(activeLevel!==7||!f6)return best;const yaw=player.yaw+yo,pitch=player.pitch+po,cp=Math.cos(pitch);for(const d of Object.values(f6.gates).filter(d=>d.blast7)){const o=blastPose278(d);if(o.fpInvisiblePortal)continue;const h=rayBox(player.x,player.y,player.z,Math.sin(yaw)*cp,Math.sin(pitch),-Math.cos(yaw)*cp,o);if(h&&h.t>.02&&(!best||h.t<best.t))best=h;}return best;};
 // V279 — movement and navigation use the same elevation as the visible structure.
 function bodyOverlap279(o,x,z){const g=groundHeight(x,z);return o.y-o.sy/2<g+1.85&&o.y+o.sy/2>g+.12;}
-const nearbyBefore279=nearbyCollision;nearbyCollision=(x,z,r=.3)=>{const a=nearbyBefore279(x,z,r);return activeLevel===7||f7Building?a.filter(o=>bodyOverlap279(o,x,z)):a;};
-const rasterBefore279=f3NavRaster141;f3NavRaster141=(g,mask,o)=>{if(activeLevel!==7)return rasterBefore279(g,mask,o);const [sx,sz]=colliderExtent(o),r=.30,x0=Math.max(g.minI,Math.ceil((o.x-sx/2-r)/NAV_STEP)),x1=Math.min(g.minI+g.w-1,Math.floor((o.x+sx/2+r)/NAV_STEP)),z0=Math.max(g.minJ,Math.ceil((o.z-sz/2-r)/NAV_STEP)),z1=Math.min(g.minJ+g.h-1,Math.floor((o.z+sz/2+r)/NAV_STEP));for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const x=i*NAV_STEP,z=j*NAV_STEP;if(bodyOverlap279(o,x,z)&&colliderContains(o,x,z,r))mask[(j-g.minJ)*g.w+i-g.minI]=1;}};
+const nearbyBefore279=nearbyCollision;nearbyCollision=(x,z,r=.3)=>{const a=nearbyBefore279(x,z,r);return activeLevel===7||activeLevel===8||f7Building?a.filter(o=>bodyOverlap279(o,x,z)):a;};
+const rasterBefore279=f3NavRaster141;f3NavRaster141=(g,mask,o)=>{if(activeLevel!==7&&activeLevel!==8)return rasterBefore279(g,mask,o);const [sx,sz]=colliderExtent(o),r=.30,x0=Math.max(g.minI,Math.ceil((o.x-sx/2-r)/NAV_STEP)),x1=Math.min(g.minI+g.w-1,Math.floor((o.x+sx/2+r)/NAV_STEP)),z0=Math.max(g.minJ,Math.ceil((o.z-sz/2-r)/NAV_STEP)),z1=Math.min(g.minJ+g.h-1,Math.floor((o.z+sz/2+r)/NAV_STEP));for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const x=i*NAV_STEP,z=j*NAV_STEP;if(bodyOverlap279(o,x,z)&&colliderContains(o,x,z,r))mask[(j-g.minJ)*g.w+i-g.minI]=1;}};
 const buildBefore279=f7Build276;f7Build276=()=>{buildBefore279();const a=f7Art277(),skins=[];
  // Close the visible underside of raised galleries and the office, while retaining clear top surfaces.
  for(const r of F7_ROOMS276.filter(r=>r[7]==='gallery7')){const x=(r[1]+r[3])/2,z=(r[2]+r[4])/2,w=r[3]-r[1],d=r[4]-r[2];const base=f6Box256(x,1.4,z,w,2.8,d,a.wall,[.78,.74,.68,1]);base.fp112Material=3;const body={x,y:1.4,z,sx:w,sy:2.8,sz:d,solid:true,raisedBase279:true};authoredFurnitureColliders.push(body);f6Ray261({...body,t:a.wall});}
@@ -17005,7 +17006,7 @@ function f7Standard280(){if(standard280)return standard280;return standard280=f6
 }));}
 const buildBefore280=f7Build276;f7Build276=()=>{buildBefore280();const a=f7Art277();
  // Complete room separators: routes into accommodation must use their actual doors.
- f6Internal261('h',-24,20,64,0,4.8);
+ f6Internal261('h',-24,20,34,0,4.8);f7Gate276('messEntry291','h',-24,34,52,42,3.6,'MESS / DINING HALL');f6Internal261('h',-24,52,64,0,4.8);
  // Raised west access is separate from the arrival corridor; its entrance remains on the hall perimeter.
  f6Internal261('v',12,5,8,0,14);
  // The duty bulkhead spans the entire approach, with no side passage into reception.
@@ -17036,7 +17037,7 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  // Guard the descending ramp along the reception boundary; retain its full-height entry at x54.
  f6Internal261('h',30,54,60,0,5.5);
  // Recognizable shower cubicles: tiled trays, drains, rear pipes, heads and side screens.
- for(const z of [-28,-33,-38]){B(23.5,.07,z,3,.14,3,base.plain,[.48,.50,.47,1]);B(23.5,.15,z,.3,.025,.3,T.metal,[.12,.13,.13,1]);B(22.2,1.5,z,.09,2.8,.09,a.brass);B(22.55,2.86,z,.8,.09,.09,a.brass);const h=B(22.9,2.78,z,.38,.09,.38,T.metal);h.mesh=base.cylY;for(const dz of [-1.6,1.6])B(23.3,1.25,z+dz,3.3,2.5,.12,T.metal,[.18,.20,.21,1],true);B(22.25,1.2,z,.18,.28,.25,a.brass);}
+ for(const z of [-27.5,-39]){B(23.5,.07,z,3,.14,3,base.plain,[.48,.50,.47,1]);B(23.5,.15,z,.3,.025,.3,T.metal,[.12,.13,.13,1]);B(22.2,1.5,z,.09,2.8,.09,a.brass);B(22.55,2.86,z,.8,.09,.09,a.brass);const h=B(22.9,2.78,z,.38,.09,.38,T.metal);h.mesh=base.cylY;for(const dz of [-1.6,1.6])B(23.3,1.25,z+dz,3.3,2.5,.12,T.metal,[.18,.20,.21,1],true);B(22.25,1.2,z,.18,.28,.25,a.brass);}
  for(const z of [-29,-35,-41]){B(31.3,.85,z,1.8,.18,1.1,base.plain,[.68,.69,.64,1],true);B(31.3,.97,z,1.1,.04,.7,T.metal,[.15,.18,.18,1]);B(31.3,.4,z,.3,.8,.3,T.metal);B(31.6,1.13,z,.07,.5,.07,a.brass);B(31.3,1.33,z,.65,.07,.07,a.brass);B(32.8,1.9,z,.06,1.2,1.6,T.metal,[.55,.61,.61,1]);}
  f6Sign256(27,3.8,-43.8,'WASH / CHANGE / RETURN TO DUTY','h',10,.55);
  f7Gate276('rangeExercise281','h',4,66,94,70,3.6,'RANGE / PHYSICAL READINESS');
@@ -17047,8 +17048,8 @@ const buildBefore281=f7Build276;f7Build276=()=>{buildBefore281();const a=f7Art27
  for(const [x,z,label]of [[58,56,'ARRIVALS / REPORT HERE'],[70,58,'ASSIGNMENTS / NO EXCEPTIONS'],[60,68,'MOVEMENT / AUTHORIZED ONLY'],[69,77,'PERSONNEL / PRESENT'],[80,76,'DUTY WATCH / MAINTAIN ORDER']])f6Desk261(x,z,label);
  for(const z of [56,61]){B(46,.9,z,7,1.8,2,T.desk,[.2,.16,.13,1],true);for(const x of [44,46,48])B(x,1.85,z,.8,.1,1,base.paper,[.8,.75,.6,1]);}
  for(const x of [42,45,49,52])for(const z of [69,73,77]){B(x,1.25,z,1.7,2.5,.8,T.metal,[.12,.14,.15,1],true);B(x,1.3,z-.42,.7,.18,.04,a.brass);}
- for(const z of [56,61])for(const x of [80,84,88]){B(x,.45,z,1,.9,1,T.metal,[.15,.16,.16,1],true);B(x,.95,z+.42,1,1,.12,T.metal);}
- B(84,2.7,52.2,14,2.1,.08,b1Label(['DAILY ORDERS','ALL PERSONNEL / ASSIGNED POSTS','EVACUATION / NOT AUTHORIZED'],'#0c1013','#dabd72'),[1,1,1,1]);
+ f7Briefing291();
+ // V291: a working briefing board faces the furnished speaking position.
  f7Terminal276('roster281',64,75,'MOVEMENT REGISTRY / RECONCILE ROSTER');
  f7Log276('kit281',46,58,'KIT INSPECTION / FAILED','Equipment deficiencies were recorded after the evacuation request. Staff were returned to stores for replacement uniforms while the lower floors were being overrun.');
  f7Log276('watch281',88,77,'DUTY WATCH / STANDING ORDER','Personnel remain at their assigned posts. No movement without authority. The last watch logged the missing staff as PRESENT.');
@@ -17073,7 +17074,7 @@ const buildBefore282=f7Build276;f7Build276=()=>{buildBefore282();const a=f7Art27
  for(const [X,Z,H]of [[102,7,6.2],[107,9,7.4],[107,21,6.4]]){const v=B(X,H/2,Z,2.6,H,2.6,T.metal,[.12,.17,.18,1],true);v.mesh=base.cylY;for(const Y of [.3,H*.25,H*.65,H-.2]){const ring=brass(X,Y,Z,2.85,.16,2.85);ring.mesh=base.cylY;}brass(X,H+.4,Z,.35,1,.35);B(X-1.36,2.8,Z,.08,.7,.7,b1Label(['PRESSURE','MAINTAINED'],'#0c1314','#ddc27b'),[1,1,1,1],false,.2);}
  B(104,.35,14,5,.7,4,T.metal,undefined,true);B(104,1.7,14,4.5,2.7,3.3,T.metal,[.18,.22,.23,1],true);
  for(const X of [102.1,103.1,104.1,105.1]){brass(X,3.1,14,.16,.25,3.5);for(const Z of [12.25,15.75])brass(X,1.7,Z,.14,2.5,.14);}
- B(101.7,1.9,14,.08,1.35,2.4,b1Label(['THERMAL GOVERNOR','FLOW / 100%','STANDARD / MAINTAINED'],'#10191a','#e0c07a'),[1,1,1,1],false,.35);
+ f7Governor291();
  for(const Z of [6,10,18,22]){B(97.2,.3,Z,3,.6,1.7,T.metal,undefined,true);const motor=B(97.3,1,Z,2,1.1,1.2,T.metal,[.18,.23,.24,1],true);motor.mesh=base.cylY;for(const Y of [.8,1.2])brass(97.3,Y,Z,2.1,.09,1.3);}
  // Interwoven trunks at distinct heights, returning to the pressure vessels rather than ending in air.
  const copper=[],steel=[],hot=[];
@@ -17466,7 +17467,7 @@ function f7Wings288(){
  w.screens.comms=screen(86.8,5.6,-17.8,4.3,.85,art.commsOff);
  w.lamps.comms=lamp(89.4,5.6,-17.72);
  f7Placard284(78,5.5,-12.13,9,.6,['GALLERY / COMMUNICATIONS RELAY'],0,1);
- f7Placard284(53.5,3.3,-11.8,5.4,.8,['COMMS CONTROL / UPPER GALLERY','RAMP FOOT / EQUIPMENT ISSUE'],0,1);
+ f7Placard284(53.5,3.3,-11.8,5.4,.8,['COMMS CONTROL / UPPER GALLERY','RAMP ACCESS / WELFARE PASSAGE'],0,1);
  for(const z of [-10.8,-11.5])B(52.8,.025,z,1.25,.035,.08,a.plain,[.69,.66,.47,1]);
  f6Lamp256(84,-15,6.6,1.8);
  // A real issue cabinet shows the network coming back and the optional cache opening.
@@ -17520,13 +17521,7 @@ function f7CombatSay289(text,time=5){const c=f7.combat289;c.caption=text;c.capti
 function f7CombatBuild289(){
  const m=detachmentUpgradeAssets(),a=f6Assets256();f7.combat289=f7CombatState289();
  const B=(x,y,z,w,h,d,solid=true,c=[.34,.39,.39,1])=>{const o=f6Box256(x,y,z,w,h,d,m.steel,c,solid);o.fp112Material=3;o.impactMaterial154='metal';o.combatCover289=true;return o;};
- // Cover breaks the first sightline without closing the pad or any of its bridges.
- B(22.7,.675,0,.55,1.35,2.8);B(30,.925,12.8,4.2,1.85,.55);
- B(22.7,1.39,0,.66,.08,2.92,false,[.58,.56,.43,1]);
- B(30,1.90,12.8,4.32,.10,.66,false,[.53,.55,.49,1]);
- for(const x of [28.15,31.85])B(x,.93,12.8,.10,1.86,.63,false,[.48,.51,.47,1]);
- for(const x of [28.4,31.6])for(const y of [.28,1.55])B(x,y,12.49,.07,.07,.04,false,[.67,.64,.49,1]);
- f7Placard284(22.40,.82,0,2.2,.34,['INSPECTION / HOLD'],-1,0);
+ // V291: the parade square is kept clear; cover remains on the gallery and in Reception.
  for(const x of [21.5,33.3]){B(x,3.675,27,.45,1.35,2.6);B(x,4.39,27,.53,.08,2.7,false,[.58,.56,.43,1]);}
  // Reception has a side screen and the existing desks to move between during release.
  B(66.5,1.3,34.6,.45,2.6,2.8);
@@ -17685,9 +17680,9 @@ function f7Atmosphere290(){
  // One bunk was left in haste: boots under the lower bed, a packed bag and a folded blanket.
  for(const x of [5.8,6.3]){B(x,.15,-27.7,.24,.3,.47,m.steel,[.13,.16,.15,1]);B(x,.10,-27.45,.25,.18,.37,m.steel,[.10,.13,.12,1]);}
  B(8.65,.25,-28.25,.72,.50,.48,b.plain,[.25,.30,.24,1]);B(8.65,.54,-28.25,.42,.08,.10,m.steel,[.18,.21,.17,1]);
- B(17.5,.87,-33,.84,.12,1.30,b.plain,[.46,.49,.39,1]);B(17.5,.94,-33,.82,.018,1.28,b.plain,[.53,.55,.44,1]);
+ B(17.5,.87,-37,.84,.12,1.30,b.plain,[.46,.49,.39,1]);B(17.5,.94,-37,.82,.018,1.28,b.plain,[.53,.55,.44,1]);
  // The stopped meal and denied transport share the existing aid-queue story.
- for(const [x,z]of [[41,-28.5],[44.2,-35.6]]){B(x,1.34,z,.66,.045,.46,m.steel,[.63,.65,.56,1]);const cup=B(x+.28,1.48,z-.32,.18,.25,.18,m.steel,[.57,.62,.57,1]);cup.mesh=m.cylY;B(x-.2,1.38,z,.21,.045,.15,b.plain,[.52,.39,.22,1]);}
+ for(const [x,z]of [[41,-28.5],[44.2,-35.6]]){B(x,.92,z,.66,.045,.46,m.steel,[.63,.65,.56,1]);const cup=B(x+.28,1.06,z-.32,.18,.25,.18,m.steel,[.57,.62,.57,1]);cup.mesh=m.cylY;B(x-.2,.96,z,.21,.045,.15,b.plain,[.52,.39,.22,1]);}
  B(15.1,1.12,-20.80,1.42,.32,.06,m.steel,[.29,.34,.30,1]);label(15.1,1.12,-20.76,1.35,.28,a.meal,0,1);
  lamp(43,-35,4.25,1.8,colors.welfare);pool(16,-21.4,5,.15,[.80,.95,.84]);pool(12,-40,5,.23,[.93,.95,.80]);
  // Human-scale records on a working processing desk; no additional interaction.
@@ -17735,6 +17730,311 @@ f7Light276=()=>{
  for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  f6.lightTextures257=[t];fp115LightTexture=t;fp115Stats={floor:7,bounds,fixtures:f6.lamps.length,atmosphere290:true,samples:Object.fromEntries([[12,-38],[80,-4],[64,70],[32,36],[101,14]].map(([x,z])=>[f7Zone290(x,z),light(x,z)]))};
 };
+
+// V291 — clear thresholds, a furnished mess, analogue plant controls and a briefing front.
+let detailArt291=null;
+function f7DetailArt291(){
+ if(detailArt291)return detailArt291;
+ const dial=(title,units,value,needle)=>f6Readable257(tc(256,q=>{
+  q.clearRect(0,0,256,256);q.fillStyle='#d7d6bd';q.beginPath();q.arc(128,128,122,0,Math.PI*2);q.fill();q.strokeStyle='#303b37';q.lineWidth=5;q.stroke();
+  for(let i=0;i<=30;i++){const a=(135+i*9)*Math.PI/180,R=i%5?108:112,r=i%5?99:92;q.strokeStyle=i>25?'#923f31':'#35413b';q.lineWidth=i%5?2:4;q.beginPath();q.moveTo(128+Math.cos(a)*r,128+Math.sin(a)*r);q.lineTo(128+Math.cos(a)*R,128+Math.sin(a)*R);q.stroke();}
+  q.fillStyle='#343f39';q.textAlign='center';q.font='bold 19px monospace';q.fillText(title,128,100);q.font='16px monospace';q.fillText(units,128,159);q.fillText(value,128,187);
+  const a=needle*Math.PI/180;q.strokeStyle='#933c2b';q.lineWidth=5;q.beginPath();q.moveTo(128-Math.cos(a)*18,128-Math.sin(a)*18);q.lineTo(128+Math.cos(a)*83,128+Math.sin(a)*83);q.stroke();q.fillStyle='#27372f';q.beginPath();q.arc(128,128,10,0,7);q.fill();
+ }));
+ const boardCanvas=document.createElement('canvas');boardCanvas.width=1024;boardCanvas.height=256;const q=boardCanvas.getContext('2d');
+ q.fillStyle='#202c2c';q.fillRect(0,0,1024,256);q.strokeStyle='#a59a6b';q.lineWidth=6;q.strokeRect(7,7,1010,242);q.fillStyle='#dfd3ac';q.font='bold 30px monospace';q.fillText('DAILY ORDERS / 07',25,44);
+ q.strokeStyle='#76857a';q.lineWidth=2;q.beginPath();q.moveTo(25,59);q.lineTo(998,59);q.moveTo(615,72);q.lineTo(615,223);q.stroke();q.fillStyle='#aabaae';q.font='20px monospace';for(const [i,t]of ['0600 / MUSTER AND RETURN','0615 / KIT INSPECTION','0630 / ASSIGNED POSTS'].entries())q.fillText(t,25,94+i*35);
+ q.fillStyle='#cfb47c';q.font='bold 18px monospace';q.fillText('MOVEMENT HELD / DUTY AUTHORITY REQUIRED',25,210);q.fillStyle='#be8b71';q.font='16px monospace';q.fillText('EVACUATION REQUEST / DENIED',25,236);
+ q.fillStyle='#cfb47c';q.font='bold 17px monospace';q.fillText('DIVISION POSTS',650,91);q.strokeStyle='#8d9d87';q.strokeRect(650,113,120,72);q.strokeRect(822,113,150,37);q.strokeRect(822,182,150,37);q.beginPath();q.moveTo(770,132);q.lineTo(822,132);q.moveTo(897,150);q.lineTo(897,182);q.stroke();q.fillStyle='#c0c8b4';q.font='16px monospace';q.textAlign='center';q.fillText('MUSTER',710,153);q.fillText('DUTY',897,138);q.fillText('SERVICES',897,206);q.textAlign='left';
+ const board=f6Readable257(boardCanvas);
+ const clock=f6Readable257(tc(256,q=>{q.fillStyle='#182523';q.fillRect(0,0,256,256);q.fillStyle='#d6d6bd';q.beginPath();q.arc(128,128,116,0,7);q.fill();q.strokeStyle='#273b32';for(let i=0;i<12;i++){const a=i*Math.PI/6;q.lineWidth=4;q.beginPath();q.moveTo(128+Math.sin(a)*99,128-Math.cos(a)*99);q.lineTo(128+Math.sin(a)*109,128-Math.cos(a)*109);q.stroke();}q.lineWidth=7;q.beginPath();q.moveTo(128,128);q.lineTo(128,188);q.moveTo(128,128);q.lineTo(128,38);q.stroke();q.fillStyle='#39483d';q.font='bold 18px monospace';q.textAlign='center';q.fillText('MP',128,215);}));
+ return detailArt291={clock,pressure:dial('PRESSURE','bar','12.0',-45),flow:dial('FLOW','percent','100',-12),heat:dial('OUTLET','deg C','430',-78),board};
+}
+function f7Box291(x,y,z,w,h,d,c=[.43,.49,.47,1],solid=false,t=detachmentUpgradeAssets().steel){const o=f6Box256(x,y,z,w,h,d,t,c,solid);o.detail291=true;if(t===detachmentUpgradeAssets().steel){o.fp112Material=3;o.impactMaterial154='metal';}return o;}
+function f7Cylinder291(axis,x,y,z,w,h,d,c,solid=false){const o=f7Box291(x,y,z,w,h,d,c,solid);o.mesh=detachmentUpgradeAssets()['cyl'+axis];return o;}
+function f7Mess291(){
+ const B=f7Box291,a=f6Assets256(),m=detachmentUpgradeAssets();
+ // Standard-height dining tables and open steel frames replace the solid wooden blocks.
+ for(const z of [-29,-36]){
+  B(43,.82,z,6.6,.12,1.5,[.54,.61,.57,1],true);
+  for(const x of [40.2,45.8])for(const dz of [-.54,.54])B(x,.38,z+dz,.10,.76,.10,[.30,.37,.36,1],true);
+  for(const dz of [-1.26,1.26]){B(43,.47,z+dz,6.2,.12,.43,[.26,.34,.30,1],true,a.plain);for(const x of [40.3,45.7])B(x,.205,z+dz,.09,.41,.38,[.35,.42,.40,1],true);B(43,.22,z+dz,5.6,.08,.07,[.32,.40,.37,1]);}
+ }
+ // An actual serving counter: panels, inset pans, a plate return and hot-drink station.
+ B(44,.53,-42,12,1.06,1.4,[.32,.41,.41,1],true);B(44,1.11,-42,12.2,.10,1.55,[.60,.65,.60,1]);
+ for(const x of [39,41,43,45,47,49]){B(x,.55,-41.285,1.82,.83,.035,[.39,.47,.45,1]);B(x,.84,-41.24,.46,.045,.055,[.65,.68,.60,1]);}
+ B(44,1.97,-43.80,11.8,1.7,.06,[.38,.46,.45,1]);
+ for(const x of [41.1,43.0,44.9]){B(x,1.21,-42,1.35,.12,.86,[.19,.27,.27,1]);B(x,1.29,-42,1.18,.04,.69,[.59,.63,.55,1]);B(x,1.34,-42,.27,.07,.10,[.25,.32,.29,1]);}
+ for(let i=0;i<5;i++)f7Cylinder291('Y',38.9,1.19+i*.028,-42,.56,.035,.56,[.70,.73,.64,1]);
+ f7Cylinder291('Y',48.2,1.55,-42,.62,.80,.62,[.49,.57,.54,1]);f7Cylinder291('Y',48.2,1.98,-42,.67,.06,.67,[.23,.31,.29,1]);B(48.2,1.29,-41.64,.11,.07,.18,[.22,.28,.26,1]);B(48.2,1.18,-41.56,.85,.04,.37,[.23,.31,.29,1]);
+ for(const x of [47.35,49.05]){f7Cylinder291('Y',x,1.30,-41.9,.19,.27,.19,[.67,.71,.63,1]);B(x,1.17,-41.9,.31,.035,.31,[.44,.52,.47,1]);}
+ for(const x of [40,44,48]){B(x,2.72,-43.55,2.6,.10,.48,[.41,.48,.45,1]);for(const dx of [-.9,.9])B(x+dx,2.51,-43.67,.055,.44,.30,[.28,.36,.34,1]);}
+ for(const x of [39.4,40,40.6,43.4,44,44.6])f7Cylinder291('Y',x,2.98,-43.55,.27,.42,.27,[.52,.57,.48,1]);
+ f7Placard284(44,3.6,-43.72,5.2,.46,['MESS / HOT MEALS'],0,1);
+ f7Placard284(36.2,2.9,-43.73,2.2,1.1,['SERVICE HOURS','0600 / BREAKFAST','1800 / SUPPER'],0,1);
+ B(50.6,3.5,-43.78,.80,.80,.08,[.25,.33,.30,1]);f7Face284(50.6,3.5,-43.72,.70,.70,f7DetailArt291().clock,0,1,.12);
+ B(49.8,.53,-40.2,.70,1.06,.75,[.27,.34,.31,1],true);B(49.8,1.09,-40.2,.77,.08,.82,[.49,.56,.49,1]);f7Placard284(49.8,.72,-39.79,.58,.28,['TRAY','RETURN'],0,1);
+ // A few place settings leave usable table space and preserve the interrupted-meal story.
+ for(const [x,z]of [[42.8,-29],[45.4,-35.6],[40.7,-36.3]]){B(x,.92,z,.62,.04,.43,[.60,.65,.57,1]);B(x,.955,z,.24,.025,.16,[.49,.38,.23,1],false,a.plain);B(x+.29,.94,z,.025,.022,.30,[.66,.68,.59,1]);}
+}
+function f7Governor291(){
+ const B=f7Box291,m=detachmentUpgradeAssets(),a=f7DetailArt291(),plain=f6Assets256().plain;
+ B(101.57,1.85,14,.30,2.0,3.05,[.28,.37,.38,1]);B(101.39,1.85,14,.06,1.83,2.88,[.41,.50,.49,1]);
+ f7Placard284(101.345,2.60,14,2.55,.23,['THERMAL GOVERNOR'], -1,0);
+ for(const [z,t]of [[13,a.pressure],[14,a.flow],[15,a.heat]]){
+  f7Cylinder291('X',101.32,2.08,z,.14,.78,.78,[.61,.66,.60,1]);
+  const face=f7Face284(101.24,2.08,z,.69,.69,t,-1,0,.18);face.detail291=true;
+ }
+ for(const [z,c]of [[13,[.39,.75,.45,1]],[14,[.85,.62,.18,1]],[15,[.38,.70,.45,1]]]){
+  B(101.31,1.49,z,.13,.20,.31,[.16,.24,.24,1]);B(101.23,1.49,z,.035,.11,.19,c,false,plain);
+  B(101.31,1.13,z,.10,.29,.36,[.20,.28,.28,1]);B(101.20,1.17,z,.17,.12,.045,[.65,.67,.57,1]);
+ }
+ for(const y of [1.04,2.69])for(const z of [12.60,15.40])B(101.345,y,z,.055,.065,.065,[.65,.66,.55,1]);
+ const conduit=[];f7Tube283(conduit,[[101.6,.95,13.3],[102,.7,13.3],[103,.7,13.3]],.055);f7PipeMesh283(conduit,m.steel,[.29,.38,.36,1]);
+}
+function f7Briefing291(){
+ const B=f7Box291,a=f6Assets256(),m=detachmentUpgradeAssets();
+ // The front is a speaking position; rows retain a clear entrance and side circulation.
+ for(const z of [57,60,63])for(const x of [80.3,87.7]){
+  B(x,.47,z,1,.12,.92,[.23,.30,.29,1],true);B(x,.99,z+.42,1,.9,.12,[.27,.34,.32,1],true);
+  for(const dx of [-.39,.39])for(const dz of [-.35,.35])B(x+dx,.205,z+dz,.055,.41,.055,[.43,.50,.46,1],true);
+ }
+ B(84,.06,54.1,1.50,.12,1.12,[.24,.31,.30,1],true);B(84,.64,54.1,.96,1.16,.76,[.27,.35,.33,1],true);
+ const data=[],x0=83.1,x1=84.9,z0=53.60,z1=54.60,top0=1.40,top1=1.22;
+ f5Quad207(data,[x0,top0,z0],[x0,top1,z1],[x1,top1,z1],[x1,top0,z0],[0,.985,.177]);
+ f5Quad207(data,[x0,1.12,z0],[x1,1.12,z0],[x1,1.12,z1],[x0,1.12,z1],[0,-1,0]);
+ f5Quad207(data,[x0,1.12,z1],[x1,1.12,z1],[x1,top1,z1],[x0,top1,z1],[0,0,1]);
+ f5Quad207(data,[x1,1.12,z0],[x0,1.12,z0],[x0,top0,z0],[x1,top0,z0],[0,0,-1]);
+ f5Quad207(data,[x0,1.12,z0],[x0,1.12,z1],[x0,top1,z1],[x0,top0,z0],[-1,0,0]);
+ f5Quad207(data,[x1,1.12,z1],[x1,1.12,z0],[x1,top0,z0],[x1,top1,z1],[1,0,0]);
+ const top=f6Mesh257(data,m.steel,[.46,.52,.48,1]);top.detail291=true;top.fp112Material=3;
+ f7Placard284(84,.86,54.495,.82,.27,['DAILY ORDERS'],0,1);
+ B(84.5,1.43,53.98,.035,.39,.035,[.53,.59,.51,1]);B(84.5,1.66,53.98,.15,.16,.13,[.21,.29,.26,1]);
+ B(83.65,1.38,53.9,.48,.035,.40,[.75,.74,.61,1],false,a.paper);
+ // A fixed briefing board, pinned duty sheets and a small front table replace the generic slogan slab.
+ B(84,2.75,52.20,10.5,2.55,.08,[.17,.25,.26,1]);const board=f7Face284(84,2.75,52.255,10.2,2.32,f7DetailArt291().board,0,1,.17);board.detail291=true;
+ B(91.8,.79,54.1,2.0,.12,1.1,[.47,.53,.48,1],true);for(const x of [91,92.6])B(x,.365,54.1,.10,.73,.85,[.31,.40,.36,1],true);
+ B(91.8,.88,54.1,.66,.06,.82,[.65,.66,.55,1],false,a.paper);B(92.35,1.0,54.1,.18,.25,.18,[.58,.63,.55,1]);
+}
+function f7Thresholds291(){
+ // V293: remove the west side partition shown in image 1. The ramp opens to Welfare East here.
+ // Fill the former Equipment Issue opening shown in image 2 completely, from floor to ceiling.
+ f6Internal261('h',-12,52,64,0,4.8);
+ // Match the existing left return with a thin metal facing instead of overlapping solid walls.
+ const facing=f6Box256(50,2.4,-11.865,4,4.8,.025,f6Assets256().wall,[.90,.94,.92,1]);facing.fp112Material=3;
+ // The Comms Control sign stays mounted on the solid cross-wall.
+ f7Box291(53.5,3.3,-11.87,5.55,.96,.08,[.23,.30,.30,1]);
+ for(const x of [50.84,56.16])for(const y of [2.89,3.71])f7Box291(x,y,-11.79,.055,.055,.045,[.59,.62,.54,1]);
+ furnishedCollisionIndex=null;f3Nav141=null;
+}
+const buildBefore291=f7Build276;f7Build276=()=>{buildBefore291();f7Thresholds291();
+ const task=f6Lamp256(84,53.8,5.4,2.2);task.tint=[.96,.90,.75,1];task.em=.88;f7Box291(84,5.76,53.8,.045,.48,.045,[.40,.47,.43,1]);
+ // The new partitions use the existing wing finish and the same geometry for shots and movement.
+ const a=f7AtmosphereArt290(),base=f6Assets256();for(const o of objects)if(o.t===base.wall){o.t=a.trainingWall;o.tint=[.90,.94,.92,1];o.fp112Material=3;}
+};
+
+// V295 — Floor 8 / Lockdown: specification Stage 1, architectural review only.
+let f8=null,f8Building=false,f8Entry=null,checkpoint8294=null,art8294=null;
+// Elevated walking surfaces precede their enclosing hall. Index 6: secret; 7: surface kind.
+const F8_ROOMS294=[
+ ['Assembly inspection platform',68,-18,82,-12,12,null,'assemblyDeck'],['Assembly access ramp',68,-12,82,-6,12,null,'assemblyRamp'],
+ ['Catwalk ascent',144,14,152,30,15,null,'catwalkUp'],['Emergency catwalk',116,30,152,36,15,null,'catwalk'],['Catwalk descent',100,30,116,36,15,null,'catwalkDown'],
+ ['Inspection platform',184,42,200,48,18,null,'bossDeck'],['Inspection access ramp',188,48,196,56,18,null,'bossRamp'],
+ ['Arrival elevator',-14,-4,-8,4,5.4],['Transfer vestibule',-8,-6,8,6,5.4],['Movement Control',8,-10,28,10,7],['Processing passage',28,-4,36,4,7],
+ ['Corrective Holding',36,-16,58,12,7],['Inspection Barracks',12,10,28,28,7],
+ ['Disciplinary Assembly',58,-12,90,12,12],['Assembly north bay',64,-18,84,-12,12],['Assembly south bay',64,12,84,18,12],
+ ['Containment Control',90,-10,108,10,8],['Hydraulic observation',94,10,108,18,8],['Containment corridor',108,-4,128,4,8],
+ ['Hydraulic Machinery',128,-14,152,14,12],['Emergency Relay',88,24,104,42,7],['Final Containment',88,42,104,64,9],['Final defensive line',104,56,128,64,10],
+ ['Containment Failure',128,52,142,68,9],['Recovery',142,52,158,68,7],['Sergeant Major office',142,68,158,80,7],['Final approach',158,56,170,64,10],
+ ['The Final Inspection',174,42,208,80,18],['Arena cross axis',170,48,212,74,18],['North reinforcement',182,36,190,42,8],['South reinforcement',194,80,202,86,8],
+ ['Extraction',212,52,228,68,7],['Intake stores',12,28,22,34,7,'f8_stores294'],['Recovery reserve',146,46,154,52,7,'f8_reserve294'],
+ ['Lower hydraulic cavern',104,18,160,46,15,null,'void']
+];
+const F8_GUARDS294=[['shooter',22,-4],['flanker',51,0],['shield',75,4],['shooter',83,-4],['shooter',138,8],['flanker',96,53],['shield',119,60]];
+const F8_REVIEW295=[
+ ['Movement Control',[18,0]],['Corrective Holding',[49,0]],['Disciplinary Assembly',[75,0]],['Containment Control',[99,0]],['Containment corridor',[119,0]],['Hydraulic Machinery',[142,3]],
+ ['Catwalk ascent',[148,25]],['Emergency catwalk',[130,33]],['Catwalk descent',[110,33]],['Emergency Relay',[96,33]],['Final Containment',[96,53]],['Final defensive line',[117,60]],
+ ['Containment Failure',[135,60]],['Recovery',[150,60]],['Final approach',[164,60]],['The Final Inspection',[192,60]],['Extraction',[220,60]]
+];
+// Named integration seams only: no new voice, music or boss behaviour in Stage 1.
+const F8_HOOKS295={arrival:{voice:'sgtmaj_movement_revoked',music:'f8_exploration'},control:{voice:'sgtmaj_total_containment',music:'f8_lockdown'},relay:{voice:'sgtmaj_relay_override'},failure:{voice:'containment_authorization_denied',music:'f8_recovery'},arena:{voice:'sgtmaj_final_inspection',music:'f8_boss'},victory:{voice:'ottawa_post_sgtmaj',music:'f8_victory'},exit:{transition:'floor9_co_domain'}};
+function f8Hook295(name){f8.hooks.push(name);window.dispatchEvent(new CustomEvent('mpshoot:level8',{detail:{stage:1,cue:name,...F8_HOOKS295[name]}}));}
+function f8Floor295(x,z){const r=f8Room294(x,z);if(!r)return -24;return r[7]==='void'?-8:r[7]==='catwalk'?4:r[7]==='catwalkUp'?4*Math.max(0,Math.min(1,(z-14)/16)):r[7]==='catwalkDown'?4*Math.max(0,Math.min(1,(x-100)/16)):r[7]==='assemblyDeck'?1.2:r[7]==='assemblyRamp'?1.2*Math.max(0,Math.min(1,(-6-z)/6)):r[7]==='bossDeck'?1.8:r[7]==='bossRamp'?1.8*Math.max(0,Math.min(1,(56-z)/8)):0;}
+
+function f8Room294(x,z){return F8_ROOMS294.find(r=>x>=r[1]&&x<=r[3]&&z>=r[2]&&z<=r[4]);}
+function f8Art294(){if(art8294)return art8294;const texture=(base,stripe)=>f6Readable257(tc(256,q=>{q.fillStyle=base;q.fillRect(0,0,256,256);q.fillStyle=stripe;q.fillRect(0,92,256,48);q.fillStyle='#89958a';q.fillRect(0,88,256,3);q.fillStyle='#111d22';for(const x of [0,128,254])q.fillRect(x,0,2,256);q.fillStyle='#9c9f88';for(const x of [10,118,138,246])for(const y of [16,240])q.fillRect(x,y,2,2);}));return art8294={wall:texture('#505d5e','#586462'),safe:texture('#3b4e4c','#344a45'),floor:f7ReadinessArt284().rubber,door:f7AtmosphereArt290().door,plain:f6Assets256().plain};}
+function f8Box294(x,y,z,w,h,d,t=f8Art294().wall,c=[.85,.90,.88,1],solid=false,em=0){const o=f6Box256(x,y,z,w,h,d,t,c,solid,em);o.f8=true;if(t===f8Art294().wall||t===f8Art294().safe||t===detachmentUpgradeAssets().steel)o.fp112Material=3;return o;}
+function f8Wall294(axis,p,lo,hi,base=0,top=6.2,open=[]){let spans=[[lo,hi]];for(const [mid,w]of open)spans=spans.flatMap(([a,b])=>[[a,Math.min(b,mid-w/2)],[Math.max(a,mid+w/2),b]].filter(([a,b])=>b>a));for(const [a,b]of spans)if(top>base)f8Box294(axis==='v'?p:(a+b)/2,(base+top)/2,axis==='v'?(a+b)/2:p,axis==='v'?.26:b-a,top-base,axis==='v'?b-a:.26,undefined,undefined,true);}
+function f8Gate294(id,axis,p,lo,hi,mid,w,label,locked=false,opened=true,base=0,h=5.4,roof=8){
+ f8Wall294(axis,p,lo,hi,base,roof,[[mid,w]]);const d=door(axis==='v'?p:mid,axis==='v'?mid:p,label,null,axis==='v'?1:0);
+ Object.assign(d,{f8Gate:true,y:base+h/2,sy:h,sx:axis==='v'?.5:w-.1,sz:axis==='v'?w-.1:.5,openingWidth:w,open:opened?1:0,target:opened?1:0,scriptLocked:locked,lockReason:'Architectural review: containment system is in standby.'});f6.gates[id]=d;
+ if(roof>base+h)f8Box294(d.x,(base+h+roof)/2,d.z,axis==='v'?.6:w,roof-base-h,axis==='v'?w:.6,undefined,undefined,true);
+ for(const side of [-1,1]){const x=d.x+(axis==='h'?side*(w/2+.2):0),z=d.z+(axis==='v'?side*(w/2+.2):0);f8Box294(x,base+h/2,z,axis==='v'?.7:.4,h,axis==='v'?.4:.7,detachmentUpgradeAssets().steel,[.35,.42,.42,1],true);f8Box294(x,base+h*.7,z,axis==='v'?.72:.1,.65,axis==='v'?.1:.72,f8Art294().plain,[.78,.59,.25,1],false,.6);}
+ for(const face of [-1,1])f6Sign256(d.x+(axis==='v'?face*.42:0),base+h+.35,d.z+(axis==='h'?face*.42:0),label,axis,Math.min(w+1,8),.5);return d;
+}
+function f8Control294(id,x,z,label,base=0){const first=objects.length;const p=f6Terminal256(id,x,z,label,-1);for(const o of objects.slice(first))o.y+=base;p.y+=base;p.id='f8_'+id;p.type='f8control';f6.controls[id]=p;return p;}
+
+function f8Build294(){
+ const a=f8Art294(),m=detachmentUpgradeAssets();f6.rayOnly261=[];f6.lightPools265=[];f6.growth264=[];f6.power=f6.released=f6.escaped=f6.bossDead=true;
+ // Union shell: merge coplanar cells so overlapping room volumes never draw duplicate floors.
+ const xs=[...new Set(F8_ROOMS294.flatMap(r=>[r[1],r[3]]))].sort((a,b)=>a-b),zs=[...new Set(F8_ROOMS294.flatMap(r=>[r[2],r[4]]))].sort((a,b)=>a-b),at=(x,z)=>F8_ROOMS294.find(r=>x>r[1]&&x<r[3]&&z>r[2]&&z<r[4]),faces=new Map(),tiles=[];
+ const surface=(r,roof)=>roof?'roof'+r[5]:(r[7]||'flat')+(/Inspection|Arena|approach/.test(r[0])?'ceremony':'');
+ for(const roof of [false,true]){const active=new Map();for(let j=1;j<zs.length;j++){
+  const row=[];for(let i=1;i<xs.length;i++){const x=(xs[i-1]+xs[i])/2,z=(zs[j-1]+zs[j])/2,r=at(x,z);if(!r)continue;const key=surface(r,roof),prev=row.at(-1);if(prev&&prev.key===key&&prev.x1===xs[i-1])prev.x1=xs[i];else row.push({x0:xs[i-1],x1:xs[i],z0:zs[j-1],z1:zs[j],r,key,roof});}
+  const next=new Map();for(const t of row){const k=[t.key,t.x0,t.x1].join('|'),prev=active.get(k);if(prev&&prev.z1===t.z0){prev.z1=t.z1;next.set(k,prev);}else{tiles.push(t);next.set(k,t);}}active.clear();for(const [k,v]of next)active.set(k,v);
+ }}
+ for(const t of tiles){const {x0,x1,z0,z1,r,roof}=t,x=(x0+x1)/2,z=(z0+z1)/2;if(roof){f8Box294(x,r[5]+.12,z,x1-x0,.24,z1-z0,m.steel,[.33,.38,.39,1]);continue;}
+  const ys=[[x0+.0001,z0+.0001],[x1-.0001,z0+.0001],[x1-.0001,z1-.0001],[x0+.0001,z1-.0001]].map(([x,z])=>f8Floor295(x,z));
+  const tex=r[7]==='void'?f6CaveAssets257().rock:['catwalk','catwalkUp','catwalkDown'].includes(r[7])?f6ExpansionAssets261().grate:a.floor;
+  if(Math.max(...ys)-Math.min(...ys)<.001){const o=f8Box294(x,ys[0]-.12,z,x1-x0,.24,z1-z0,tex,r[7]==='void'?[.40,.29,.26,1]:[.82,.85,.83,1]);o.fp112Material=1;f6Ray261({...o});}
+  else{const data=[];f5Quad207(data,[x0,ys[0],z0],[x1,ys[1],z0],[x1,ys[2],z1],[x0,ys[3],z1],[0,1,0]);f5Quad207(data,[x0,ys[0]-.24,z0],[x0,ys[3]-.24,z1],[x1,ys[2]-.24,z1],[x1,ys[1]-.24,z0],[0,-1,0]);for(let k=0;k<4;k++){const v=[[x0,ys[0],z0],[x1,ys[1],z0],[x1,ys[2],z1],[x0,ys[3],z1]],u=v[k],w=v[(k+1)%4];f5Quad207(data,u,[u[0],u[1]-.24,u[2]],[w[0],w[1]-.24,w[2]],w,[k===1?1:k===3?-1:0,0,k===0?-1:k===2?1:0]);}const o=f6Mesh257(data,tex,[.85,.88,.86,1]);o.fp112Material=1;f6Ray261({x,y:(Math.max(...ys)+Math.min(...ys))/2-.12,z,sx:x1-x0,sy:.24+Math.max(...ys)-Math.min(...ys),sz:z1-z0,t:tex});}
+ }
+ for(let i=1;i<xs.length;i++)for(let j=1;j<zs.length;j++){const x=(xs[i-1]+xs[i])/2,z=(zs[j-1]+zs[j])/2,r=at(x,z);if(!r)continue;for(const [axis,p,lo,hi,nx,nz]of [['v',xs[i-1],zs[j-1],zs[j],xs[i-1]-.01,z],['v',xs[i],zs[j-1],zs[j],xs[i]+.01,z],['h',zs[j-1],xs[i-1],xs[i],x,zs[j-1]-.01],['h',zs[j],xs[i-1],xs[i],x,zs[j]+.01]]){
+  const other=at(nx,nz),base=other?r[5]:r[7]==='void'?-8:Math.min(0,f8Floor295(x,z)),top=other?other[5]:r[5];if(top<=base)continue;const k=[axis,p,base,top].join('|');if(!faces.has(k))faces.set(k,{axis,p,base,top,spans:[]});faces.get(k).spans.push([lo,hi]);
+ }}
+ for(const f of faces.values()){f.spans.sort((a,b)=>a[0]-b[0]);const merged=[];for(const span of f.spans){const p=merged.at(-1);if(p&&span[0]<=p[1]+.001)p[1]=Math.max(p[1],span[1]);else merged.push(span.slice());}for(const [lo,hi]of merged)f8Wall294(f.axis,f.p,lo,hi,f.base,f.top);}
+ // Existing lift, terminals, sliding doors, materials and ray collision are reused.
+ const first=objects.length,saved=f5;try{f5={controls:{}};f5Lift207();f6.lift=f5.lift;}finally{f5=saved;}for(const o of objects.slice(first)){o.x+=18;o.f5Moving=true;}const lift=f6.lift;lift.control.x+=18;lift.control.type='f8control';lift.control.id='f8_arrival';lift.control.label='ARRIVAL LIFT';lift.display.t=b1Label(['08','LOCKDOWN']);lift.face.t=b1Label(['MOVEMENT CONTROL','REPORT TO INTAKE']);
+ f8Gate294('intake','v',28,-4,4,0,5,'MOVEMENT CONTROL / PROCESSING',false,true,0,4.5,7);
+ f8Gate294('barracks','h',10,12,28,20,4,'INSPECTION BARRACKS',false,true,0,3.6,7);
+ f8Gate294('holding','v',58,-12,12,0,7,'DISCIPLINARY ASSEMBLY',false,true,0,6,12);
+ f8Gate294('control','v',90,-10,10,0,6,'CONTAINMENT CONTROL',false,true,0,5.4,12);
+ for(const q of [
+ ['S1','v',128,-4,4,0,5,'01 / CONTAINMENT CORRIDOR',0,5.4,12],
+ ['S2','h',14,144,152,148,6,'02 / HYDRAULIC HALL',0,6,15],
+ ['S3','v',116,30,36,33,5,'03 / EMERGENCY CATWALK',4,5.4,15],
+ ['S4','h',42,88,104,96,6,'04 / RELAY EXIT',0,5.4,9],
+ ['S5','v',104,56,64,60,6,'05 / FINAL LINE',0,5.4,10],
+ ['S6','v',128,56,64,60,6,'06 / CONTAINMENT LIMIT',0,6,10]
+ ]){const [id,axis,p,lo,hi,mid,w,label,base,h,roof]=q;const d=f8Gate294(id,axis,p,lo,hi,mid,w,label,true,true,base,h,roof);d.containment295=true;}
+ f8Gate294('arenaEntry','v',170,56,64,60,7,'THE FINAL INSPECTION',true,true,0,7,18);
+ f8Gate294('arenaExit','v',212,52,68,60,7,'COMMAND DESCENT / CO DOMAIN',true,false,0,5.4,18);
+ f8Gate294('northReinforcement','h',42,182,190,186,3.5,'NORTH DETAIL / RESERVED',true,false,0,3.5,18);
+ f8Gate294('southReinforcement','h',80,194,202,198,3.5,'SOUTH DETAIL / RESERVED',true,false,0,3.5,18);
+ // Holding wing: a clear central aisle, four cell footprints, one broken frontage.
+ for(const z of [-5,5])for(const [lo,hi,mid]of [[38,47,42.5],[47,56,51.5]])f8Gate294('cell_'+z+'_'+mid,'h',z,lo,hi,mid,2.6,'CORRECTIVE HOLDING',false,z===-5,0,3.1,7);
+ for(const x of [38,47,56]){f8Wall294('v',x,-16,-5,0,7);f8Wall294('v',x,5,12,0,7);}
+ f6Sign256(42.5,2.4,-15.75,'CELL 01|UNAUTHORIZED RESURRECTION AFTER LIGHTS OUT','h',7,1.0);f6Sign256(51.5,2.4,11.75,'CELL 04|FAILURE TO SHAVE AFTER TRANSFORMATION','h',7,1.0);
+ // Barrack, intake and office furnishings are scale blocks, not a detail pass.
+ for(const [x,z,w,h,d]of [[13,-6,4,1,1.4],[24,6,4,1,1.4],[38,8,2,1,1],[147,76,5,1,1.4]])f8Box294(x,h/2,z,w,h,d,m.steel,[.30,.39,.38,1],true);
+ for(const x of [15,25])for(const z of [16,23]){f8Box294(x,.8,z,2.3,1.6,4,m.steel,[.26,.33,.34,1],true);f8Box294(x,1.62,z,2.2,.16,3.8,a.safe,[.75,.77,.63,1]);}
+ f6Window261('h',10,99,108,0,8);f6Window261('h',18,104,108,0,8);
+ f8Control294('status',20,-7,'CPL BROCK T. MAGNUM / MOVEMENT AUTHORITY REVOKED');f8Control294('containment',99,7,'CONTAINMENT STATUS / SIX SECTORS IN STANDBY');f8Control294('developmentRelease',192,45,'DEVELOPMENT RELEASE / BOSS NOT IMPLEMENTED',1.8);f8Control294('exit',225,61,'SERVICE LIFT / FINISH LAYOUT REVIEW');
+ for(const z of [57,63])f8Wall294('h',z,220,228,0,5.4);f8.exitDoors=[];for(const side of [-1,1]){const o=f8Box294(220,1.8,60+side*4.1,.2,3.6,2.8,m.steel,[.39,.49,.47,1]);o.f5Moving=true;f8.exitDoors.push({o,side});}
+ // Broad hydraulic banks and structural supports establish the next pass's encounter spaces.
+ for(const [x,z]of [[135,-8],[147,-8],[136,8]]){f8Box294(x,2.8,z,4,5.6,4,m.steel,[.27,.35,.37,1],true);f8Box294(x,5.9,z,4.5,.6,4.5,m.steel,[.53,.57,.52,1]);f8Box294(x,7.6,z,1.2,2.8,1.2,m.steel,[.59,.63,.61,1],true);}
+ for(const [x,z]of [[112,22],[124,42],[140,42],[156,22]])f8Box294(x,1.5,z,2,19,2,f6CaveAssets257().rock,[.39,.33,.29,1],true);
+ // Both ends of the six-metre catwalk have broad ramps; visible rails close all exposed edges.
+ const rail=(axis,p,lo,hi,sample)=>{for(let q=lo;q<hi;q+=.75){const end=Math.min(hi,q+.75),x=axis==='v'?p:(q+end)/2,z=axis==='v'?(q+end)/2:p,g=sample(x,z);for(const h of [.22,.8,1.35])f8Box294(x,g+h,z,axis==='v'?.14:end-q,.14,axis==='v'?end-q:.14,m.steel,h>1?[.75,.59,.29,1]:[.35,.43,.43,1],h===.8);if(Math.round(q*4)%12===0)f8Box294(x,g+.7,z,.16,1.4,.16,m.steel,[.49,.51,.45,1]);}};
+ for(const x of [144,152])rail('v',x,14,30,(_,z)=>4*(z-14)/16);
+ rail('h',30,116,144,()=>4);rail('h',36,116,152,()=>4);rail('v',152,30,36,()=>4);
+ for(const z of [30,36])rail('h',z,100,116,x=>4*(x-100)/16);
+ for(const x of [68,82])rail('v',x,-18,-6,(_,z)=>z<=-12?1.2:1.2*(-6-z)/6);rail('h',-18,68,82,()=>1.2);
+ // The recovery reserve and barrack cache retain the two existing secret IDs.
+ for(const [id,z,lo,hi,mid,inside]of [['f8_stores294',28,12,22,17,31],['f8_reserve294',52,146,154,150,49]]){f8Wall294('h',z,lo,hi,0,7,[[mid,2.5]]);const d=secretDoor(mid,z,'INSPECT RESERVE SERVICE PANEL',0,id);d.y=1.5;d.sy=3;d.sx=2.4;f8Box294(mid,5,z,2.5,4,.26,undefined,undefined,true);addSecret(id,mid,inside,{method:'panel',label:'LOCKDOWN RESERVE'});}
+ // Monumental arena: clipped corners, four legible sectors and a separate command platform.
+ for(const x of [180,202])for(const z of [50,70]){f8Box294(x,9,z,2.4,18,2.4,f6CaveAssets257().rock,[.47,.43,.40,1],true);f8Box294(x,1,z,3.5,2,3.5,m.steel,[.31,.35,.35,1],true);}
+ for(const [x,z]of [[181,56],[201,56],[181,65],[201,65]])f8Box294(x,.012,z,8,.022,7,a.plain,[.35,.38,.36,1]);
+ for(const [i,z]of [48,60,74].entries()){for(const x of [174.25,207.75]){f8Box294(x,10,z,.08,8,3.8,f7Art277().steel,[.64,.50,.44,1]);}f6Sign256(174.3,2,z,'SECTOR '+(i+1)+' / INSPECTION','v',4,.5);}
+ for(const [x,z,w,d]of [[76,-10,24,.12],[76,10,24,.12],[64,0,.12,20],[88,0,.12,20],[191,58,30,.13],[191,64,30,.13],[177,61,.13,28],[205,61,.13,28]])f8Box294(x,.024,z,w,.035,d,a.plain,[.68,.60,.37,1]);
+ // Wayfinding is structural: consecutive named spaces and a continuous dashed amber route.
+ const path=[[-5,0],[20,0],[49,0],[75,0],[99,0],[119,0],[142,0],[148,8],[148,25],[148,33],[122,33],[108,33],[96,33],[96,60],[117,60],[135,60],[150,60],[164,60],[178,60]];
+ for(let i=1;i<path.length;i++){const [ax,az]=path[i-1],[bx,bz]=path[i],len=Math.hypot(bx-ax,bz-az);for(let d=1;d<len;d+=3){const x=ax+(bx-ax)*d/len,z=az+(bz-az)*d/len,g=f8Floor295(x,z);f8Box294(x,g+.025,z,Math.abs(bx-ax)>Math.abs(bz-az)?1.2:.15,.04,Math.abs(bx-ax)>Math.abs(bz-az)?.15:1.2,a.plain,[.9,.66,.27,1],false,.25);}}
+ for(const [x,z,text,axis,w]of [[8.2,0,'MOVEMENT CONTROL|CPL BROCK T. MAGNUM / AUTHORITY REVOKED','v',8],[49,-15.75,'CORRECTIVE HOLDING|ALL SCREAMING CEASES DURING QUIET HOURS','h',14],[20,27.75,'INSPECTION BARRACKS|POSSESSION DOES NOT EXEMPT ROOM INSPECTIONS','h',12],[75,11.75,'DISCIPLINARY ASSEMBLY|FORMATION / STANDARD MAINTAINED','h',22],[107.7,0,'CONTAINMENT ROUTE →|HYDRAULICS / CATWALK / RELAY','v',7],[148,13.6,'EMERGENCY CATWALK →|BROAD RAMP / FOLLOW AMBER MARKINGS','h',6],[96,41.65,'EMERGENCY RELAY|RESERVE PRESSURE / CHECKPOINT','h',12],[150,67.7,'RECOVERY / FINAL INSPECTION →|REPORT TO THE SERGEANT MAJOR','h',12],[169.6,60,'THE FINAL INSPECTION|ALL PERSONNEL WILL REPORT / NO EXCEPTIONS','v',7],[227.7,60,'COMMAND DESCENT|NEXT DOMAIN / COMMANDING OFFICER','v',7]])f6Sign256(x,3.2,z,text,axis,w,1.1);
+ for(const [type,x,z,tag]of [['health_large',4,4,'INTAKE_AID'],['ammo_smg',6,4,'INTAKE_AMMO'],['armour_heavy',12,-6,'INTAKE_ARMOUR'],['ammo_smg',54,8,'HOLDING_AMMO'],['health_small',99,14,'CONTROL_AID'],['health_large',91,38,'RELAY_AID'],['ammo_smg',100,38,'RELAY_AMMO'],['health_large',146,64,'RECOVERY_AID'],['armour_heavy',154,64,'RECOVERY_ARMOUR'],['ammo_smg',150,64,'RECOVERY_AMMO'],['b1_shells',156,64,'RECOVERY_SHELLS'],['ammo_smg',177,76,'ARENA_WEST'],['health_small',205,76,'ARENA_EAST'],['armour_heavy',17,31,'SECRET_ARMOUR'],['ammo_lidar',150,49,'SECRET_CELL']])addGameplayPickup(type,x,z,{authored:true,tag:'F8_'+tag});
+ for(const [i,[x,z]]of [[3,-3],[20,6],[20,25],[42,-12],[52,9],[68,15],[99,14],[150,74],[198,76],[224,55]].entries())ndi20s.push({id:'floor8_ndi_'+String(i+1).padStart(2,'0'),x,z,y:.12,taken:false,authored:true});
+ for(const [kind,x,z]of F8_GUARDS294){const e=spawn(kind,x,z);e.y=groundHeight(x,z)+1.08;e.aware=false;e.f8Guard=true;}
+ // Fixture locations establish scale and visibility; dynamic emergency effects are deferred.
+ for(const r of F8_ROOMS294){if(r[7]==='void'||/platform|ramp|bay|axis|reinforcement/.test(r[0]))continue;const x=(r[1]+r[3])/2,z=(r[2]+r[4])/2;for(const dx of r[3]-r[1]>24?[-8,8]:[0])f6Lamp256(x+dx,z,Math.min(r[5]-.5,f8Floor295(x+dx,z)+6.5),2.5);}
+ for(const [x,z]of [[74,-8],[74,8],[184,50],[200,50],[184,72],[200,72],[116,25],[140,40]])f6Lamp256(x,z,8,2.5);
+ for(const l of f6.lamps){l.o.tint=l.x>=88&&l.x<=104&&l.z>24||l.x>=142&&l.x<=158&&l.z>52?[.70,.96,.86,1]:[.96,.87,.73,1];l.o.em=.85;}f8.beacons=[];
+}
+
+function startLevel8(entry=null,developer=true){
+ f8Entry=JSON.parse(JSON.stringify(entry||campaignEntryLoadout(8)||{weapons:['sidearm','shotgun','smg','baton'],equipped:'smg',ammo:{sidearm:12,sidearmReserve:96,shotgun:6,shotgunReserve:30,smg:30,smgReserve:180},health:100,armour:50}));checkpoint8294=null;
+ f8={phase:'arrival',clock:0,remaining:0,wave:false,intake:false,developer,map:false,caption:'ARCHITECTURE REVIEW / Follow the amber route. Containment remains in standby.',captionTime:7,departing:false,exitTime:0,reviewStep:0,arenaEntered:false,devReleased:false,hooks:[],checkpointTag:'Arrival'};f7=null;
+ for(const id of ['f7PA276','f7Map276'])document.getElementById(id)?.remove();const g=document.getElementById('f7Encounter289');if(g)g.style.display='none';
+ const build=f6Build256,record=recordEntry191;f8Building=true;F6_ROOMS256.splice(0,F6_ROOMS256.length,...F8_ROOMS294.map(r=>r.slice()));
+ try{f6Build256=f8Build294;recordEntry191=()=>{};startBefore7276(f8Entry,developer);}finally{f6Build256=build;recordEntry191=record;f8Building=false;}
+ activeLevel=8;v14TestState.phase='floor8';navigationBounds={minX:-16,maxX:230,minZ:-20,maxZ:88};f3Nav141=null;currentObjective=()=> 'PRIMARY // '+f8Objective294();updateMissionFlow=()=>{};maybeBoss=()=>{};failureRestartBtnEl.textContent='RETRY CHECKPOINT';restoreCampaignCards();recordEntry191();updatePresentationHud();drawMap();document.getElementById('f8Map294')?.style.setProperty('display','none');f8Hook295('arrival');
+}
+function f8Objective294(){if(f8.departing)return 'SERVICE LIFT / DESCENT TOWARD THE CO DOMAIN';if(f8.arenaEntered&&!f8.devReleased)return 'FINAL INSPECTION / REACH THE DEVELOPMENT RELEASE ON THE PLATFORM';if(f8.devReleased)return 'SERVICE LIFT / BOARD TO FINISH THE ARCHITECTURE REVIEW';return 'LOCKDOWN / '+F8_REVIEW295[Math.min(f8.reviewStep+1,F8_REVIEW295.length-1)][0].toUpperCase();}
+function f8Target294(){return f8.arenaEntered&&!f8.devReleased?[192,44.05]:f8.devReleased?[225,60.05]:F8_REVIEW295[Math.min(f8.reviewStep+1,F8_REVIEW295.length-1)][1];}
+function f8Say294(text,time=6){f8.caption=text;f8.captionTime=time;tone(320,.12,'triangle',.025,50);}
+function f8Use294(p){
+ if(f6.lift.mode!=='idle'||f8.departing)return;
+ if(p.id==='f8_developmentRelease'){
+  if(!f8.arenaEntered)return;f8.devReleased=true;p.used=true;f6.gates.arenaExit.target=1;f8Say294('DEVELOPMENT RELEASE / Exit unlocked for layout review. No boss victory or campaign completion is recorded.');sEnvSwitch();return;
+ }
+ if(p.id==='f8_exit'){
+  if(!f8.devReleased){f8Say294('The arena development release controls this lift.');return;}
+  if(player.x<220.5||player.z<57.5||player.z>62.5){f8Say294('Board the service lift before operating departure.');return;}
+  f8.departing=true;f8.phase='departing';f8.exitTime=0;for(const k in keys)keys[k]=false;cancelC8Burst();f8Hook295('exit');sEnvSwitch();return;
+ }
+ f8Say294(p.id==='f8_arrival'?'Arrival lift / outgoing movement remains held. Follow the route to Movement Control.':'CONTAINMENT CONTROL / All six shutters are in standby for this architectural review.',5);
+}
+function f8Capture294(){if(activeLevel!==8||hp<=0||f6.lift.mode!=='idle')return;checkpoint8294={entry:JSON.parse(JSON.stringify(f8Entry)),developer:f8.developer,inventory:JSON.parse(JSON.stringify(b1Inventory())),player:{x:player.x,z:player.z,y:player.y,yaw:player.yaw,pitch:player.pitch},flags:JSON.parse(JSON.stringify(Object.fromEntries(['phase','clock','remaining','wave','intake','reviewStep','arenaEntered','devReleased','checkpointTag','hooks'].map(k=>[k,f8[k]])))),actors:enemies.map(e=>({alive:e.alive,hp:e.hp,x:e.x,y:e.y,z:e.z,aware:e.aware})),pickups:JSON.parse(JSON.stringify(gameplayPickups)),cards:ndi20s.map(c=>c.taken),secrets:secrets.map(s=>({id:s.id,found:s.found})),gates:Object.fromEntries(Object.entries(f6.gates).map(([k,d])=>[k,{open:d.open,target:d.target,scriptLocked:d.scriptLocked}])),panels:secretDoors.map(d=>({secretId:d.secretId,open:d.open,target:d.target,revealed:d.revealed})),used:Object.fromEntries(Object.entries(f6.controls).map(([k,p])=>[k,!!p.used])),score,kills};}
+function f8Retry294(){const cp=checkpoint8294;if(!cp)return startLevel8(f8Entry,f8.developer);startLevel8(cp.entry,cp.developer);f6.lift.mode='idle';for(const o of f6.lift.doors)o.z=f6.lift.originZ+o.arrivalSide*f6.lift.opened;Object.assign(f8,JSON.parse(JSON.stringify(cp.flags)));applyB1Inventory(cp.inventory,true);Object.assign(player,cp.player);for(let i=0;i<cp.actors.length;i++){Object.assign(enemies[i],cp.actors[i]);if(!enemies[i].alive){enemies[i].state='dead';enemies[i].deathTime=performance.now()-4000;}}
+ gameplayPickups.splice(0,gameplayPickups.length,...JSON.parse(JSON.stringify(cp.pickups)));for(let i=0;i<ndi20s.length;i++)ndi20s[i].taken=cp.cards[i]||(!cp.developer&&campaign.levels.floor8?.ndi20Ids?.includes(ndi20s[i].id));for(const s of cp.secrets){const a=secretById(s.id);if(a)a.found=s.found;}for(const [k,d]of Object.entries(cp.gates))Object.assign(f6.gates[k],d);for(const s of cp.panels){const d=secretDoors.find(d=>d.secretId===s.secretId);if(d)Object.assign(d,s);}for(const [k,used]of Object.entries(cp.used))f6.controls[k].used=used;score=cp.score;kills=cp.kills;ndiFound=ndi20s.filter(c=>c.taken).length;secretsFound=secrets.filter(s=>s.found).length;enemyProjectiles.length=playerProjectiles.length=particles.length=0;checkpoint8294=cp;missionDone=uiPaused=false;b1Fade(0);failureScreen.style.display='none';f8Say294('CHECKPOINT RESTORED / Section supplies and shutter state restored.');updatePresentationHud();drawMap();}
+function f8Fail294(reason){if(missionDone)return;f8.failReason=reason;missionDone=true;for(const k in keys)keys[k]=false;showFailure();}
+const failureTitle8294=failureScreen.querySelector('h2').textContent,failureText8294=failureScreen.querySelector('p').textContent;
+const failureBefore8294=showFailure;showFailure=()=>{failureBefore8294();if(activeLevel!==8){if(['SHUTTER WINDOW MISSED','LOCKDOWN / OPERATIVE DOWN'].includes(failureScreen.querySelector('h2').textContent)){failureScreen.querySelector('h2').textContent=failureTitle8294;failureScreen.querySelector('p').textContent=failureText8294;}return;}f8Hud294();failureScreen.querySelector('h2').textContent=f8?.failReason?'SHUTTER WINDOW MISSED':'LOCKDOWN / OPERATIVE DOWN';failureScreen.querySelector('p').textContent=(f8?.failReason||'You were neutralized during the lockdown.')+' Retry returns to the start of this section with checkpoint supplies.';failureRestartBtnEl.textContent='RETRY CHECKPOINT';};
+function f8Finish294(){
+ if(missionDone)return;missionDone=true;f8Hud294();uiPaused=true;document.exitPointerLock?.();b1Fade(0);
+ const el=document.getElementById('complete');el.querySelector('.debriefKicker').textContent='FLOOR 8 / STAGE 1';el.querySelector('h1').textContent='ARCHITECTURE REVIEW COMPLETE';el.querySelector('.debriefMission').textContent='DISCIPLINARY COMPLEX / CONTAINMENT / FINAL INSPECTION / EXTRACTION';
+ document.getElementById('summary').innerHTML='<div class="debriefStatus"><b>DEVELOPMENT ROUTE COMPLETE</b><p>The intended route reaches the Sergeant Major arena and the descent toward the CO domain. Lockdown sequencing and the boss encounter are still to be developed.</p></div><div class="debriefStats"><div class="debriefStat"><span>LOST IDs</span><strong>'+ndiFound+'/10</strong></div><div class="debriefStat"><span>SECRETS</span><strong>'+secretsFound+'/2</strong></div></div><div class="debriefQuip">Development exit / no Sergeant Major defeat or Floor 8 campaign completion recorded.</div>';
+ for(const b of el.querySelectorAll('.completeActions button'))b.style.display='none';for(const [id,text,fn]of [['replayF8_294','REVIEW FLOOR 8 AGAIN',()=>startLevel8(f8Entry,f8.developer)],['menuF8_294','RETURN TO OPS',()=>location.reload()]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';el.querySelector('.completeActions').append(b);}b.textContent=text;b.onclick=fn;b.style.display='';}el.style.display='flex';
+}
+function f8Light294(){const N=256,bounds=[-18,-22,250,112],px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=bounds[0]+(i+.5)*bounds[2]/N,z=bounds[1]+(j+.5)*bounds[3]/N,room=f8Room294(x,z);let c=room?[.30,.32,.31]:[.05,.06,.07];for(const l of f6.lamps){const d=((x-l.x)**2+(z-l.z)**2)/100;if(d<1)for(let k=0;k<3;k++)c[k]+=.56*(1-d)**2*l.o.tint[k];}const scale=Math.min(1,.94/Math.max(...c)),k=(j*N+i)*4;px.set([...c.map(v=>Math.round(v*scale*255)),255],k);}if(fp115LightTexture)gl.deleteTexture(fp115LightTexture);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,px);for(const [k,v]of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,v);f6.lightTextures257=[t];fp115LightTexture=t;fp115Stats={floor:8,bounds,fixtures:f6.lamps.length};}
+function f8Hud294(){let el=document.getElementById('f8Status294');if(activeLevel!==8||!f8||missionDone){if(el)el.style.display='none';return;}if(!el){el=document.createElement('div');el.id='f8Status294';el.innerHTML='<b></b><span></span><div><i></i></div>';document.getElementById('gameHud').append(el);}el.style.display='block';el.classList.remove('urgent');el.querySelector('b').textContent='LOCKDOWN / ARCHITECTURE REVIEW';el.querySelector('span').textContent=f8.captionTime>0?f8.caption:f8Room294(player.x,player.z)?.[0]||'Follow the amber route';el.lastElementChild.style.display='none';}
+function f8Map294(ctx,W,H,full=false){
+ const b=full?[-16,-20,248,110]:[player.x-24,player.z-17,48,34],s=Math.min((W-24)/b[2],(H-(full?110:30))/b[3]),ox=(W-b[2]*s)/2-b[0]*s,oy=(full?55:20)-b[1]*s,X=x=>ox+x*s,Z=z=>oy+z*s;
+ ctx.fillStyle='#111e25';ctx.fillRect(0,0,W,H);const rooms=[...F8_ROOMS294].sort((a,b)=>(b[7]==='void')-(a[7]==='void'));
+ for(const r of rooms){if(r[6]&&!secretById(r[6])?.found)continue;ctx.fillStyle=r[7]==='void'?'#202d32':r[7]?.startsWith('catwalk')?'#7b714b':['Emergency Relay','Recovery'].includes(r[0])?'#3f6c61':'#425963';ctx.fillRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);ctx.strokeStyle=r[7]==='void'?'#4b5b5b':'#91a6a3';ctx.lineWidth=1;ctx.strokeRect(X(r[1]),Z(r[2]),(r[3]-r[1])*s,(r[4]-r[2])*s);}
+ for(const d of Object.values(f6.gates)){ctx.strokeStyle=d.open>.78?'#84c8a7':'#cfaf65';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(d.x-(d.rot?0:d.openingWidth/2)),Z(d.z-(d.rot?d.openingWidth/2:0)));ctx.lineTo(X(d.x+(d.rot?0:d.openingWidth/2)),Z(d.z+(d.rot?d.openingWidth/2:0)));ctx.stroke();}
+ if(full){ctx.fillStyle='#d3d9bc';ctx.font='10px monospace';ctx.textAlign='center';for(const [name,x,z]of [['Intake',18,0],['Holding',47,0],['Barracks',20,19],['Assembly',75,0],['Control',99,0],['Observation',101,14],['01 / Corridor',119,0],['02 / Hydraulics',140,0],['Ascent',148,22],['03 / Catwalk +4m',132,33],['Descent',108,33],['Relay',96,29],['04 / Final line',96,53],['05 / Final line',116,60],['Failure',135,60],['Recovery',150,60],['SM Office',150,74],['Approach',164,60],['THE FINAL INSPECTION',191,62],['Platform',192,45],['Extraction',220,60]])ctx.fillText(name,X(x),Z(z));}
+ const t=f8Target294();ctx.fillStyle='#ffe199';ctx.fillRect(Math.max(8,Math.min(W-8,X(t[0])))-3,Math.max(20,Math.min(H-10,Z(t[1])))-3,6,6);ctx.save();ctx.translate(X(player.x),Z(player.z));ctx.rotate(player.yaw);ctx.fillStyle='#b2eeec';ctx.beginPath();ctx.moveTo(0,-6);ctx.lineTo(-4,4);ctx.lineTo(4,4);ctx.fill();ctx.restore();ctx.textAlign='left';ctx.fillStyle='#e0d2ab';ctx.font=full?'bold 18px monospace':'bold 9px monospace';ctx.fillText('FLOOR 8 / LOCKDOWN',12,full?28:12);if(full){ctx.font='13px monospace';ctx.fillText(f8Objective294(),15,H-43);ctx.fillText('M / ESC: CLOSE · STAGE 1 / SHUTTERS IN STANDBY · GOLD: ROUTE · GREEN: OPEN',15,H-17);}
+}
+
+function f8FullMap294(){let el=document.getElementById('f8Map294');if(!el){el=document.createElement('div');el.id='f8Map294';el.style.cssText='display:none;position:fixed;inset:0;z-index:32;background:#000d;align-items:center;justify-content:center';const c=document.createElement('canvas');c.width=1400;c.height=700;c.style.cssText='max-width:96vw;max-height:94vh;border:2px solid #a18d55';el.append(c);document.body.append(el);}el.style.display=f8.map?'flex':'none';if(f8.map)f8Map294(el.firstChild.getContext('2d'),1400,700,true);}
+const groundBefore8294=groundHeight;groundHeight=(x,z)=>activeLevel===8||f8Building?f8Floor295(x,z):groundBefore8294(x,z);
+const roomBefore8294=fp115Room;fp115Room=(x,z)=>{if(activeLevel!==8)return roomBefore8294(x,z);const r=f8Room294(x,z);return r?[r[0],r[1],r[2],r[3],r[4],'service',r[0]]:null;};
+const navBefore8294=findNavPath;findNavPath=(...args)=>{if(activeLevel!==8)return navBefore8294(...args);const saved=f3;try{f3=f6;return f3FindNav141(...args);}finally{f3=saved;}};
+const walkBefore8294=navWalkable;navWalkable=(x,z,...args)=>activeLevel===8&&(!f8Room294(x,z)||f8Room294(x,z)[7]==='void')?false:walkBefore8294(x,z,...args);
+const gridBefore8294=f3NavGrid141;f3NavGrid141=()=>{const g=gridBefore8294();if(activeLevel===8&&!g.f8Bounded294){for(let j=0;j<g.h;j++)for(let i=0;i<g.w;i++){const x=(i+g.minI)*NAV_STEP,z=(j+g.minJ)*NAV_STEP;if(!f8Room294(x,z)||f8Room294(x,z)[7]==='void')g.staticMask[j*g.w+i]=1;}g.f8Bounded294=true;}return g;};
+const doorBefore8294=doorBox;doorBox=d=>{if(activeLevel!==8||!d.f8Gate)return doorBefore8294(d);const h=d.sy*(1-Math.max(0,Math.min(1,d.open)));return {...d,rot:0,y:d.y+d.sy/2-h/2,sy:Math.max(.001,h),t:f8Art294().door,tint:[.90,.94,.88,1],solid:d.open<.78,fpInvisiblePortal:d.open>.995};};
+const prepBefore8294=fp115Prepare;fp115Prepare=()=>{if(activeLevel!==8)return prepBefore8294();if(f6.prepared)return;f6.prepared=true;f8Light294();};
+const navigateBefore8294=enemyNavigate;enemyNavigate=(e,x,z,dt)=>{return navigateBefore8294(e,x,z,dt);};
+const skyBefore8294=renderDetachmentSky;renderDetachmentSky=vp=>{if(activeLevel!==8)skyBefore8294(vp);};const fogBefore8294=updateFog;updateFog=()=>{if(activeLevel!==8)fogBefore8294();};
+const nearBefore8294=nearUseInteractable;nearUseInteractable=()=>{if(activeLevel!==8)return nearBefore8294();if(f6.lift.mode!=='idle'||f8.departing)return null;let best=null,dist=1.7;for(const p of new Set([...worldInteractables,...Object.values(f6.controls)])){if(p.type!=='f8control'||p.broken||Math.abs(p.y-player.y)>2.1)continue;const d=Math.hypot(player.x-p.x,player.z-p.z);if(d<dist&&lineClear3D(player.x,player.y,player.z,p.x,p.y,p.z)){best=p;dist=d;}}return best;};
+const useBefore8294=useWorldInteractable;useWorldInteractable=p=>activeLevel===8&&p.type==='f8control'?(f8Use294(p),true):useBefore8294(p);
+const targetBefore8294=terminalTarget250;terminalTarget250=()=>activeLevel===8?f8Target294():targetBefore8294();
+const termBefore8294=terminalState250;terminalState250=(p,selected)=>activeLevel===8&&p.type==='f8control'?(p.used?'COMPLETE':selected?'AWAITING INPUT':'STANDBY'):termBefore8294(p,selected);
+const mapBefore8294=drawMap;drawMap=()=>{if(f8Building)return;if(activeLevel===8)return f8Map294(mapCtx,300,190);const el=document.getElementById('f8Map294');if(el)el.style.display='none';return mapBefore8294();};
+const hudBefore8294=updatePresentationHud;updatePresentationHud=()=>{if(f8Building)return;hudBefore8294();f8Hud294();if(activeLevel!==8)return;objEl.textContent=currentObjective();document.getElementById('bossHud').style.display='none';document.querySelector('#mapWrap .legend').textContent='GOLD: OBJECTIVE · M: FLOOR PLAN';keysEl.textContent='REVIEW / STAGE 1';const p=nearUseInteractable(),sd=nearSecretDoor(),d=nearDoor();hintEl.textContent=p?'E — '+p.label:sd?'E — '+(sd.revealed?'OPEN / CLOSE SERVICE PANEL':'INSPECT SERVICE PANEL'):d?(d.scriptLocked?'REMOTE CONTROL — '+d.label:'E — '+(d.target?'CLOSE ':'OPEN ')+d.label):'LMB FIRE · R RELOAD · SHIFT SPRINT · M MAP';};
+const updateBefore8294=update;update=dt=>{
+ if(f8Building)return;if(activeLevel!==8)return updateBefore8294(dt);if(!f8||uiPaused||missionDone||f8.map)return;dt=Math.min(.05,dt);
+ if(f6.lift.mode==='arriving'){const a=f6.lift;a.time+=dt;const u=Math.max(0,Math.min(1,a.time-1.3)),v=u*u*(3-2*u);for(const o of a.doors)o.z=a.originZ+o.arrivalSide*(a.closed+(a.opened-a.closed)*v);player.y=1.62;if(a.time>=2.3){a.mode='idle';f8.phase='review';f8Capture294();}updatePresentationHud();drawMap();return;}
+ if(f8.departing){f8.exitTime+=dt;for(const p of f8.exitDoors||[])p.o.z=60+p.side*(1.4+(4.1-1.4)*Math.max(0,1-f8.exitTime/.8));b1Fade(Math.max(0,Math.min(1,(f8.exitTime-.8)/.8)));if(f8.exitTime>=3.2)f8Finish294();return;}
+ updateBefore8294(dt);if(missionDone||hp<=0)return;f8.clock+=dt;f8.captionTime=Math.max(0,f8.captionTime-dt);
+ const room=f8Room294(player.x,player.z)?.[0],index=F8_REVIEW295.findIndex(r=>r[0]===room);if(index>f8.reviewStep)f8.reviewStep=index;
+ for(const [name,tag,hook]of [['Containment Control','Before containment','control'],['Emergency Relay','Emergency relay','relay'],['Recovery','Recovery','failure'],['Final approach','Before Final Inspection',null]]){
+  if(room===name&&!f8.hooks.includes('checkpoint_'+tag)){f8.hooks.push('checkpoint_'+tag);f8.checkpointTag=tag;if(hook)f8Hook295(hook);f8Say294(tag.toUpperCase()+' / Checkpoint saved. Containment remains in standby for layout review.',4);f8Capture294();}
+ }
+ if(!f8.arenaEntered&&(room==='The Final Inspection'||room==='Arena cross axis')&&player.x>174.5){f8.arenaEntered=true;f8Hook295('arena');f8Say294('FINAL INSPECTION / Arena entry registered. The development release is on the raised inspection platform.',7);}
+ updatePresentationHud();drawMap();
+};
+
+window.addEventListener('keydown',e=>{if(activeLevel!==8||!f8||uiPaused||missionDone)return;if(e.code==='KeyM'||f8.map&&e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;f8.map=!f8.map;for(const k in keys)keys[k]=false;cancelC8Burst();f8FullMap294();}else if(f8.map){e.preventDefault();e.stopImmediatePropagation();}},true);
+window.addEventListener('mousedown',e=>{if(activeLevel===8&&(f8?.map||f8?.departing||f6?.lift.mode!=='idle')){e.preventDefault();e.stopImmediatePropagation();}},true);
+const retryBefore8294=failureRestartBtnEl.onclick;failureRestartBtnEl.onclick=()=>activeLevel===8?f8Retry294():retryBefore8294();const restartBefore8294=restartCurrentMission;restartCurrentMission=()=>activeLevel===8?startLevel8(f8Entry,f8.developer):restartBefore8294();restartBtnEl.onclick=restartCurrentMission;
+const completeBefore8294=completeCampaignLevel;completeCampaignLevel=()=>{completeBefore8294();if(v14GreyboxActive&&!detachmentDeveloperLoadout&&activeLevel>=7){campaign.resumeFloor=8;writeCampaign();}};
+const finishBefore8294=f7Finish276;f7Finish276=()=>{finishBefore8294();if(activeLevel!==7)return;const el=document.getElementById('complete');el.querySelector('.debriefQuip').textContent='Floor 8 / Lockdown architecture review is available. Your equipment and remaining health carry forward.';let b=document.getElementById('continueF8_294');if(!b){b=document.createElement('button');b.id='continueF8_294';b.className='retroButton primary';el.querySelector('.completeActions').append(b);}const entry=JSON.parse(JSON.stringify(b1Inventory())),dev=f7.developer;b.textContent='CONTINUE TO FLOOR 8';b.style.display='';b.onclick=()=>startLevel8(entry,dev);};
+FLOOR_NAMES191.push('Lockdown');floors209.push(8);
+const inferredBefore8294=inferredFloor191;inferredFloor191=()=>campaign.levels.floor7?.completed||campaign.levels.floor8?.ndi20Ids?.length||campaign.levels.floor8?.completed?8:inferredBefore8294();
+const campaignBefore8294=startCampaignFloor191;startCampaignFloor191=n=>n===8?(document.getElementById('devLoadoutToggle').checked=false,startLevel8(campaignEntryLoadout(8),false)):campaignBefore8294(n);
+const refreshBefore8294=refreshMenu191;refreshMenu191=()=>{refreshBefore8294();const b=document.getElementById('playFloor8_294');if(b)b.disabled=!campaign.levels.floor7?.completed;const n=floors209.reduce((n,i)=>n+(campaign.levels['floor'+i]?.ndi20Ids.length||0),0);document.getElementById('lostIdsBtn191').textContent='LOST IDs · '+n+' / 80';document.getElementById('campaignProgress').textContent='RECOVERED IDs '+n+' / 80 · FLOORS '+floors209.filter(i=>campaign.levels['floor'+i]?.completed).length+' / 8';document.getElementById('collectionCount191').textContent=n+' / 80 RECOVERED · EIGHT DEPLOYED FLOORS';const next=campaign.resumeFloor===7&&campaign.levels.floor7?.completed?8:campaign.resumeFloor||inferredFloor191(),c=document.getElementById('continueBtn191');c.textContent='CONTINUE · FLOOR '+next;c.onclick=()=>startCampaignFloor191(next);document.getElementById('continueHint191').textContent=FLOOR_NAMES191[next-1]+' · resume from floor entrance';};
+const menusBefore8294=configureLevelMenus;configureLevelMenus=()=>{menusBefore8294();for(const [id,parent,text,fn]of [['previewF8_294','previewF7_276','FLOOR 8 · LOCKDOWN / STAGE 1 LAYOUT',()=>startLevel8(campaignEntryLoadout(8),true)],['playFloor8_294','playFloor7_276','PLAY FLOOR 8',()=>startCampaignFloor191(8)]]){let b=document.getElementById(id);if(!b){b=document.createElement('button');b.id=id;b.className='retroButton';document.getElementById(parent).after(b);}b.textContent=text;b.onclick=fn;}if(!document.querySelector('[data-file-floor191="8"]')){const b=document.querySelector('[data-file-floor191="7"]').cloneNode(false);b.dataset.fileFloor191='8';b.textContent='08 / LOCKDOWN';b.onclick=()=>{fileFloor191=8;selectedFile191=null;paintFiles191();};document.querySelector('[data-file-floor191="7"]').after(b);}};configureLevelMenus();refreshMenu191();
 
 })();
 
