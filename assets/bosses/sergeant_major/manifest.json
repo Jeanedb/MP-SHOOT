@@ -1,0 +1,1711 @@
+{
+  "name": "MP SHOOT - Sergeant Major Boss Sprites",
+  "version": "1.0-cleanup-candidate",
+  "pixel_art": true,
+  "transparent": true,
+  "directions": [
+    {
+      "name": "front",
+      "degrees": 0,
+      "index": 0
+    },
+    {
+      "name": "front_right",
+      "degrees": 45,
+      "index": 1
+    },
+    {
+      "name": "right",
+      "degrees": 90,
+      "index": 2
+    },
+    {
+      "name": "back_right",
+      "degrees": 135,
+      "index": 3
+    },
+    {
+      "name": "back",
+      "degrees": 180,
+      "index": 4
+    },
+    {
+      "name": "back_left",
+      "degrees": 225,
+      "index": 5
+    },
+    {
+      "name": "left",
+      "degrees": 270,
+      "index": 6
+    },
+    {
+      "name": "front_left",
+      "degrees": 315,
+      "index": 7
+    }
+  ],
+  "frame_size": {
+    "width": 320,
+    "height": 480
+  },
+  "row_layout": {
+    "columns": 8,
+    "rows": 16
+  },
+  "recommended_anchor": {
+    "x": 160,
+    "y": 468
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "source_file": "MP_SHOOT_Sgt_Major_Idle_8_Directions_v2.png",
+      "row_file": "rows/00_idle.png",
+      "comment": "Phase 1 default pose",
+      "extraction": "alpha",
+      "source_row_size": [
+        2176,
+        392
+      ],
+      "median_extracted_bbox_height": 369.0,
+      "row_scale": 0.935,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/idle/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/idle/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/idle/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/idle/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/idle/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/idle/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/idle/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/idle/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 0,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "walk_a": {
+      "row": 1,
+      "source_file": "a_transparent_background_sprite_sheet_a_wide_imag.png",
+      "row_file": "rows/01_walk_a.png",
+      "comment": "Newly recreated candidate: check legs versus walk_b",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 441.0,
+      "row_scale": 0.816,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/walk_a/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/walk_a/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/walk_a/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/walk_a/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/walk_a/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/walk_a/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/walk_a/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/walk_a/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 480,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "walk_b": {
+      "row": 2,
+      "source_file": "a_clean_transparent_background_sprite_sheet_a_pix.png",
+      "row_file": "rows/02_walk_b.png",
+      "comment": "Opposite marching stride",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 478.0,
+      "row_scale": 0.753,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/walk_b/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/walk_b/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/walk_b/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/walk_b/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/walk_b/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/walk_b/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/walk_b/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/walk_b/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 960,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "pain": {
+      "row": 3,
+      "source_file": "a_detailed_pixel_art_sprite_sheet_style_image_i.png",
+      "row_file": "rows/03_pain.png",
+      "comment": "Background extracted from original noisy impact art",
+      "extraction": "grab",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 459.5,
+      "row_scale": 0.762,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/pain/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/pain/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/pain/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/pain/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/pain/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/pain/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/pain/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/pain/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 1440,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "death_1": {
+      "row": 4,
+      "source_file": "a_clean_sprite_sheet_style_image_on_a_transparent.png",
+      "row_file": "rows/04_death_1.png",
+      "comment": "Stagger and loss of balance",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 415.0,
+      "row_scale": 0.831,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/death_1/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/death_1/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/death_1/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/death_1/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/death_1/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/death_1/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/death_1/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/death_1/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 1920,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "death_2": {
+      "row": 5,
+      "source_file": "a_wide_clean_pixel_art_sprite_sheet_style_ima.png",
+      "row_file": "rows/05_death_2.png",
+      "comment": "Partial collapse: review similarity to death_1",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 385.0,
+      "row_scale": 0.844,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/death_2/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/death_2/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/death_2/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/death_2/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/death_2/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/death_2/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/death_2/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/death_2/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 2400,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "death_3": {
+      "row": 6,
+      "source_file": "a_clean_high_resolution_pixel_art_sprite_sheet_on.png",
+      "row_file": "rows/06_death_3.png",
+      "comment": "Final collapsed pose with detached pace stick",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 251.5,
+      "row_scale": 0.895,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/death_3/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/death_3/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/death_3/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/death_3/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/death_3/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/death_3/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/death_3/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/death_3/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 2880,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "pace_a": {
+      "row": 7,
+      "source_file": "a_clean_high_detail_pixel_art_sprite_sheet_on_a_t.png",
+      "row_file": "rows/07_pace_a.png",
+      "comment": "Pace stick overhead wind-up",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 514.5,
+      "row_scale": 0.719,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/pace_a/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/pace_a/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/pace_a/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/pace_a/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/pace_a/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/pace_a/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/pace_a/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/pace_a/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 3360,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "pace_b": {
+      "row": 8,
+      "source_file": "a_high_detail_pixel_art_sprite_sheet_on_a_clean_wh.png",
+      "row_file": "rows/08_pace_b.png",
+      "comment": "Pace stick downward impact",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 381.0,
+      "row_scale": 0.919,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/pace_b/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/pace_b/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/pace_b/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/pace_b/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/pace_b/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/pace_b/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/pace_b/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/pace_b/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 3840,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "stomp_a": {
+      "row": 9,
+      "source_file": "a_highly_detailed_pixel_art_sprite_sheet_on_a_cle.png",
+      "row_file": "rows/09_stomp_a.png",
+      "comment": "Raised boot telegraph",
+      "extraction": "white",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 441.5,
+      "row_scale": 0.815,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/stomp_a/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/stomp_a/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/stomp_a/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/stomp_a/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/stomp_a/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/stomp_a/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/stomp_a/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/stomp_a/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 4320,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "stomp_b": {
+      "row": 10,
+      "source_file": "a_high_detail_pixel_art_sprite_sheet_style_image.png",
+      "row_file": "rows/10_stomp_b.png",
+      "comment": "Boot impact pose with ground effects",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 414.5,
+      "row_scale": 0.832,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/stomp_b/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/stomp_b/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/stomp_b/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/stomp_b/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/stomp_b/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/stomp_b/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/stomp_b/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/stomp_b/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 4800,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "lava": {
+      "row": 11,
+      "source_file": "eight_direction_lava_attack_sprite_sheet.png",
+      "row_file": "rows/11_lava.png",
+      "comment": "Molten projectile emission: background extracted",
+      "extraction": "grab",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 342.0,
+      "row_scale": 1.038,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/lava/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/lava/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/lava/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/lava/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/lava/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/lava/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/lava/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/lava/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 5280,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "tentacle_a": {
+      "row": 12,
+      "source_file": "a_wide_high_detail_pixel_art_game_sprite_sheet_on.png",
+      "row_file": "rows/12_tentacle_a.png",
+      "comment": "Phase 2 tentacle windup",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 436.0,
+      "row_scale": 0.883,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/tentacle_a/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/tentacle_a/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/tentacle_a/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/tentacle_a/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/tentacle_a/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/tentacle_a/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/tentacle_a/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/tentacle_a/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 5760,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "tentacle_b": {
+      "row": 13,
+      "source_file": "a_high_detail_pixel_art_sprite_sheet_on_a_transpar.png",
+      "row_file": "rows/13_tentacle_b.png",
+      "comment": "Phase 2 tentacle strike",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 374.5,
+      "row_scale": 1.028,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/tentacle_b/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/tentacle_b/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/tentacle_b/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/tentacle_b/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/tentacle_b/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/tentacle_b/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/tentacle_b/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/tentacle_b/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 6240,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "tentacle_recovery": {
+      "row": 14,
+      "source_file": "a_wide_high_detail_pixel_art_sprite_sheet_on_a_pu.png",
+      "row_file": "rows/14_tentacle_recovery.png",
+      "comment": "Tentacles retract toward back",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 364.0,
+      "row_scale": 1.03,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/tentacle_recovery/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/tentacle_recovery/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/tentacle_recovery/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/tentacle_recovery/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/tentacle_recovery/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/tentacle_recovery/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/tentacle_recovery/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/tentacle_recovery/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 6720,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    },
+    "phase2_idle": {
+      "row": 15,
+      "source_file": "a_detailed_sprite_sheet_game_artwork_a_wide_ho.png",
+      "row_file": "rows/15_phase2_idle.png",
+      "comment": "Tentacles remain extended; optional phase2 idle",
+      "extraction": "alpha",
+      "source_row_size": [
+        2172,
+        724
+      ],
+      "median_extracted_bbox_height": 408.5,
+      "row_scale": 0.93,
+      "frames": [
+        {
+          "direction": "front",
+          "degrees": 0,
+          "file": "frames/phase2_idle/00_front.png",
+          "atlas_rect": {
+            "x": 0,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_right",
+          "degrees": 45,
+          "file": "frames/phase2_idle/01_front_right.png",
+          "atlas_rect": {
+            "x": 320,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "right",
+          "degrees": 90,
+          "file": "frames/phase2_idle/02_right.png",
+          "atlas_rect": {
+            "x": 640,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_right",
+          "degrees": 135,
+          "file": "frames/phase2_idle/03_back_right.png",
+          "atlas_rect": {
+            "x": 960,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back",
+          "degrees": 180,
+          "file": "frames/phase2_idle/04_back.png",
+          "atlas_rect": {
+            "x": 1280,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "back_left",
+          "degrees": 225,
+          "file": "frames/phase2_idle/05_back_left.png",
+          "atlas_rect": {
+            "x": 1600,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "left",
+          "degrees": 270,
+          "file": "frames/phase2_idle/06_left.png",
+          "atlas_rect": {
+            "x": 1920,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        },
+        {
+          "direction": "front_left",
+          "degrees": 315,
+          "file": "frames/phase2_idle/07_front_left.png",
+          "atlas_rect": {
+            "x": 2240,
+            "y": 7200,
+            "w": 320,
+            "h": 480
+          }
+        }
+      ]
+    }
+  },
+  "important": "AUTO-EXTRACTED CONCEPT ART. REVIEW FRAME ROTATIONS, CROPPING, ALPHA EDGES, CONTACT WITH GROUND, AND ATTACK TIMING."
+}

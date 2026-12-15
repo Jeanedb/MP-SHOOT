@@ -1,0 +1,7 @@
+MP_SHOOT_V14_6B_300_SERGEANT_MAJOR.html 56383886 bytes
+PASS earlier engine/Floors 1–7 byte preserved except title/version metadata
+PASS authored map, enemies, IDs, environmental lava, checkpoint format, six-leaf lockdown and moving bridges preserved
+PASS exact supplied WebP embedded once; no shipped test hook or external asset dependency
+PASS generated JavaScript syntax
+PASS deterministic rebuild from retained V299 and supplied runtime files
+HTML 56383886 bytes SHA256 e225df9ab01d4504ca9973f378cda0dafd184b927ecbdb6792f3303c63657403

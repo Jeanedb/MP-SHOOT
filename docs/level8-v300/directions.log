@@ -1,0 +1,17 @@
+PASS native eight-direction row 0 idle
+PASS native eight-direction row 1 walk_a
+PASS native eight-direction row 2 walk_b
+PASS native eight-direction row 3 pain
+PASS native eight-direction row 4 death_1
+PASS native eight-direction row 5 death_2
+PASS native eight-direction row 6 death_3
+PASS native eight-direction row 7 pace_a
+PASS native eight-direction row 8 pace_b
+PASS native eight-direction row 9 stomp_a
+PASS native eight-direction row 10 stomp_b
+PASS native eight-direction row 11 lava
+PASS native eight-direction row 12 tentacle_a
+PASS native eight-direction row 13 tentacle_b
+PASS native eight-direction row 14 tentacle_recovery
+PASS native eight-direction row 15 phase2_idle
+PASS all 128 unmirrored native pose/direction renders, angle wraparound, constant grounded canvas and finite meshes

@@ -1,0 +1,11 @@
+CAPTURE 01-idle
+CAPTURE 02-march
+CAPTURE 03-pace-tell
+CAPTURE 04-pace-impact
+CAPTURE 05-stomp-wave
+CAPTURE 06-molten-pools
+CAPTURE 07-transformation
+CAPTURE 08-tentacle-tell
+CAPTURE 09-tentacle-strike
+CAPTURE 10-corpse
+PASS native arena/states/effects screenshot fixtures

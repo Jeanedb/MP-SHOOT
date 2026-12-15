@@ -1,0 +1,67 @@
+LOAD {
+  ready: true,
+  rows: 16,
+  cols: 8,
+  maxTexture: 8192,
+  boss: [ 192, 3.5, 47 ],
+  phase: {
+    phase: 1,
+    mode: 'intro',
+    timer: 1.8,
+    elapsed: 0,
+    attacks: 0,
+    reserves: 0,
+    nextReserve: 0,
+    marchTime: 0,
+    events: [ [Object] ],
+    phase2: false,
+    phaseChanges: 0,
+    painCooldown: 0,
+    meleeHits: 0,
+    deathStarted: false,
+    victory: false,
+    reserveQuarter: false
+  }
+}
+AI {
+  q: {
+    phase: 1,
+    mode: 'march',
+    timer: 0.11999999999999829,
+    elapsed: 1.2300000000000015,
+    attacks: 2,
+    reserves: 0,
+    nextReserve: 0,
+    marchTime: 3.930000000000002,
+    events: [
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object],
+      [Object], [Object]
+    ],
+    phase2: false,
+    phaseChanges: 0,
+    painCooldown: 0,
+    meleeHits: 0,
+    deathStarted: false,
+    victory: false,
+    reserveQuarter: false,
+    attack: 'lava',
+    doubleRemaining: 0,
+    lockedFacing: -2.5578585842610466,
+    targetX: 183,
+    targetZ: 61
+  },
+  pos: [ 188.7395406493135, 2.384055465223625, 52.959753487895 ],
+  hp: 100,
+  armor: 36,
+  fx: { waves: 1, waveHits: 1, waveJumps: 0, pools: 2, poolTicks: 0 },
+  jump: { height: 0, time: 0, active: false, held: false },
+  projectiles: 0
+}
+ERRORS [] []
+PASS initial native atlas, controller and arena render

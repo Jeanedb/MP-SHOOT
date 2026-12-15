@@ -1,0 +1,12 @@
+// One embedded WebP, decoded once into native per-frame textures. No 7680px GPU texture required.
+const sgtAtlas300={ready:false,failed:false,textures:[],diagnostic:false};
+function sgtDiagnostic300(reason){if(sgtAtlas300.diagnostic)return;sgtAtlas300.diagnostic=true;console.warn('[MP SHOOT] Sergeant Major atlas unavailable; using built-in fallback. '+reason);}
+function sgtLoad300(src=SGT_IMAGE300){const im=new Image();im.onload=()=>{try{if(im.naturalWidth!==2560||im.naturalHeight!==7680)throw Error('Unexpected atlas dimensions');const canvas=document.createElement('canvas');canvas.width=320;canvas.height=480;const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+ for(const rects of SGT_ATLAS300.rects){const row=[];for(const r of rects){ctx.clearRect(0,0,320,480);ctx.drawImage(im,...r,0,0,320,480);row.push(tex(canvas));}sgtAtlas300.textures.push(row);}sgtAtlas300.ready=true;
+ }catch(e){for(const row of sgtAtlas300.textures)for(const t of row)gl.deleteTexture(t);sgtAtlas300.textures.length=0;sgtAtlas300.failed=true;sgtDiagnostic300(e.message);}};im.onerror=()=>{sgtAtlas300.failed=true;sgtDiagnostic300('Image decoding failed');};im.src=src;}
+sgtLoad300();
+function sgtDirection300(e,cameraX=player.x,cameraZ=player.z){const bearing=Math.atan2(cameraX-e.x,-(cameraZ-e.z)),relative=Math.atan2(Math.sin(bearing-e.facing),Math.cos(bearing-e.facing));return (Math.round(relative/(Math.PI/4))+8)%8;}
+function sgtRow300(e){const q=e.sgt;if(!q)return e.alive?0:6;switch(q.mode){case 'death_1':return 4;case 'death_2':return 5;case 'death_3':return 6;case 'pace_windup':return 7;case 'pace_impact':return 8;case 'stomp_windup':return 9;case 'stomp_impact':return 10;case 'lava_emit':return 11;case 'tentacle_windup':return 12;case 'tentacle_strike':return 13;case 'tentacle_recovery':return 14;case 'transition':return q.timer>.55?12:15;case 'pain':return 3;case 'march':return 1+(Math.floor(q.marchTime/.25)&1);default:return q.phase===2?15:0;}}
+function sgtTexture300(e){return sgtAtlas300.ready?sgtAtlas300.textures[sgtRow300(e)][sgtDirection300(e)]:f8ChiefTexture296(e);}
+const sgtRenderBefore300=fp114RenderEnemy;fp114RenderEnemy=(e,w,h,vp)=>{if(activeLevel!==8||!e.sgtMajor296)return sgtRenderBefore300(e,w,h,vp);const scale=4.6/480;renderBill(e.x,groundHeight(e.x,e.z)+(SGT_ATLAS300.anchor.y-240)*scale,e.z,320*scale,480*scale,sgtTexture300(e),vp,e.pain>0?[1.15,1.06,1,1]:[1,1,1,1],.65);};
+const sgtTexBefore300=eTex;eTex=e=>activeLevel===8&&e.sgtMajor296?sgtTexture300(e):sgtTexBefore300(e);

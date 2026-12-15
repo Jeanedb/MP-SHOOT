@@ -1,0 +1,13 @@
+PASS vertical aiming hits the enlarged supplied boss at shoulder height
+PASS raised native drawbridge blocks hitscan before the larger boss hitbox
+PASS repeated emissions retain three reusable waves/pools and fixed mesh count
+PASS arena jump cannot cross permanent lethal map lava
+PASS fresh page/campaign Continue restores native pre-boss checkpoint and equipment
+PASS earlier Floor 1 startup/update/native render
+PASS earlier Floor 2 startup/update/native render
+PASS earlier Floor 3 startup/update/native render
+PASS earlier Floor 4 startup/update/native render
+PASS earlier Floor 5 startup/update/native render
+PASS earlier Floor 6 startup/update/native render
+PASS earlier Floor 7 startup/update/native render
+PASS unavailable atlas uses procedural fallback, keeps encounter running and emits one diagnostic
