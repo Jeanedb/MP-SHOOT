@@ -1,0 +1,191 @@
+DOORS [
+  { id: 'intake', open: 0, target: 0, h: 4.2, w: 7.2, blast: false },
+  {
+    id: 'courtWest',
+    open: 0,
+    target: 0,
+    h: 10,
+    w: 9.600000000000001,
+    blast: true
+  },
+  {
+    id: 'northIntake',
+    open: 0,
+    target: 0,
+    h: 4.2,
+    w: 6.4,
+    blast: false
+  },
+  { id: 'barracks', open: 0, target: 0, h: 4.2, w: 6.4, blast: false },
+  {
+    id: 'washrooms',
+    open: 0,
+    target: 0,
+    h: 3.4,
+    w: 4.800000000000001,
+    blast: false
+  },
+  {
+    id: 'archive',
+    open: 0,
+    target: 0,
+    h: 4,
+    w: 4.800000000000001,
+    blast: false
+  },
+  { id: 'washArchive', open: 0, target: 0, h: 3.4, w: 4, blast: false },
+  {
+    id: 'casualty',
+    open: 0,
+    target: 0,
+    h: 3.4,
+    w: 4.800000000000001,
+    blast: false
+  },
+  {
+    id: 'holding',
+    open: 0,
+    target: 0,
+    h: 4.2,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  {
+    id: 'registry',
+    open: 0,
+    target: 0,
+    h: 4.2,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  {
+    id: 'reading',
+    open: 0,
+    target: 0,
+    h: 4.2,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  {
+    id: 'cell-58_-30.5',
+    open: 0,
+    target: 0,
+    h: 3.2,
+    w: 2.72,
+    blast: false
+  },
+  {
+    id: 'cell-58_-19.5',
+    open: 0,
+    target: 0,
+    h: 3.2,
+    w: 2.72,
+    blast: false
+  },
+  {
+    id: 'cell-50_-19.5',
+    open: 0,
+    target: 0,
+    h: 3.2,
+    w: 2.72,
+    blast: false
+  },
+  { id: 'courtSouth', open: 0, target: 0, h: 10, w: 10.4, blast: true },
+  {
+    id: 'dispatch',
+    open: 0,
+    target: 0,
+    h: 10,
+    w: 9.600000000000001,
+    blast: true
+  },
+  { id: 'kit', open: 0, target: 0, h: 3.6, w: 6.4, blast: false },
+  {
+    id: 'property',
+    open: 0,
+    target: 0,
+    h: 3.4,
+    w: 4.800000000000001,
+    blast: false
+  },
+  {
+    id: 'kitReturn',
+    open: 0,
+    target: 0,
+    h: 3.6,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  {
+    id: 'maintenance',
+    open: 0,
+    target: 0,
+    h: 3.6,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  { id: 'workshop', open: 0, target: 0, h: 4, w: 6.4, blast: false },
+  {
+    id: 'workshopDeck',
+    open: 0,
+    target: 0,
+    h: 5,
+    w: 6.4,
+    blast: false
+  },
+  {
+    id: 'foundry',
+    open: 0,
+    target: 0,
+    h: 6,
+    w: 9.600000000000001,
+    blast: false
+  },
+  { id: 'plantReturn', open: 0, target: 0, h: 5, w: 6.4, blast: false },
+  { id: 'commandMain', open: 0, target: 0, h: 10, w: 8, blast: true },
+  {
+    id: 'commandNorth',
+    open: 0,
+    target: 0,
+    h: 10,
+    w: 6.4,
+    blast: true
+  },
+  { id: 'strategy', open: 0, target: 0, h: 5.4, w: 7.2, blast: false },
+  { id: 'security', open: 0, target: 0, h: 6, w: 7.2, blast: false },
+  {
+    id: 'strategySecurity',
+    open: 0,
+    target: 0,
+    h: 5.4,
+    w: 5.6000000000000005,
+    blast: false
+  },
+  { id: 'S1', open: 1, target: 1, h: 12, w: 7, blast: true },
+  { id: 'S2', open: 1, target: 1, h: 12, w: 7, blast: true },
+  { id: 'S3', open: 1, target: 1, h: 10, w: 5, blast: true },
+  { id: 'S4', open: 0, target: 0, h: 12, w: 9, blast: true },
+  { id: 'S5', open: 1, target: 1, h: 12, w: 7, blast: true },
+  { id: 'S6', open: 1, target: 1, h: 12, w: 7, blast: true },
+  { id: 'arenaEntry', open: 0, target: 0, h: 10, w: 7, blast: true },
+  { id: 'arenaExit', open: 0, target: 0, h: 10, w: 7, blast: true },
+  {
+    id: 'northReinforcement',
+    open: 0,
+    target: 0,
+    h: 3.5,
+    w: 3.5,
+    blast: false
+  },
+  {
+    id: 'southReinforcement',
+    open: 0,
+    target: 0,
+    h: 3.5,
+    w: 3.5,
+    blast: false
+  },
+  { id: 'rear296', open: 1, target: 1, h: 12, w: 5, blast: true }
+]
+PROFILE {"renderMs":83.4375,"drawCalls":587,"objects":3800,"meshes":77,"enemies":38,"verticesFinite":true}
+PASS final native geometry views and revised full-map render

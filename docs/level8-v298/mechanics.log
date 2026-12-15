@@ -1,0 +1,8 @@
+PASS moat has no legacy floor decal covering its openings
+PASS actual Level 7 crest leaves and default-closed ordinary steel doors
+PASS player and live enemy delay the lift safely
+PASS raised deck removed from floor/nav; exact hinged ray slab blocks shared shots/LOS; permanent north route remains
+PASS pause and full lift/hold/lower cycle restore traversable bridge
+PASS only one bridge lifts; next bridge alternates; victory lowers all decks
+PASS native walking fall and safe checkpoint retry: court
+PASS native walking fall and safe checkpoint retry: boss

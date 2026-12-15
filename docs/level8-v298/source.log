@@ -1,0 +1,10 @@
+51336543 bytes; 80 room/surface records
+{
+  "file": "MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html",
+  "bytes": 51336543,
+  "sha256": "bbee840fbd694fdb86ac411b9d5d3e1ab20e36dcd7d2010f2f7de6bfe7d66b85",
+  "earlier_source": "byte-identical after version/title and one Level 8 material-enable guard normalization",
+  "syntax": true,
+  "reproducible": true,
+  "shipping_test_hook": false
+}

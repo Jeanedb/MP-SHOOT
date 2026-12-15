@@ -1,0 +1,35 @@
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-46.70999999999992,"z":-7.347705508390854e-18,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":["intake"],"ammo":210,"kills":0,"x":-29.879999999999768,"z":-2.1201252190401505e-17,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":10.14951310846787,"z":-7.423408857746071,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.32980218277575,"z":23.733560307382625,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.216309658070557,"z":36.799999990914934,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-5.310783661469979,"z":37.357103852904416,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-5.6000000000000005,"z":52.41830554989251,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.303205990991277,"z":52.800000000000004,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.23070599099157,"z":52.800000000000004,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.6,"z":70.92118149671819,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":29.878581111259873,"z":69.84186967358539,"y":4.62,"t":0}
+PASS thermal-first central-bridge route; pressure alone leaves command sealed
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.32516278151521,"z":70.92940035800464,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.6,"z":53.16612711809802,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":63.19999932151884,"z":49.20749908255521,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":63.2,"z":24.33374908255537,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.631537435251644,"z":8.387953606101341,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":10.628188078088234,"z":-7.455654676638428,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-4.530507761997528,"z":-9.41958178451832,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-4.800000000000001,"z":-24.48532510271885,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-4.800000000000001,"z":-38.09782510271897,"y":1.700939704628848,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":2.023527391402378,"z":-43.972839791067095,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":27.72123365795575,"z":-55.71601515158075,"y":1.62,"t":0}
+PASS reverse objective order opens both command entrances
+PASS retry restores both wing objectives, finite supplies and actor count
+PASS real campaign save/reload resumes the safe checkpoint with both objectives
+PASS malformed checkpoint extension is discarded by the original campaign reader wrapper
+PASS intentional mission restart clears saved macro checkpoint
+PASS actual walking off new cistern exposure causes lethal fall and safe retry
+PASS intact cistern bridge rail physically retains the player
+PASS all ten relocated IDs have walkable positions and correct heights
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-39.60250000000004,"z":-59.2,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":150.39999597236528,"z":48.86382035779049,"y":1.62,"t":0}
+PASS both actual secret panel entrances and interiors
+PASS startup/render on all seven earlier floors

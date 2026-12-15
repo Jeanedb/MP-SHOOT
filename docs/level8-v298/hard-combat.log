@@ -1,0 +1,130 @@
+LIVE {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":5,"opens":[],"ammo":205,"kills":1,"x":-47.00905088052549,"z":-1.6888500490497226e-17,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":8,"opens":["intake"],"ammo":202,"kills":2,"x":-30.166316777300693,"z":-2.2047534878378568e-17,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":4,"opens":[],"ammo":198,"kills":2,"x":9.975545347703891,"z":-7.556790340368561,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":1,"opens":["northIntake"],"ammo":197,"kills":3,"x":-29.211792409450105,"z":-20.364629197847965,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":39.2,"minHp":100,"shots":12,"opens":["barracks"],"ammo":185,"kills":4,"x":-27.57560365798017,"z":-34.741589618747255,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":39.2,"minHp":100,"shots":1,"opens":[],"ammo":184,"kills":5,"x":-17.606075495486724,"z":-42.637492997614885,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":29.75,"minHp":100,"shots":20,"opens":[],"ammo":164,"kills":7,"x":3.419439449362463,"z":-43.12909037008497,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":15,"opens":[],"ammo":149,"kills":9,"x":27.60458650161843,"z":-55.60458649456755,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":16,"opens":[],"ammo":133,"kills":12,"x":44.416308102284745,"z":-44.391921464712794,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":47.999080295276926,"z":-39.03508150897405,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":48,"z":-25.422582048323093,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":22.2017405649368,"z":-24.83195165714431,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":-4.156297909466879,"z":-24.8,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":-4.4217288550247,"z":-10.00610931012085,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":133,"kills":12,"x":9.966394395192443,"z":-7.503387813507932,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":5,"opens":[],"ammo":128,"kills":13,"x":21.214990921935804,"z":23.629236505962304,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":13,"opens":[],"ammo":115,"kills":15,"x":20.98991854771382,"z":36.79999993741247,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":115,"kills":15,"x":-4.9880794891603815,"z":37.567628875578684,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":115,"kills":15,"x":-5.209888861354412,"z":50.75885382441779,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":4,"opens":["workshopDeck"],"ammo":111,"kills":16,"x":-21.856792657684736,"z":51.199999993331105,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":141,"kills":16,"x":-24.414526247384966,"z":57.972871129498344,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":141,"kills":16,"x":-6.055925430166948,"z":51.63828584890899,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":141,"kills":16,"x":-5.98871755507907,"z":63.56308744087873,"y":3.6458269930925153,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":13.550000000000002,"minHp":100,"shots":0,"opens":[],"ammo":141,"kills":16,"x":1.8048312797595083,"z":71.16592618263401,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":8.150000000000002,"minHp":100,"shots":19,"opens":[],"ammo":122,"kills":18,"x":29.024187876569744,"z":69.60833373001337,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":8.150000000000002,"minHp":100,"shots":1,"opens":[],"ammo":151,"kills":18,"x":53.138304599647874,"z":70.74286736878663,"y":4.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":8.150000000000002,"minHp":100,"shots":4,"opens":[],"ammo":147,"kills":19,"x":53.20948408713249,"z":53.24238149365297,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":8.150000000000002,"minHp":100,"shots":8,"opens":[],"ammo":139,"kills":20,"x":63.19999957368315,"z":49.064349568282594,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":8.150000000000002,"minHp":100,"shots":0,"opens":[],"ammo":139,"kills":20,"x":63.2,"z":25.42809956828249,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":83.15,"minHp":100,"shots":0,"opens":[],"ammo":169,"kills":20,"x":53.60079299448454,"z":8.634278060610715,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":83.15,"minHp":100,"shots":6,"opens":[],"ammo":163,"kills":20,"x":73.98468479328214,"z":0.4099587670208872,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":73.7,"minHp":100,"shots":0,"opens":[],"ammo":163,"kills":20,"x":69.20288428529561,"z":-22.062888215499086,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":13,"opens":[],"ammo":150,"kills":22,"x":88.25553605604142,"z":-20.00000100636701,"y":1.7866668763264604,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":1,"opens":[],"ammo":149,"kills":23,"x":88.39627247293569,"z":-31.51585510190082,"y":3.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":149,"kills":23,"x":70.20772919537771,"z":-31.16153552304538,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":149,"kills":23,"x":55.72999156513316,"z":-31.200000000000003,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":149,"kills":23,"x":59.61130317550028,"z":-48.36315019279703,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":149,"kills":23,"x":55.20406984554596,"z":-31.7401994810168,"y":1.62,"t":0}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":8,"opens":[],"ammo":171,"kills":24,"x":73.92202262894567,"z":-0.40183239795289727,"y":1.62,"t":0}
+PASS live exploration of both wings, gallery circuit, thermal loop and command before containment {
+  hp: 100,
+  armor: 62.900000000000006,
+  kills: 24,
+  visited: 36,
+  flags: {
+    warrant: true,
+    pressure: true,
+    visited: [
+      'Arrival elevator',
+      'Transfer vestibule',
+      'Personnel processing',
+      'Outer command arcade',
+      'West court landing',
+      'Adjudication Court',
+      'North intake passage',
+      'Inspection barracks',
+      'West court ramp',
+      'West gallery landing',
+      'West north gallery ramp',
+      'Corrective holding',
+      'North circulation',
+      'Movement registry',
+      'Warrant reading room',
+      'East north gallery ramp',
+      'East gallery landing',
+      'Court inspection gallery',
+      'West service aisle',
+      'South cloister',
+      'Thermal north deck',
+      'Thermal west deck',
+      'Thermal workshop',
+      'Thermal west ascent',
+      'Thermal south gallery',
+      'Thermal east ascent',
+      'Thermal east deck',
+      'Pump service return',
+      'Dispatch concourse',
+      'Command reception',
+      'East court ramp',
+      'Orders archive',
+      'North command link',
+      'Command strategy hall',
+      'Command dais ramp',
+      'Command observation dais'
+    ],
+    command: true
+  },
+  phase: 'explore',
+  ammo: 171
+}
+LIVE {"phase":"explore","hp":100,"armor":62.900000000000006,"minHp":100,"shots":13,"opens":["security"],"ammo":210,"kills":26,"x":103.38761750197465,"z":-1.1565113657001731e-17,"y":1.62,"t":0}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":26,"x":113.41136750197474,"z":-2.08263443962681e-17,"y":1.62,"t":0.4000000000000001}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":5,"opens":[],"ammo":205,"kills":26,"x":128.95657142643302,"z":-1.478716907657616e-17,"y":1.62,"t":3.8499999999999903}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":17,"opens":[],"ammo":188,"kills":28,"x":147.5438732398093,"z":10.397516643260166,"y":1.62,"t":9.500000000000068}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":6,"opens":[],"ammo":182,"kills":30,"x":147.93768246888652,"z":24.377557973635874,"y":4.2143894934089685,"t":12.775000000000114}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":147.99999999985656,"z":32.41834314841084,"y":5.62,"t":14.400000000000137}
+LIVE {"phase":"lockA","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":130.5017810756169,"z":32.800000000000004,"y":5.62,"t":17.95000000000005}
+LIVE {"phase":"relayTransit","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":110.70178107561671,"z":32.800000000000004,"y":4.295445268904177,"t":21.07499999999987}
+LIVE {"phase":"relay","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":96.59428107561658,"z":32.800000000000004,"y":1.62,"t":21.07499999999987}
+LIVE {"phase":"relay","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":91.62853281842322,"z":37.97146713748158,"y":1.62,"t":21.07499999999987}
+LIVE {"phase":"relay","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":99.398670828805,"z":37.85044945019113,"y":1.62,"t":21.07499999999987}
+LIVE {"phase":"lockB","hp":100,"armor":62.900000000000006,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":30,"x":96.40233960794474,"z":40.39811313127017,"y":1.62,"t":0.125}
+LIVE {"phase":"lockB","hp":100,"armor":57.50000000000001,"minHp":100,"shots":8,"opens":[],"ammo":174,"kills":31,"x":96.28340593306443,"z":52.46803087302359,"y":1.62,"t":4.324999999999994}
+LIVE {"phase":"lockB","hp":100,"armor":52.10000000000001,"minHp":100,"shots":14,"opens":[],"ammo":160,"kills":33,"x":116.36568207448114,"z":59.999999999884196,"y":1.62,"t":9.925000000000074}
+LIVE {"phase":"recovery","hp":100,"armor":52.10000000000001,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":134.4331820744813,"z":60,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"recovery","hp":100,"armor":52.10000000000001,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":145.44437564258922,"z":63.983155397451895,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"recovery","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":153.364239899102,"z":63.99999999998233,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"recovery","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":146.64716354387366,"z":61.02166587929713,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"recovery","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":149.43442461677014,"z":63.83442291059111,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"recovery","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":190,"kills":33,"x":163.55579493662742,"z":60.43833102279136,"y":1.62,"t":12.45000000000011}
+LIVE {"phase":"boss","hp":100,"armor":100,"minHp":100,"shots":3,"opens":[],"ammo":187,"kills":33,"x":177.7270273451643,"z":60.55762913225266,"y":1.62,"t":12.45000000000011,"bhp":93}
+LIVE {"phase":"boss","hp":100,"armor":100,"minHp":100,"shots":8,"opens":[],"ammo":179,"kills":33,"x":183.10004144925256,"z":56.0115804004475,"y":1.62,"t":12.45000000000011,"bhp":85}
+LIVE {"phase":"boss","hp":100,"armor":100,"minHp":100,"shots":12,"opens":[],"ammo":167,"kills":33,"x":192.2977978507555,"z":63.49780238597698,"y":1.62,"t":12.45000000000011,"bhp":73}
+LIVE {"phase":"boss","hp":100,"armor":100,"minHp":100,"shots":12,"opens":[],"ammo":155,"kills":33,"x":183.3006030082235,"z":67.91674659377959,"y":1.62,"t":12.45000000000011,"bhp":61}
+LIVE {"phase":"boss","hp":100,"armor":86.5,"minHp":100,"shots":8,"opens":[],"ammo":147,"kills":33,"x":193.45246172135782,"z":60.24515261541482,"y":1.62,"t":12.45000000000011,"bhp":53}
+LIVE {"phase":"boss","hp":100,"armor":86.5,"minHp":100,"shots":12,"opens":[],"ammo":135,"kills":33,"x":192.00271786275277,"z":53.07993534404171,"y":2.277014547590616,"t":12.45000000000011,"bhp":41}
+LIVE {"phase":"boss","hp":100,"armor":86.5,"minHp":100,"shots":12,"opens":[],"ammo":123,"kills":33,"x":192.00000000141165,"z":47.31676058148576,"y":3.42,"t":12.45000000000011,"bhp":29}
+LIVE {"phase":"boss","hp":100,"armor":54.1,"minHp":100,"shots":8,"opens":[],"ammo":115,"kills":33,"x":192,"z":60.697588852934324,"y":1.62,"t":12.45000000000011,"bhp":21}
+LIVE {"phase":"boss","hp":100,"armor":54.1,"minHp":100,"shots":11,"opens":[],"ammo":104,"kills":33,"x":183.32601182609625,"z":56.00065818051653,"y":1.62,"t":12.45000000000011,"bhp":10}
+LIVE {"phase":"victory","hp":100,"armor":17.65,"minHp":100,"shots":10,"opens":[],"ammo":94,"kills":34,"x":190.90532902543336,"z":63.16521679607922,"y":1.62,"t":12.45000000000011,"bhp":0}
+PASS normal-health full live route, six shutters and actual C8 boss victory {
+  hp: 100,
+  armor: 17.65,
+  kills: 34,
+  reserves: 4,
+  ammo: 94,
+  phase: 'victory'
+}
+LIVE {"phase":"victory","hp":100,"armor":17.65,"minHp":100,"shots":13,"opens":[],"ammo":81,"kills":36,"x":224.27501761059094,"z":60.00105833757518,"y":1.62,"t":12.45000000000011,"bhp":0}
+PASS actual service-lift completion and campaign save

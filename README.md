@@ -2,13 +2,15 @@
 
 A military police FPS.
 
-[Download the Level 8 redesign candidate — V297: The Disciplinary Complex](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/facility-redesign/MP_SHOOT_V14_6B_297_DISCIPLINARY_COMPLEX.html)
+[Download V298 — Ceremonial Inferno](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/ceremonial-inferno/MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html)
 
-This branch replaces the normal Level 8 map with a substantial interconnected facility: Adjudication Court, a real upper gallery, north personnel and south thermal wings in either order, optional rooms, return circuits and two command entrances. About three quarters of its walkable area precedes the involuntary lockdown, followed by recovery, the Sergeant Major and actual extraction. **It has not been merged into main.** [Stable main build — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
+This Level 8 review build brings back Level 7's monumental MP-crest bulkheads, plain steel room doors, enormous red/gold banners and cavern scale. It adds open court lava channels, an island boss arena with three visibly lifting bridges, and a denser thermal plant with heavier grating, pipe circuits, valves, gauges and steam. The branching facility and any-order objectives from V297 remain. **This review branch has not been merged into main.** [Stable main build — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
+
+[Changes, evidence and limits](V14_6B_298_REPORT.md) · [Screenshots and native map](docs/level8-v298/) · [Editable source/tests](tools/level8_v298/README.md) · [Journal](LEVEL8_V298_JOURNAL.md).
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Disciplinary Complex for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores saved V297 milestones, including completed wings. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
+Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Disciplinary Complex for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores V298 milestones, including completed wings. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
 
 The [correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) supersedes the earlier map-preservation objective. The [revised plan](LEVEL8_V297_REDESIGN_PLAN.md) and map were delivered before rebuilding. [Full V297 report and limits](V14_6B_297_REPORT.md) · [Native blueprint](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md).
 
@@ -22,11 +24,11 @@ The previous timed-shutter prototype remains available as [V294](MP_SHOOT_V14_6B
 
 | Version | Build |
 | --- | --- |
+| V298 | [Ceremonial Inferno — Level 8 atmosphere, doors and island arena](MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) |
 | V297 | [The Disciplinary Complex — Level 8 facility redesign](MP_SHOOT_V14_6B_297_DISCIPLINARY_COMPLEX.html) |
 | V296 | [Authority Relieved — Complete Level 8 candidate](MP_SHOOT_V14_6B_296_AUTHORITY_RELIEVED.html) |
 | V295 | [Lockdown Architecture — Level 8, Stage 1](MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html) |
 | V294 | [Lockdown First Playable — Level 8](MP_SHOOT_V14_6B_294_LOCKDOWN_FIRST_PLAYABLE.html) |
-| V293 | [Ramp Wall Correction — Level 7](MP_SHOOT_V14_6B_293_RAMP_WALL_CORRECTION.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 

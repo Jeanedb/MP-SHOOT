@@ -1,0 +1,88 @@
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-46.70999999999992,"z":-7.347705508390854e-18,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":["intake"],"ammo":210,"kills":0,"x":-29.879999999999768,"z":-2.1201252190401505e-17,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":10.14951310846787,"z":-7.423408857746071,"y":1.62,"t":0}
+PASS command sealed before both objectives
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":["northIntake"],"ammo":210,"kills":0,"x":-29.35724506225236,"z":-20.51107672056418,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":["barracks"],"ammo":210,"kills":0,"x":-27.436520823013513,"z":-34.92382735998574,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-17.874014627399095,"z":-42.921346081696214,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":2.1594107979070327,"z":-43.75941075061355,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":27.763668517406742,"z":-55.76250287252564,"y":1.62,"t":0}
+PASS north wing reached and warrant alone cannot open command
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":44.76796366259843,"z":-44.51399158298588,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":47.75549180037397,"z":-38.69231256609265,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":48,"z":-25.104124908997505,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.937967107081008,"z":-24.8,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-4.420782892919007,"z":-24.8,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-4.800000000000001,"z":-9.899693382943443,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":10.042349626708381,"z":-7.200000001117578,"y":1.62,"t":0}
+PASS two real gallery ramps and return sightline loop
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.321923601056636,"z":23.72651286673386,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":21.216324155315128,"z":36.79999999092505,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-5.310773339755864,"z":37.35709888106426,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-5.6,"z":51.67579841055411,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":-5.6000000000000005,"z":63.67954841055422,"y":3.677021895684166,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":2.10051783017904,"z":70.94474799617416,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":29.23879366249973,"z":69.62288078503833,"y":4.62,"t":0}
+PASS thermal perimeter and upper pressure gallery
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.33928237395262,"z":70.94214998179197,"y":4.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.6,"z":53.17206708386493,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":50,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":63.19999932079423,"z":49.207481063190194,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":63.2,"z":24.333731063190356,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.631537064960526,"z":8.387952641956645,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":10.628188077139026,"z":-7.455654675076097,"y":1.62,"t":0}
+PASS thermal service return closes the south loop
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":53.59750936706869,"z":-0.29715225275349044,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":74.09308461877447,"z":-2.483555059896377e-17,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":69.59999771993449,"z":-21.93740131487002,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":88.51589283058424,"z":-19.968674948126758,"y":1.7801406141930742,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":88.79999999999998,"z":-31.684052908528454,"y":3.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":88.80000000000001,"z":-20.29905290852835,"y":1.8489693559434057,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":69.85171094612664,"z":-21.292119932262764,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":69.6000000000123,"z":-30.919502541691656,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":55.53489488616127,"z":-31.200000000000003,"y":1.62,"t":0}
+WALK {"phase":"explore","hp":100,"armor":100,"minHp":100,"shots":0,"opens":[],"ammo":210,"kills":0,"x":45.843173013063506,"z":-32.27990506805876,"y":3.259311142484261,"t":0}
+PASS both command entrances and command dais loop
+METRICS {
+  phase: 'explore',
+  visited: [
+    'Arrival elevator',
+    'Transfer vestibule',
+    'Personnel processing',
+    'Outer command arcade',
+    'West court landing',
+    'Adjudication Court',
+    'North intake passage',
+    'Inspection barracks',
+    'West court ramp',
+    'West gallery landing',
+    'West north gallery ramp',
+    'Corrective holding',
+    'North circulation',
+    'Movement registry',
+    'Warrant reading room',
+    'East north gallery ramp',
+    'East gallery landing',
+    'Court inspection gallery',
+    'West service aisle',
+    'South cloister',
+    'Thermal north deck',
+    'Thermal west deck',
+    'Thermal west ascent',
+    'Thermal south gallery',
+    'Thermal east ascent',
+    'Thermal east deck',
+    'Pump service return',
+    'Dispatch concourse',
+    'East court ramp',
+    'Command reception',
+    'Orders archive',
+    'North command link',
+    'Command strategy hall',
+    'Command dais ramp',
+    'Command observation dais'
+  ],
+  guards: 38,
+  objects: 4014,
+  doors: 40
+}
+PASS native continuous macro traversal, two-order interlock prerequisite and late-lockdown separation
