@@ -1,0 +1,1 @@
+PASS exact final standalone HTML starts and renders with no test hook, no page errors and zero external requests

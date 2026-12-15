@@ -1,0 +1,39 @@
+GATE { x: 104, z: 33, base: 0, h: 10, w: 6 }
+PASS old catwalk crossing clear; continuous ramp; closed relay bulkhead blocks nav and shared shot/LOS rays
+PASS open lower threshold enters relay on foot
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":6,"opens":[],"ammo":204,"kills":0,"x":113.39650097176316,"z":-1.4047550912981792e-17,"y":1.62,"t":1.399999999999999}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":8,"opens":[],"ammo":196,"kills":2,"x":128.886310794744,"z":-2.548786382688476e-17,"y":1.62,"t":5.025000000000004}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":16,"opens":[],"ammo":180,"kills":3,"x":147.53743683872497,"z":10.398404255166277,"y":1.62,"t":10.650000000000084}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":6,"opens":[],"ammo":174,"kills":5,"x":147.93717203396554,"z":24.376387974999727,"y":4.214096993749932,"t":13.92500000000013}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":147.99999999993892,"z":32.416084916915885,"y":5.62,"t":15.550000000000153}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":130.50255915642646,"z":32.800000000000004,"y":5.62,"t":19.099999999999984}
+RACE standard {"phase":"lockA","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":110.70255915642628,"z":32.800000000000004,"y":3.295639789106569,"t":34.099999999999135}
+RACE standard {"phase":"relay","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":96.59505915642615,"z":32.800000000000004,"y":1.62,"t":35.64999999999905}
+RACE standard {"phase":"relay","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":91.62886577934196,"z":37.97113417553006,"y":1.62,"t":35.64999999999905}
+RACE standard {"phase":"relay","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":204,"kills":5,"x":99.3990109229821,"z":37.85051129207887,"y":1.62,"t":35.64999999999905}
+RACE standard {"phase":"lockB","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":204,"kills":5,"x":96.4023708876781,"z":40.39778626864522,"y":1.62,"t":0.125}
+RACE standard {"phase":"lockB","hp":100,"armor":39,"minHp":100,"shots":7,"opens":[],"ammo":197,"kills":6,"x":96.28653020991038,"z":52.46084841350356,"y":1.62,"t":3.8749999999999902}
+RACE standard {"phase":"lockB","hp":100,"armor":39,"minHp":100,"shots":15,"opens":[],"ammo":182,"kills":8,"x":116.44584742981789,"z":59.99999999998623,"y":1.62,"t":9.550000000000068}
+RACE standard {"phase":"recovery","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":8,"x":134.38959742981805,"z":60,"y":1.62,"t":12.075000000000104}
+RACE standard {"phase":"recovery","hp":100,"armor":39,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":8,"x":145.41754142853318,"z":63.97579419829586,"y":1.62,"t":12.075000000000104}
+PASS actual Standard/Hard late route: six barriers, new relay threshold, supplies and second containment half standard
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":6,"opens":[],"ammo":204,"kills":0,"x":113.39650097176316,"z":-1.4047550912981792e-17,"y":1.62,"t":1.399999999999999}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":8,"opens":[],"ammo":196,"kills":2,"x":128.886310794744,"z":-2.548786382688476e-17,"y":1.62,"t":5.025000000000004}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":16,"opens":[],"ammo":180,"kills":3,"x":147.53743683872497,"z":10.398404255166277,"y":1.62,"t":10.650000000000084}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":6,"opens":[],"ammo":174,"kills":5,"x":147.93717203396554,"z":24.376387974999727,"y":4.214096993749932,"t":13.92500000000013}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":147.99999999993892,"z":32.416084916915885,"y":5.62,"t":15.550000000000153}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":130.50255915642646,"z":32.800000000000004,"y":5.62,"t":19.099999999999984}
+RACE hard {"phase":"lockA","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":110.70255915642628,"z":32.800000000000004,"y":3.295639789106569,"t":34.099999999999135}
+RACE hard {"phase":"relay","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":96.59505915642615,"z":32.800000000000004,"y":1.62,"t":35.64999999999905}
+RACE hard {"phase":"relay","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":174,"kills":5,"x":91.62886577934196,"z":37.97113417553006,"y":1.62,"t":35.64999999999905}
+RACE hard {"phase":"relay","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":204,"kills":5,"x":99.3990109229821,"z":37.85051129207887,"y":1.62,"t":35.64999999999905}
+RACE hard {"phase":"lockB","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":204,"kills":5,"x":96.4023708876781,"z":40.39778626864522,"y":1.62,"t":0.125}
+RACE hard {"phase":"lockB","hp":100,"armor":35.15,"minHp":100,"shots":7,"opens":[],"ammo":197,"kills":6,"x":96.28653020991038,"z":52.46084841350356,"y":1.62,"t":3.8749999999999902}
+RACE hard {"phase":"lockB","hp":100,"armor":35.15,"minHp":100,"shots":15,"opens":[],"ammo":182,"kills":8,"x":116.44584742981789,"z":59.99999999998623,"y":1.62,"t":9.550000000000068}
+RACE hard {"phase":"recovery","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":8,"x":134.38959742981805,"z":60,"y":1.62,"t":12.075000000000104}
+RACE hard {"phase":"recovery","hp":100,"armor":35.15,"minHp":100,"shots":0,"opens":[],"ammo":182,"kills":8,"x":145.41754142853318,"z":63.97579419829586,"y":1.62,"t":12.075000000000104}
+PASS actual Standard/Hard late route: six barriers, new relay threshold, supplies and second containment half hard
+PASS missed new threshold deadline seals physical leaf before failure
+PASS S3 failure preserves safe pre-containment retry and both objectives
+PASS full-body crossing wins on deadline frame at the actual new door plane
+PASS visible-before-reachable LIDAR cell retained at original position; no direct walkable shortcut

@@ -1,0 +1,12 @@
+{
+  "file": "MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html",
+  "bytes": 51336685,
+  "sha256": "9fe25b484e74d3403ffe3289fdc0ceb6eb978bc1ef8081219dd6af537fb163d4",
+  "reproducible": true,
+  "syntax": true,
+  "pre_floor8_source": "identical except version/title",
+  "containment_boss_dressing_suffix": "byte-identical from f8TickDoors296 onwards",
+  "pickups_guards_and_other_rooms": "unchanged",
+  "checkpoint_schema": 298,
+  "shipping_test_hook": false
+}
