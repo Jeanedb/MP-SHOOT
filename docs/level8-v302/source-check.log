@@ -1,0 +1,7 @@
+MP_SHOOT_V14_6B_302_ADMINISTRATION_AND_JOINS.html 56416706 bytes
+PASS source before Level8 byte-preserved except build metadata: earlier floors, shared rendering, collision and jump/door branches
+PASS authored footprint, IDs, guards, lava, progression, checkpoint format, lockdown controller, bridges and entire boss/atlas preserved
+PASS V301 cells, speaker system and heavy doors preserved
+PASS shipping JavaScript syntax and absence of test bridge
+PASS deterministic rebuild from retained V301
+HTML 56416706 bytes SHA256 607de63a9265998efc5cbf00ede6f09704d780b3320075d5d23e92b7feab1236

@@ -1,0 +1,6777 @@
+{
+  "before": {
+    "walls": 311,
+    "overlaps": [
+      {
+        "a": 19,
+        "b": 180,
+        "area": 36,
+        "axis": "v",
+        "p": -39.2,
+        "lo": -9.6,
+        "hi": -3.6,
+        "base": 14,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 19,
+        "b": 181,
+        "area": 36,
+        "axis": "v",
+        "p": -39.2,
+        "lo": 3.6,
+        "hi": 9.6,
+        "base": 14,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 19,
+        "b": 182,
+        "area": 43.2,
+        "axis": "v",
+        "p": -39.2,
+        "lo": -3.6,
+        "hi": 3.6,
+        "base": 14,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 22,
+        "b": 186,
+        "area": 51.200000000000045,
+        "axis": "h",
+        "p": -12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 22,
+        "b": 187,
+        "area": 51.19999999999996,
+        "axis": "h",
+        "p": -12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 22,
+        "b": 188,
+        "area": 51.20000000000002,
+        "axis": "h",
+        "p": -12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 25,
+        "b": 233,
+        "area": 51.200000000000045,
+        "axis": "h",
+        "p": 12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 25,
+        "b": 234,
+        "area": 51.19999999999996,
+        "axis": "h",
+        "p": 12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 25,
+        "b": 235,
+        "area": 51.20000000000002,
+        "axis": "h",
+        "p": 12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 31,
+        "b": 245,
+        "area": 127.99999999999972,
+        "axis": "h",
+        "p": 40,
+        "lo": -34.4,
+        "hi": -26.400000000000016,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 31,
+        "b": 246,
+        "area": 153.6000000000002,
+        "axis": "h",
+        "p": 40,
+        "lo": -20.000000000000018,
+        "hi": -10.400000000000006,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 31,
+        "b": 247,
+        "area": 102.39999999999998,
+        "axis": "h",
+        "p": 40,
+        "lo": -26.400000000000016,
+        "hi": -20.000000000000018,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 37,
+        "b": 190,
+        "area": 156.79999999999984,
+        "axis": "h",
+        "p": -30.4,
+        "lo": -20,
+        "hi": -8.800000000000011,
+        "base": 12,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 46,
+        "b": 205,
+        "area": 44.79999999999994,
+        "axis": "v",
+        "p": -8.8,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 60,
+        "b": 183,
+        "area": 19.199999999999996,
+        "axis": "v",
+        "p": -0.8,
+        "lo": -8,
+        "hi": -4.800000000000001,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 60,
+        "b": 184,
+        "area": 19.199999999999996,
+        "axis": "v",
+        "p": -0.8,
+        "lo": 4.800000000000001,
+        "hi": 8,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 60,
+        "b": 185,
+        "area": 57.60000000000001,
+        "axis": "v",
+        "p": -0.8,
+        "lo": -4.800000000000001,
+        "hi": 4.800000000000001,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 61,
+        "b": 207,
+        "area": 60.80000000000001,
+        "axis": "v",
+        "p": 12,
+        "lo": -54.4,
+        "hi": -46.8,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 61,
+        "b": 208,
+        "area": 48,
+        "axis": "v",
+        "p": 12,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 61,
+        "b": 209,
+        "area": 44.799999999999955,
+        "axis": "v",
+        "p": 12,
+        "lo": -46.8,
+        "hi": -41.2,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 66,
+        "b": 227,
+        "area": 103.19999999999997,
+        "axis": "h",
+        "p": 19.2,
+        "lo": -0.8,
+        "hi": 16.399999999999995,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 66,
+        "b": 228,
+        "area": 103.20000000000005,
+        "axis": "h",
+        "p": 19.2,
+        "lo": 26.799999999999994,
+        "hi": 44,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 66,
+        "b": 229,
+        "area": 62.39999999999999,
+        "axis": "h",
+        "p": 19.2,
+        "lo": 16.399999999999995,
+        "hi": 26.799999999999994,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 73,
+        "b": 251,
+        "area": 76.7999999999999,
+        "axis": "h",
+        "p": 33.6,
+        "lo": 12,
+        "hi": 16.799999999999994,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 73,
+        "b": 252,
+        "area": 76.7999999999999,
+        "axis": "h",
+        "p": 33.6,
+        "lo": 26.399999999999995,
+        "hi": 31.19999999999999,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 73,
+        "b": 253,
+        "area": 153.60000000000002,
+        "axis": "h",
+        "p": 33.6,
+        "lo": 16.799999999999994,
+        "hi": 26.399999999999995,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 76,
+        "b": 210,
+        "area": 54.39999999999998,
+        "axis": "v",
+        "p": 36,
+        "lo": -54.4,
+        "hi": -47.6,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 76,
+        "b": 211,
+        "area": 54.400000000000034,
+        "axis": "v",
+        "p": 36,
+        "lo": -42.00000000000001,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 76,
+        "b": 212,
+        "area": 44.799999999999955,
+        "axis": "v",
+        "p": 36,
+        "lo": -47.6,
+        "hi": -42.00000000000001,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 78,
+        "b": 230,
+        "area": 86.39999999999999,
+        "axis": "v",
+        "p": 44,
+        "lo": -11.2,
+        "hi": 3.1999999999999993,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 78,
+        "b": 231,
+        "area": 38.39999999999999,
+        "axis": "v",
+        "p": 44,
+        "lo": 12.8,
+        "hi": 19.2,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 78,
+        "b": 232,
+        "area": 57.60000000000001,
+        "axis": "v",
+        "p": 44,
+        "lo": 3.1999999999999993,
+        "hi": 12.8,
+        "base": 20,
+        "top": 26,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 90,
+        "b": 254,
+        "area": 102.39999999999998,
+        "axis": "v",
+        "p": 60,
+        "lo": 40,
+        "hi": 46.4,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 90,
+        "b": 255,
+        "area": 51.19999999999993,
+        "axis": "v",
+        "p": 60,
+        "lo": 52.800000000000004,
+        "hi": 56,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 90,
+        "b": 256,
+        "area": 102.40000000000009,
+        "axis": "v",
+        "p": 60,
+        "lo": 46.4,
+        "hi": 52.800000000000004,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 92,
+        "b": 261,
+        "area": 31.999999999999957,
+        "axis": "v",
+        "p": 66.4,
+        "lo": -11.2,
+        "hi": -9.600000000000001,
+        "base": 0,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 94,
+        "b": 257,
+        "area": 22.4,
+        "axis": "v",
+        "p": 66.4,
+        "lo": -9.6,
+        "hi": -4,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 94,
+        "b": 258,
+        "area": 22.4,
+        "axis": "v",
+        "p": 66.4,
+        "lo": 4,
+        "hi": 9.6,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 94,
+        "b": 259,
+        "area": 32,
+        "axis": "v",
+        "p": 66.4,
+        "lo": -4,
+        "hi": 4,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 108,
+        "b": 285,
+        "area": 28,
+        "axis": "h",
+        "p": 42,
+        "lo": 88,
+        "hi": 91.5,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 108,
+        "b": 286,
+        "area": 28,
+        "axis": "h",
+        "p": 42,
+        "lo": 100.5,
+        "hi": 104,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 108,
+        "b": 287,
+        "area": 72,
+        "axis": "h",
+        "p": 42,
+        "lo": 91.5,
+        "hi": 100.5,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 112,
+        "b": 282,
+        "area": 96,
+        "axis": "v",
+        "p": 104,
+        "lo": 24,
+        "hi": 30,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 112,
+        "b": 283,
+        "area": 96,
+        "axis": "v",
+        "p": 104,
+        "lo": 36,
+        "hi": 42,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 112,
+        "b": 284,
+        "area": 96,
+        "axis": "v",
+        "p": 104,
+        "lo": 30,
+        "hi": 36,
+        "base": 12,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 123,
+        "b": 308,
+        "area": 6,
+        "axis": "v",
+        "p": 108,
+        "lo": -4,
+        "hi": -2.5,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 123,
+        "b": 309,
+        "area": 6,
+        "axis": "v",
+        "p": 108,
+        "lo": 2.5,
+        "hi": 4,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 123,
+        "b": 310,
+        "area": 20,
+        "axis": "v",
+        "p": 108,
+        "lo": -2.5,
+        "hi": 2.5,
+        "base": 20,
+        "top": 24,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 135,
+        "b": 291,
+        "area": 4,
+        "axis": "v",
+        "p": 128,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 135,
+        "b": 292,
+        "area": 4,
+        "axis": "v",
+        "p": 128,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 135,
+        "b": 293,
+        "area": 56,
+        "axis": "v",
+        "p": 128,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 20,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 140,
+        "b": 279,
+        "area": 4,
+        "axis": "h",
+        "p": 14,
+        "lo": 144,
+        "hi": 144.5,
+        "base": 20,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 140,
+        "b": 280,
+        "area": 4,
+        "axis": "h",
+        "p": 14,
+        "lo": 151.5,
+        "hi": 152,
+        "base": 20,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 140,
+        "b": 281,
+        "area": 56,
+        "axis": "h",
+        "p": 14,
+        "lo": 144.5,
+        "hi": 151.5,
+        "base": 20,
+        "top": 28,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 153,
+        "b": 294,
+        "area": 3,
+        "axis": "v",
+        "p": 170,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 24,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 153,
+        "b": 295,
+        "area": 3,
+        "axis": "v",
+        "p": 170,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 24,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 153,
+        "b": 296,
+        "area": 42,
+        "axis": "v",
+        "p": 170,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 24,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 168,
+        "b": 300,
+        "area": 40.5,
+        "axis": "h",
+        "p": 42,
+        "lo": 182,
+        "hi": 184.25,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 168,
+        "b": 301,
+        "area": 40.5,
+        "axis": "h",
+        "p": 42,
+        "lo": 187.75,
+        "hi": 190,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 168,
+        "b": 302,
+        "area": 63,
+        "axis": "h",
+        "p": 42,
+        "lo": 184.25,
+        "hi": 187.75,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 171,
+        "b": 303,
+        "area": 40.5,
+        "axis": "h",
+        "p": 80,
+        "lo": 194,
+        "hi": 196.25,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 171,
+        "b": 304,
+        "area": 40.5,
+        "axis": "h",
+        "p": 80,
+        "lo": 199.75,
+        "hi": 202,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 171,
+        "b": 305,
+        "area": 63,
+        "axis": "h",
+        "p": 80,
+        "lo": 196.25,
+        "hi": 199.75,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      },
+      {
+        "a": 178,
+        "b": 297,
+        "area": 81,
+        "axis": "v",
+        "p": 212,
+        "lo": 52,
+        "hi": 56.5,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 178,
+        "b": 298,
+        "area": 81,
+        "axis": "v",
+        "p": 212,
+        "lo": 63.5,
+        "hi": 68,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "partition"
+        ]
+      },
+      {
+        "a": 178,
+        "b": 299,
+        "area": 126,
+        "axis": "v",
+        "p": 212,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 30,
+        "kinds": [
+          "shell",
+          "header"
+        ]
+      }
+    ],
+    "area": 3734.4,
+    "records": [
+      {
+        "axis": "v",
+        "p": -61.6,
+        "lo": -3.2,
+        "hi": 3.2,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": -3.2,
+        "hi": 3.2,
+        "base": 5.4,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -3.2,
+        "lo": -61.6,
+        "hi": -56.8,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 3.2,
+        "lo": -61.6,
+        "hi": -56.8,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": -9.6,
+        "hi": -3.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": 3.2,
+        "hi": 9.6,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": -56.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 9.6,
+        "lo": -56.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -50.4,
+        "lo": -49.6,
+        "hi": -32,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -49.6,
+        "lo": -50.4,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -32,
+        "lo": -50.4,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -48.8,
+        "lo": 12.8,
+        "hi": 27.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -48.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 27.2,
+        "lo": -48.8,
+        "hi": -34.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -44,
+        "lo": -64,
+        "hi": -54.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -64,
+        "lo": -44,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": -44,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": -2.4,
+        "hi": 12,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": 36,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": -9.6,
+        "hi": 9.6,
+        "base": 14,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": -30.4,
+        "hi": -12.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -30.4,
+        "lo": -39.2,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -39.2,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": -12.8,
+        "hi": -9.6,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": 9.6,
+        "hi": 12.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -39.2,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -67.2,
+        "hi": -64,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -54.4,
+        "hi": -49.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -32,
+        "hi": -30.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -67.2,
+        "lo": -36,
+        "hi": -2.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -34.4,
+        "lo": 27.2,
+        "hi": 40,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -34.4,
+        "hi": -10.4,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -34.4,
+        "lo": 40,
+        "hi": 62.4,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 62.4,
+        "lo": -34.4,
+        "hi": -10.4,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -30.4,
+        "hi": -27.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -27.2,
+        "hi": -12.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -12.8,
+        "hi": -8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -30.4,
+        "lo": -20,
+        "hi": -8.8,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -27.2,
+        "lo": -20,
+        "hi": -8.8,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -8,
+        "lo": -20,
+        "hi": -8.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 8,
+        "hi": 12.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 8,
+        "hi": 19.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 8,
+        "lo": -20,
+        "hi": -10.4,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 19.2,
+        "hi": 28.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 33.6,
+        "hi": 40,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -8.8,
+        "lo": -38.4,
+        "hi": -30.4,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 8,
+        "lo": -10.4,
+        "hi": -0.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 19.2,
+        "lo": -10.4,
+        "hi": -0.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": -10.4,
+        "hi": 12,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 31.2,
+        "hi": 60,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": -10.4,
+        "hi": 12,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 31.2,
+        "hi": 60,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 62.4,
+        "hi": 75.2,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 75.2,
+        "lo": -10.4,
+        "hi": 60,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -2.4,
+        "lo": -67.2,
+        "hi": -54.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -38.4,
+        "lo": -8.8,
+        "hi": -0.8,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -38.4,
+        "lo": 44,
+        "hi": 52,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -8.8,
+        "lo": -27.2,
+        "hi": -8,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -8,
+        "lo": -8.8,
+        "hi": -0.8,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": -8,
+        "hi": 8,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -54.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": -0.8,
+        "hi": 12,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 36,
+        "hi": 44,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": 8,
+        "hi": 19.2,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 19.2,
+        "lo": -0.8,
+        "hi": 44,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -60.8,
+        "hi": -54.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -60.8,
+        "lo": 12,
+        "hi": 36,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 12,
+        "hi": 36,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 12,
+        "hi": 31.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 60,
+        "hi": 66.4,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 12,
+        "hi": 31.2,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 31.2,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -60.8,
+        "hi": -54.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -54.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": -11.2,
+        "hi": 19.2,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -11.2,
+        "lo": 44,
+        "hi": 52,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -54.4,
+        "hi": -52.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -27.2,
+        "hi": -11.2,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -52.8,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 52,
+        "hi": 68,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -35.2,
+        "hi": -27.2,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -27.2,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -11.2,
+        "lo": 52,
+        "hi": 66.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 56,
+        "hi": 75.2,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 33.6,
+        "hi": 56,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 60,
+        "hi": 66.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -11.2,
+        "hi": -9.6,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 9.6,
+        "hi": 28.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -9.6,
+        "hi": 9.6,
+        "base": 20,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 28.8,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -52.8,
+        "hi": -41.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -35.2,
+        "hi": -27.2,
+        "base": 20,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": 66.4,
+        "hi": 68,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": 100,
+        "hi": 108,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 9.6,
+        "lo": 66.4,
+        "hi": 108,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 74.4,
+        "lo": -41.6,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -41.6,
+        "lo": 68,
+        "hi": 74.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 68,
+        "hi": 74.4,
+        "base": 12,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -27.2,
+        "hi": -9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 74.4,
+        "hi": 100,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 88,
+        "lo": 24,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 24,
+        "lo": 88,
+        "hi": 104,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 88,
+        "hi": 104,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 88,
+        "lo": 42,
+        "hi": 64,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 64,
+        "lo": 88,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 100,
+        "lo": -35.2,
+        "hi": -9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 24,
+        "hi": 42,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 42,
+        "hi": 46,
+        "base": 20,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 46,
+        "hi": 56,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -9.6,
+        "hi": -4,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": 4,
+        "hi": 9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 18,
+        "hi": 24,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 18,
+        "lo": 104,
+        "hi": 144,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 18,
+        "lo": 152,
+        "hi": 160,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 104,
+        "hi": 146,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 154,
+        "hi": 160,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 104,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -4,
+        "hi": 4,
+        "base": 20,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -4,
+        "lo": 108,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 4,
+        "lo": 108,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -14,
+        "hi": -4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 4,
+        "hi": 14,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -14,
+        "lo": 128,
+        "hi": 152,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 128,
+        "hi": 144,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 52,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 64,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 128,
+        "hi": 146,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 154,
+        "hi": 158,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 212,
+        "hi": 228,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56,
+        "hi": 64,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 68,
+        "lo": 128,
+        "hi": 142,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 68,
+        "lo": 212,
+        "hi": 228,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 142,
+        "lo": 68,
+        "hi": 80,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 142,
+        "hi": 158,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144,
+        "hi": 152,
+        "base": 20,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 144,
+        "lo": 14,
+        "hi": 18,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 152,
+        "lo": -14,
+        "hi": 14,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 152,
+        "lo": 14,
+        "hi": 18,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 146,
+        "lo": 46,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 146,
+        "hi": 154,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 154,
+        "lo": 46,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 52,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 64,
+        "hi": 80,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 56,
+        "hi": 64,
+        "base": 12,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 160,
+        "lo": 18,
+        "hi": 46,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 158,
+        "hi": 170,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 64,
+        "lo": 158,
+        "hi": 170,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56,
+        "hi": 64,
+        "base": 24,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 48,
+        "hi": 56,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 64,
+        "hi": 74,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 48,
+        "lo": 170,
+        "hi": 174,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 48,
+        "lo": 208,
+        "hi": 212,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 74,
+        "lo": 170,
+        "hi": 174,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 74,
+        "lo": 208,
+        "hi": 212,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 174,
+        "lo": 42,
+        "hi": 48,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 174,
+        "lo": 74,
+        "hi": 80,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 174,
+        "hi": 182,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 190,
+        "hi": 208,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 174,
+        "hi": 194,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 202,
+        "hi": 208,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 182,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 36,
+        "lo": 182,
+        "hi": 190,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 182,
+        "hi": 190,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 190,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 194,
+        "lo": 80,
+        "hi": 86,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 194,
+        "hi": 202,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 86,
+        "lo": 194,
+        "hi": 202,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 202,
+        "lo": 80,
+        "hi": 86,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 208,
+        "lo": 42,
+        "hi": 48,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 208,
+        "lo": 74,
+        "hi": 80,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 48,
+        "hi": 52,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 68,
+        "hi": 74,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 52,
+        "hi": 68,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 228,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": -9.600000000000001,
+        "hi": -3.6,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 3.6,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": -3.6,
+        "hi": 3.6,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "intake"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": -8,
+        "hi": -4.800000000000001,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": 4.800000000000001,
+        "hi": 8,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": -4.800000000000001,
+        "hi": 4.800000000000001,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "courtWest"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -39.20000000000002,
+        "hi": -32.8,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "northIntake"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -36,
+        "hi": -30.400000000000016,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -24.000000000000018,
+        "hi": -8.800000000000011,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -30.400000000000016,
+        "hi": -24.000000000000018,
+        "base": 4.2,
+        "top": 26,
+        "kind": "header",
+        "gate": "barracks"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -36,
+        "hi": -31.20000000000001,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -26.400000000000013,
+        "hi": -21.599999999999994,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -31.20000000000001,
+        "hi": -26.400000000000013,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "washrooms"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -21.599999999999994,
+        "hi": -14.4,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -9.6,
+        "hi": -2.4000000000000057,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -14.4,
+        "hi": -9.6,
+        "base": 4,
+        "top": 12,
+        "kind": "header",
+        "gate": "archive"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -67.2,
+        "hi": -62.800000000000004,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -58.800000000000004,
+        "hi": -54.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -62.800000000000004,
+        "hi": -58.800000000000004,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "washArchive"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -49.6,
+        "hi": -42.4,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -37.6,
+        "hi": -32,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -42.4,
+        "hi": -37.6,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "casualty"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -54.400000000000006,
+        "hi": -46.8,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -46.8,
+        "hi": -41.2,
+        "base": 4.2,
+        "top": 26,
+        "kind": "header",
+        "gate": "holding"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -54.400000000000006,
+        "hi": -46.8,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -46.8,
+        "hi": -41.2,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "registry"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -54.400000000000006,
+        "hi": -47.6,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -42.00000000000001,
+        "hi": -35.2,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -47.6,
+        "hi": -42.00000000000001,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "reading"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -7.200000000000003,
+        "hi": -4.160000000000012,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -1.4400000000000113,
+        "hi": 1.5999999999999943,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -4.160000000000012,
+        "hi": -1.4400000000000113,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-58_-30.5"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 1.5999999999999943,
+        "hi": 4.64,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 7.36,
+        "hi": 10.399999999999991,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 4.64,
+        "hi": 7.36,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-58_-19.5"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 1.5999999999999943,
+        "hi": 4.64,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 7.36,
+        "hi": 10.399999999999991,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 4.64,
+        "hi": 7.36,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-50_-19.5"
+      },
+      {
+        "axis": "v",
+        "p": -7.200000000000003,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 1.5999999999999943,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 10.399999999999991,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 1.5999999999999943,
+        "lo": -40,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 10.399999999999991,
+        "lo": -40,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": -0.8000000000000114,
+        "hi": 16.399999999999995,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": 26.799999999999994,
+        "hi": 44,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": 16.399999999999995,
+        "hi": 26.799999999999994,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "courtSouth"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": -11.200000000000001,
+        "hi": 3.1999999999999993,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": 12.8,
+        "hi": 19.200000000000003,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": 3.1999999999999993,
+        "hi": 12.8,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "dispatch"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -39.20000000000002,
+        "hi": -32.8,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 3.6,
+        "top": 20,
+        "kind": "header",
+        "gate": "kit"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 12.8,
+        "hi": 17.6,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 22.4,
+        "hi": 27.200000000000003,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 17.6,
+        "hi": 22.4,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "property"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 12.8,
+        "hi": 18,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 23.6,
+        "hi": 27.200000000000003,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 18,
+        "hi": 23.6,
+        "base": 3.6,
+        "top": 12,
+        "kind": "header",
+        "gate": "kitReturn"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 27.200000000000003,
+        "hi": 30.8,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 36.4,
+        "hi": 40,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 30.8,
+        "hi": 36.4,
+        "base": 3.6,
+        "top": 12,
+        "kind": "header",
+        "gate": "maintenance"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -34.400000000000006,
+        "hi": -26.400000000000016,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -20.000000000000018,
+        "hi": -10.400000000000006,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -26.400000000000016,
+        "hi": -20.000000000000018,
+        "base": 4,
+        "top": 28,
+        "kind": "header",
+        "gate": "workshop"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 40,
+        "hi": 48,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 54.400000000000006,
+        "hi": 62.400000000000006,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 48,
+        "hi": 54.400000000000006,
+        "base": 5,
+        "top": 28,
+        "kind": "header",
+        "gate": "workshopDeck"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 12,
+        "hi": 16.799999999999994,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 26.399999999999995,
+        "hi": 31.19999999999999,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 16.799999999999994,
+        "hi": 26.399999999999995,
+        "base": 6,
+        "top": 28,
+        "kind": "header",
+        "gate": "foundry"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 40,
+        "hi": 46.4,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 52.800000000000004,
+        "hi": 56,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 46.4,
+        "hi": 52.800000000000004,
+        "base": 5,
+        "top": 28,
+        "kind": "header",
+        "gate": "plantReturn"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -9.600000000000001,
+        "hi": -4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 4,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -4,
+        "hi": 4,
+        "base": 10,
+        "top": 24,
+        "kind": "header",
+        "gate": "commandMain"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -52.800000000000004,
+        "hi": -34.400000000000006,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -28.000000000000004,
+        "hi": -9.600000000000001,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -34.400000000000006,
+        "hi": -28.000000000000004,
+        "base": 10,
+        "top": 20,
+        "kind": "header",
+        "gate": "commandNorth"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 68,
+        "hi": 72.4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 79.6,
+        "hi": 84,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 72.4,
+        "hi": 79.6,
+        "base": 5.4,
+        "top": 24,
+        "kind": "header",
+        "gate": "strategy"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": -9.600000000000001,
+        "hi": -3.6,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": 3.6,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": -3.6,
+        "hi": 3.6,
+        "base": 6,
+        "top": 24,
+        "kind": "header",
+        "gate": "security"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 84,
+        "hi": 94,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 99.6,
+        "hi": 100,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 94,
+        "hi": 99.6,
+        "base": 5.4,
+        "top": 24,
+        "kind": "header",
+        "gate": "strategySecurity"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -64,
+        "hi": -60.48,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -57.92000000000001,
+        "hi": -54.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 146,
+        "hi": 148.75,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 151.25,
+        "hi": 154,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -4,
+        "hi": -3.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 3.5,
+        "hi": 4,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -3.5,
+        "hi": 3.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S1"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144,
+        "hi": 144.5,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 151.5,
+        "hi": 152,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144.5,
+        "hi": 151.5,
+        "base": 12,
+        "top": 28,
+        "kind": "header",
+        "gate": "S2"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 24,
+        "hi": 30,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 30,
+        "hi": 36,
+        "base": 10,
+        "top": 28,
+        "kind": "header",
+        "gate": "S3"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 88,
+        "hi": 91.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 100.5,
+        "hi": 104,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 91.5,
+        "hi": 100.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S4"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S5"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S6"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 10,
+        "top": 30,
+        "kind": "header",
+        "gate": "arenaEntry"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 52,
+        "hi": 56.5,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 63.5,
+        "hi": 68,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 10,
+        "top": 30,
+        "kind": "header",
+        "gate": "arenaExit"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 182,
+        "hi": 184.25,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 187.75,
+        "hi": 190,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 184.25,
+        "hi": 187.75,
+        "base": 3.5,
+        "top": 30,
+        "kind": "header",
+        "gate": "northReinforcement"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 194,
+        "hi": 196.25,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 199.75,
+        "hi": 202,
+        "base": 0,
+        "top": 30,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 196.25,
+        "hi": 199.75,
+        "base": 3.5,
+        "top": 30,
+        "kind": "header",
+        "gate": "southReinforcement"
+      },
+      {
+        "axis": "h",
+        "p": 57,
+        "lo": 220,
+        "hi": 228,
+        "base": 0,
+        "top": 5.4,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 63,
+        "lo": 220,
+        "hi": 228,
+        "base": 0,
+        "top": 5.4,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -4,
+        "hi": -2.5,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": 2.5,
+        "hi": 4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -2.5,
+        "hi": 2.5,
+        "base": 12,
+        "top": 24,
+        "kind": "header",
+        "gate": "rear296"
+      }
+    ]
+  },
+  "after": {
+    "walls": 321,
+    "overlaps": [],
+    "area": 0,
+    "records": [
+      {
+        "axis": "v",
+        "p": -61.6,
+        "lo": -3.2,
+        "hi": 3.2,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": -9.6,
+        "hi": -3.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": 3.2,
+        "hi": 9.6,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -56.8,
+        "lo": -3.2,
+        "hi": 3.2,
+        "base": 5.4,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -3.2,
+        "lo": -61.6,
+        "hi": -56.8,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 3.2,
+        "lo": -61.6,
+        "hi": -56.8,
+        "base": 0,
+        "top": 5.4,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 72.4,
+        "hi": 79.6,
+        "base": 5.4,
+        "top": 24,
+        "kind": "header",
+        "gate": "strategy"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 94,
+        "hi": 99.6,
+        "base": 5.4,
+        "top": 24,
+        "kind": "header",
+        "gate": "strategySecurity"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": -56.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 84,
+        "hi": 94,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": 100,
+        "hi": 108,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 68,
+        "hi": 72.4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 79.6,
+        "hi": 84,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -9.6,
+        "lo": 66.4,
+        "hi": 68,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -9.600000000000001,
+        "lo": 99.6,
+        "hi": 100,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 9.6,
+        "lo": 66.4,
+        "hi": 108,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 9.6,
+        "lo": -56.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 14,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -50.4,
+        "lo": -49.6,
+        "hi": -32,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -49.6,
+        "lo": -50.4,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -32,
+        "lo": -50.4,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -48.8,
+        "lo": 12.8,
+        "hi": 27.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 3.6,
+        "top": 20,
+        "kind": "header",
+        "gate": "kit"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 12.8,
+        "lo": -48.8,
+        "hi": -39.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 27.2,
+        "lo": -48.8,
+        "hi": -34.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -44,
+        "lo": -64,
+        "hi": -54.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -64,
+        "lo": -44,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -31.20000000000001,
+        "hi": -26.400000000000013,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "washrooms"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -14.4,
+        "hi": -9.6,
+        "base": 4,
+        "top": 12,
+        "kind": "header",
+        "gate": "archive"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": 36,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": -2.4,
+        "hi": 12,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.4,
+        "lo": -44,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -21.599999999999994,
+        "hi": -14.4,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -9.6,
+        "hi": -2.4000000000000057,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -26.400000000000013,
+        "hi": -21.599999999999994,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -54.400000000000006,
+        "lo": -36,
+        "hi": -31.20000000000001,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": -3.6,
+        "hi": 3.6,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "intake"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 17.6,
+        "hi": 22.4,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "property"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": -30.4,
+        "hi": -12.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": -9.600000000000001,
+        "hi": -3.6,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 3.6,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": -12.8,
+        "hi": -9.6,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.2,
+        "lo": 9.6,
+        "hi": 12.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 22.4,
+        "hi": 27.200000000000003,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -39.20000000000002,
+        "lo": 12.8,
+        "hi": 17.6,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -30.400000000000016,
+        "hi": -24.000000000000018,
+        "base": 4.2,
+        "top": 26,
+        "kind": "header",
+        "gate": "barracks"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -24.000000000000018,
+        "hi": -8.800000000000011,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -30.400000000000002,
+        "lo": -36,
+        "hi": -30.400000000000016,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -30.4,
+        "lo": -39.2,
+        "hi": -36,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -32.8,
+        "hi": -26.399999999999995,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "northIntake"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -39.2,
+        "hi": -32.8,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -12.8,
+        "lo": -26.399999999999995,
+        "hi": -20,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -42.4,
+        "hi": -37.6,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "casualty"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -49.6,
+        "hi": -42.4,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -37.6,
+        "hi": -32,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -54.4,
+        "hi": -49.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -64,
+        "hi": -60.48,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -57.92000000000001,
+        "hi": -54.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -67.2,
+        "hi": -64,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -36,
+        "lo": -32,
+        "hi": -30.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -67.2,
+        "lo": -36,
+        "hi": -2.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -34.4,
+        "lo": 40,
+        "hi": 62.4,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -34.4,
+        "lo": 27.2,
+        "hi": 40,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -26.400000000000016,
+        "hi": -20.000000000000018,
+        "base": 4,
+        "top": 28,
+        "kind": "header",
+        "gate": "workshop"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -34.4,
+        "hi": -26.400000000000016,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -20.000000000000018,
+        "hi": -10.4,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -20.000000000000018,
+        "hi": -10.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 40,
+        "lo": -34.4,
+        "hi": -26.400000000000016,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 62.4,
+        "lo": -34.4,
+        "hi": -10.4,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 18,
+        "hi": 23.6,
+        "base": 3.6,
+        "top": 12,
+        "kind": "header",
+        "gate": "kitReturn"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 30.8,
+        "hi": 36.4,
+        "base": 3.6,
+        "top": 12,
+        "kind": "header",
+        "gate": "maintenance"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -27.2,
+        "hi": -12.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -12.8,
+        "hi": -8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 12.8,
+        "hi": 18,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": -30.4,
+        "hi": -27.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 23.6,
+        "hi": 27.200000000000003,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 36.4,
+        "hi": 40,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 27.200000000000003,
+        "hi": 30.8,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -20,
+        "lo": 8,
+        "hi": 12.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -27.2,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -27.2,
+        "lo": -20,
+        "hi": -8.8,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -8,
+        "lo": -20,
+        "hi": -8.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -8,
+        "lo": -8.8,
+        "hi": -0.8,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 48,
+        "hi": 54.400000000000006,
+        "base": 5,
+        "top": 28,
+        "kind": "header",
+        "gate": "workshopDeck"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 62.4,
+        "hi": 75.2,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 40,
+        "hi": 48,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -10.400000000000006,
+        "lo": 54.400000000000006,
+        "hi": 62.400000000000006,
+        "base": 0,
+        "top": 28,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 8,
+        "hi": 19.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 33.6,
+        "hi": 40,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 19.2,
+        "hi": 28.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -10.4,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 8,
+        "lo": -10.4,
+        "hi": -0.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 8,
+        "lo": -20,
+        "hi": -10.4,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -46.8,
+        "hi": -41.2,
+        "base": 4.2,
+        "top": 26,
+        "kind": "header",
+        "gate": "holding"
+      },
+      {
+        "axis": "v",
+        "p": -8.8,
+        "lo": -27.2,
+        "hi": -8,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -54.400000000000006,
+        "hi": -46.8,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -8.800000000000011,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -8.8,
+        "lo": -35.2,
+        "hi": -30.4,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": 16.399999999999995,
+        "hi": 26.799999999999994,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "courtSouth"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": -0.8000000000000114,
+        "hi": 16.399999999999995,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 19.200000000000003,
+        "lo": 26.799999999999994,
+        "hi": 44,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 19.2,
+        "lo": -10.4,
+        "hi": -0.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 31.2,
+        "hi": 60,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": -10.4,
+        "hi": 12,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 12,
+        "hi": 31.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 28.8,
+        "lo": 60,
+        "hi": 66.4,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 16.799999999999994,
+        "hi": 26.399999999999995,
+        "base": 6,
+        "top": 28,
+        "kind": "header",
+        "gate": "foundry"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 31.2,
+        "hi": 60,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": -10.4,
+        "hi": 12,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 12,
+        "hi": 16.799999999999994,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 26.399999999999995,
+        "hi": 31.2,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 12,
+        "hi": 16.799999999999994,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 33.6,
+        "lo": 26.399999999999995,
+        "hi": 31.19999999999999,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 75.2,
+        "lo": -10.4,
+        "hi": 60,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -2.4,
+        "lo": -67.2,
+        "hi": -54.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -38.4,
+        "lo": -8.8,
+        "hi": -0.8,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -38.4,
+        "lo": 44,
+        "hi": 52,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": -4.800000000000001,
+        "hi": 4.800000000000001,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "courtWest"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": 8,
+        "hi": 19.2,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": -8,
+        "hi": -4.800000000000001,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": 4.800000000000001,
+        "hi": 8,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": -8,
+        "hi": -4.800000000000001,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -0.8000000000000114,
+        "lo": 4.800000000000001,
+        "hi": 8,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -0.8,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -46.8,
+        "hi": -41.2,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "registry"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -54.4,
+        "hi": -46.8,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -54.4,
+        "hi": -46.8,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -60.8,
+        "hi": -54.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": -41.2,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 12,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 74.4,
+        "hi": 100,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": -0.8,
+        "hi": 12,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 12,
+        "hi": 36,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 52,
+        "hi": 68,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 36,
+        "hi": 44,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -35.2,
+        "lo": 68,
+        "hi": 74.4,
+        "base": 12,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -60.8,
+        "lo": 12,
+        "hi": 36,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 31.2,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -47.6,
+        "hi": -42.00000000000001,
+        "base": 4.2,
+        "top": 20,
+        "kind": "header",
+        "gate": "reading"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -54.4,
+        "hi": -47.6,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -42.00000000000001,
+        "hi": -35.2,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -54.4,
+        "hi": -47.6,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -42.00000000000001,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 36,
+        "lo": -60.8,
+        "hi": -54.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": 3.1999999999999993,
+        "hi": 12.8,
+        "base": 10,
+        "top": 26,
+        "kind": "header",
+        "gate": "dispatch"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": -11.200000000000001,
+        "hi": 3.1999999999999993,
+        "base": 0,
+        "top": 26,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": 12.8,
+        "hi": 19.2,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": 12.8,
+        "hi": 19.2,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 44,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -11.2,
+        "lo": 52,
+        "hi": 66.4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -11.2,
+        "lo": 44,
+        "hi": 52,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -27.2,
+        "hi": -11.2,
+        "base": 0,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -35.2,
+        "hi": -27.2,
+        "base": 20,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -38.4,
+        "hi": -35.2,
+        "base": 12,
+        "top": 26,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 52,
+        "lo": -54.4,
+        "hi": -52.8,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -52.8,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 46.4,
+        "hi": 52.800000000000004,
+        "base": 5,
+        "top": 28,
+        "kind": "header",
+        "gate": "plantReturn"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 56,
+        "hi": 75.2,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 33.6,
+        "hi": 46.4,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 52.800000000000004,
+        "hi": 56,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 40,
+        "hi": 46.4,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 52.800000000000004,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 60,
+        "lo": 28.8,
+        "hi": 33.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 104,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 158,
+        "hi": 170,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 56,
+        "lo": 60,
+        "hi": 66.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -4,
+        "hi": 4,
+        "base": 10,
+        "top": 24,
+        "kind": "header",
+        "gate": "commandMain"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -34.400000000000006,
+        "hi": -28.000000000000004,
+        "base": 10,
+        "top": 20,
+        "kind": "header",
+        "gate": "commandNorth"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 9.6,
+        "hi": 28.8,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -28.000000000000004,
+        "hi": -9.600000000000001,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -52.800000000000004,
+        "hi": -34.400000000000006,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 28.8,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": -9.600000000000001,
+        "hi": -4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 66.4,
+        "lo": 4,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -27.2,
+        "hi": -9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -52.8,
+        "hi": -41.6,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 68,
+        "lo": -35.2,
+        "hi": -27.2,
+        "base": 20,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 74.4,
+        "lo": -41.6,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -41.6,
+        "lo": 68,
+        "hi": 74.4,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 88,
+        "lo": 42,
+        "hi": 64,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 88,
+        "lo": 24,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 24,
+        "lo": 88,
+        "hi": 104,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 184.25,
+        "hi": 187.75,
+        "base": 3.5,
+        "top": 30,
+        "kind": "header",
+        "gate": "northReinforcement"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 91.5,
+        "hi": 100.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S4"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 190,
+        "hi": 208,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 174,
+        "hi": 182,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 182,
+        "hi": 184.25,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 187.75,
+        "hi": 190,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 88,
+        "hi": 91.5,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 100.5,
+        "hi": 104,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 88,
+        "hi": 91.5,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 100.5,
+        "hi": 104,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 182,
+        "hi": 184.25,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 42,
+        "lo": 187.75,
+        "hi": 190,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 64,
+        "lo": 88,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 64,
+        "lo": 158,
+        "hi": 170,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 100,
+        "lo": -35.2,
+        "hi": -9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 30,
+        "hi": 36,
+        "base": 10,
+        "top": 28,
+        "kind": "header",
+        "gate": "S3"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S5"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 24,
+        "hi": 30,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 36,
+        "hi": 42,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 18,
+        "hi": 24,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 46,
+        "hi": 56,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 24,
+        "hi": 30,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 42,
+        "hi": 46,
+        "base": 20,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 104,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -2.5,
+        "hi": 2.5,
+        "base": 12,
+        "top": 24,
+        "kind": "header",
+        "gate": "rear296"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -9.6,
+        "hi": -4,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": 4,
+        "hi": 9.6,
+        "base": 0,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": -4,
+        "hi": -2.5,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 108,
+        "lo": 2.5,
+        "hi": 4,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 18,
+        "lo": 104,
+        "hi": 144,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 18,
+        "lo": 152,
+        "hi": 160,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 104,
+        "hi": 146,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 154,
+        "hi": 160,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 46,
+        "lo": 146,
+        "hi": 154,
+        "base": 12,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": -4,
+        "lo": 108,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 4,
+        "lo": 108,
+        "hi": 128,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -3.5,
+        "hi": 3.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S1"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 12,
+        "top": 20,
+        "kind": "header",
+        "gate": "S6"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -14,
+        "hi": -4,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 4,
+        "hi": 14,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 12,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 52,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 64,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": -4,
+        "hi": -3.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 3.5,
+        "hi": 4,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 128,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -14,
+        "lo": 128,
+        "hi": 152,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144.5,
+        "hi": 151.5,
+        "base": 12,
+        "top": 28,
+        "kind": "header",
+        "gate": "S2"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 128,
+        "hi": 144,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144,
+        "hi": 144.5,
+        "base": 20,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 151.5,
+        "hi": 152,
+        "base": 20,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 144,
+        "hi": 144.5,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 14,
+        "lo": 151.5,
+        "hi": 152,
+        "base": 0,
+        "top": 20,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 128,
+        "hi": 146,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 212,
+        "hi": 228,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 154,
+        "hi": 158,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 146,
+        "hi": 148.75,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 52,
+        "lo": 151.25,
+        "hi": 154,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 68,
+        "lo": 212,
+        "hi": 228,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 68,
+        "lo": 128,
+        "hi": 142,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 142,
+        "lo": 68,
+        "hi": 80,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 196.25,
+        "hi": 199.75,
+        "base": 3.5,
+        "top": 30,
+        "kind": "header",
+        "gate": "southReinforcement"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 174,
+        "hi": 194,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 142,
+        "hi": 158,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 202,
+        "hi": 208,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 194,
+        "hi": 196.25,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 199.75,
+        "hi": 202,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 194,
+        "hi": 196.25,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 80,
+        "lo": 199.75,
+        "hi": 202,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 144,
+        "lo": 14,
+        "hi": 18,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 152,
+        "lo": -14,
+        "hi": 14,
+        "base": 0,
+        "top": 20,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 152,
+        "lo": 14,
+        "hi": 18,
+        "base": 0,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 146,
+        "lo": 46,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 154,
+        "lo": 46,
+        "hi": 52,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 64,
+        "hi": 80,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 56,
+        "hi": 64,
+        "base": 12,
+        "top": 24,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 158,
+        "lo": 52,
+        "hi": 56,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 160,
+        "lo": 18,
+        "hi": 46,
+        "base": -8,
+        "top": 28,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 10,
+        "top": 30,
+        "kind": "header",
+        "gate": "arenaEntry"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 64,
+        "hi": 74,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 48,
+        "hi": 56,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 24,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 24,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 56,
+        "hi": 56.5,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 170,
+        "lo": 63.5,
+        "hi": 64,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 48,
+        "lo": 170,
+        "hi": 174,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 48,
+        "lo": 208,
+        "hi": 212,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 74,
+        "lo": 170,
+        "hi": 174,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 74,
+        "lo": 208,
+        "hi": 212,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 174,
+        "lo": 42,
+        "hi": 48,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 174,
+        "lo": 74,
+        "hi": 80,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 182,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 36,
+        "lo": 182,
+        "hi": 190,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 190,
+        "lo": 36,
+        "hi": 42,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 194,
+        "lo": 80,
+        "hi": 86,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "h",
+        "p": 86,
+        "lo": 194,
+        "hi": 202,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 202,
+        "lo": 80,
+        "hi": 86,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 208,
+        "lo": 42,
+        "hi": 48,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 208,
+        "lo": 74,
+        "hi": 80,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 56.5,
+        "hi": 63.5,
+        "base": 10,
+        "top": 30,
+        "kind": "header",
+        "gate": "arenaExit"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 52,
+        "hi": 56.5,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 63.5,
+        "hi": 68,
+        "base": 12,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 68,
+        "hi": 74,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 52,
+        "hi": 56.5,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 63.5,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 212,
+        "lo": 48,
+        "hi": 52,
+        "base": 0,
+        "top": 30,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": 228,
+        "lo": 52,
+        "hi": 68,
+        "base": 0,
+        "top": 12,
+        "kind": "shell"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -62.800000000000004,
+        "hi": -58.800000000000004,
+        "base": 3.4,
+        "top": 12,
+        "kind": "header",
+        "gate": "washArchive"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -67.2,
+        "hi": -62.800000000000004,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -21.599999999999994,
+        "lo": -58.800000000000004,
+        "hi": -54.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -4.160000000000012,
+        "hi": -1.4400000000000113,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-58_-30.5"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 4.64,
+        "hi": 7.36,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-58_-19.5"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -1.4400000000000113,
+        "hi": 1.5999999999999943,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 1.5999999999999943,
+        "hi": 4.64,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": -7.200000000000003,
+        "hi": -4.160000000000012,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -46.400000000000006,
+        "lo": 7.36,
+        "hi": 10.399999999999991,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 4.64,
+        "hi": 7.36,
+        "base": 3.2,
+        "top": 12,
+        "kind": "header",
+        "gate": "cell-50_-19.5"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 1.5999999999999943,
+        "hi": 4.64,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": -40,
+        "lo": 7.36,
+        "hi": 10.399999999999991,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": -7.200000000000003,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 1.5999999999999943,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 1.5999999999999943,
+        "lo": -40,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 10.399999999999991,
+        "lo": -54.400000000000006,
+        "hi": -46.400000000000006,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 10.399999999999991,
+        "lo": -40,
+        "hi": -35.2,
+        "base": 0,
+        "top": 12,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": -3.6,
+        "hi": 3.6,
+        "base": 6,
+        "top": 24,
+        "kind": "header",
+        "gate": "security"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": -9.600000000000001,
+        "hi": -3.6,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "v",
+        "p": 84,
+        "lo": 3.6,
+        "hi": 9.600000000000001,
+        "base": 0,
+        "top": 24,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 57,
+        "lo": 220,
+        "hi": 228,
+        "base": 0,
+        "top": 5.4,
+        "kind": "partition"
+      },
+      {
+        "axis": "h",
+        "p": 63,
+        "lo": 220,
+        "hi": 228,
+        "base": 0,
+        "top": 5.4,
+        "kind": "partition"
+      }
+    ]
+  },
+  "canonicalRoomCount": 80,
+  "continuousCourtVault": 26
+}

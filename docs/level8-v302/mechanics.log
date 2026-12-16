@@ -1,0 +1,20 @@
+PASS swept stomp contact damages a grounded player exactly once per wave
+PASS actual Space input clears the moving wave and lands on the native floor
+PASS measured Phase 2 double stomp permits two separate native jumps
+PASS raised bridge obstructs the ground-wave hit ray
+PASS pace wind-up, single front-biased impact and recovery
+PASS native lateral movement escapes the locked melee tell
+PASS Phase 2 sweep has distinct tell, strike, recovery and correct extended idle
+PASS native molten projectile trajectories/collisions create bounded cooling pools
+PASS pools have a landing grace, fixed damage cadence, finite lifetime and leave the arena passable
+PASS approximately 50% transformation occurs once with tentacle unfurl, grace and no inherited relay shield
+PASS bounded hit reaction preserves attack progress and CEW freeze remains capped
+PASS existing shared damage profiles remain effective
+PASS pause freezes controller, jump and wave clocks
+PASS delta-time three-stage death holds a grounded corpse and releases existing progression exactly once
+PASS defeated boss checkpoint restores the held corpse and released exit
+PASS native fixed-step simulation agrees at 60fps and 10fps; no repeated wave contact
+PASS complete Phase 2 attack/recovery sequence agrees at 60fps and 10fps
+PASS boss failure/retry clears transient hazards/jump and re-entry starts a fresh Phase 1 encounter
+PASS Level 7 starts/renders with its original ground-locked controls
+PASS boss mechanics suite

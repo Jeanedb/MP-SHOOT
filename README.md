@@ -2,15 +2,15 @@
 
 A military police FPS.
 
-[Download V301 — Standards and Statuary](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/standards-and-statuary/MP_SHOOT_V14_6B_301_STANDARDS_AND_STATUARY.html)
+[Download V302 — Administration and Joins](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/administration-and-joins/MP_SHOOT_V14_6B_302_ADMINISTRATION_AND_JOINS.html)
 
-Level 8 now has deliberate ordinary blast-door movement, three immaculate brass cells with real barred gates, 55 mounted announcement-speaker props, and a monumental bronze Sergeant Major statue: **“PERFECTION IS NO EXCUSE FOR A LACK OF IMPROVEMENT.”** Inspection displays reinforce the same obsession with standards. The approved facility routes, timed containment and V300 boss remain. **This review branch has not been merged into main.** [Stable main — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
+Level 8's monument is centered and grounded on its platform. The facility gains 84 filing cabinets, 10 furnished clerk desks and two intake counters. Wall construction now aligns near-identical room edges, removes overlapping structural panels and joins the court/gallery ceiling more cleanly. The existing brass cells, PA units, heavy doors, timed containment and Sergeant Major encounter remain. **This review branch has not been merged into main.** [Stable main — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
 
-[Changes, native screenshots, tests and launch](V14_6B_301_REPORT.md) · [Builder/tests](tools/level8_v301/README.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md) · [V300 boss integration and art review](V14_6B_300_REPORT.md).
+[Changes, native screenshots, tests and launch](V14_6B_302_REPORT.md) · [Builder/tests](tools/level8_v302/README.md) · [V301 standards/statue pass](V14_6B_301_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md) · [V300 boss integration and art review](V14_6B_300_REPORT.md).
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Ceremonial Inferno for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298/V299/V300/V301 milestones, including completed wings. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
+Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Ceremonial Inferno for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298/V299/V300/V301/V302 milestones, including completed wings. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
 
 The [correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) supersedes the earlier map-preservation objective. The [revised plan](LEVEL8_V297_REDESIGN_PLAN.md) and map were delivered before rebuilding. [Full V297 report and limits](V14_6B_297_REPORT.md) · [Native blueprint](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md).
 
@@ -24,11 +24,11 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 
 | Version | Build |
 | --- | --- |
+| V302 | [Administration and Joins — Centered monument, office furniture and repaired wall construction](MP_SHOOT_V14_6B_302_ADMINISTRATION_AND_JOINS.html) |
 | V301 | [Standards and Statuary — Brass cells, speakers, bronze monument and weighted doors](MP_SHOOT_V14_6B_301_STANDARDS_AND_STATUARY.html) |
 | V300 | [Sergeant Major — Directional two-phase boss](MP_SHOOT_V14_6B_300_SERGEANT_MAJOR.html) |
 | V299 | [Relay Bulkhead — Clear catwalk and enclosed threshold](MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html) |
 | V298 | [Ceremonial Inferno — Level 8 atmosphere, doors and island arena](MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) |
-| V297 | [The Disciplinary Complex — Level 8 facility redesign](MP_SHOOT_V14_6B_297_DISCIPLINARY_COMPLEX.html) |
 
 The current branch retains the five most recent numbered game builds. Music experiments, assets and development notes are kept separately.
 

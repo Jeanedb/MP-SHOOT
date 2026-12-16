@@ -1,0 +1,1170 @@
+{
+  "furniture": {
+    "desks": 10,
+    "cabinets": 84,
+    "counters": 2,
+    "skipped": 18
+  },
+  "placed": [
+    {
+      "id": "admin302-1",
+      "kind": "counter",
+      "x": 7.8,
+      "z": 16.7,
+      "rot": 0,
+      "label": "MOVEMENT REQUESTS",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-2",
+      "kind": "counter",
+      "x": 37.8,
+      "z": 16.7,
+      "rot": 0,
+      "label": "APPEALS / DENIED",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-3",
+      "kind": "cabinet",
+      "x": 10.5,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-4",
+      "kind": "cabinet",
+      "x": 9.46,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-5",
+      "kind": "cabinet",
+      "x": 8.42,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-6",
+      "kind": "cabinet",
+      "x": 7.38,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-7",
+      "kind": "cabinet",
+      "x": 6.34,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-8",
+      "kind": "cabinet",
+      "x": 5.3,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-9",
+      "kind": "cabinet",
+      "x": 4.26,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-10",
+      "kind": "cabinet",
+      "x": 3.2199999999999998,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "COURT RECORD 08",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-11",
+      "kind": "cabinet",
+      "x": 42,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-12",
+      "kind": "cabinet",
+      "x": 40.96,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-13",
+      "kind": "cabinet",
+      "x": 39.92,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-14",
+      "kind": "cabinet",
+      "x": 38.88,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-15",
+      "kind": "cabinet",
+      "x": 37.84,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-16",
+      "kind": "cabinet",
+      "x": 36.8,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-17",
+      "kind": "cabinet",
+      "x": 35.76,
+      "z": -21.77,
+      "rot": 3.141592653589793,
+      "label": "INFRACTIONS 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-19",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 5.54,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-20",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 6.58,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-21",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 7.62,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-22",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 8.66,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-23",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 9.7,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-24",
+      "kind": "desk",
+      "x": -23.3,
+      "z": 8.5,
+      "rot": 0,
+      "label": "INTAKE CLERK",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-30",
+      "kind": "cabinet",
+      "x": -3.15,
+      "z": -57,
+      "rot": 1.5707963267948966,
+      "label": "DUPLICATES 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-31",
+      "kind": "cabinet",
+      "x": -3.15,
+      "z": -58.04,
+      "rot": 1.5707963267948966,
+      "label": "DUPLICATES 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-32",
+      "kind": "cabinet",
+      "x": -3.15,
+      "z": -59.08,
+      "rot": 1.5707963267948966,
+      "label": "DUPLICATES 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-33",
+      "kind": "cabinet",
+      "x": -3.15,
+      "z": -60.12,
+      "rot": 1.5707963267948966,
+      "label": "DUPLICATES 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-34",
+      "kind": "cabinet",
+      "x": -3.1499999999999995,
+      "z": -61.16,
+      "rot": 1.5707963267948966,
+      "label": "DUPLICATES 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-35",
+      "kind": "desk",
+      "x": -7.2,
+      "z": -61.8,
+      "rot": 0,
+      "label": "ARCHIVE CLERK",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-36",
+      "kind": "cabinet",
+      "x": 23,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-37",
+      "kind": "cabinet",
+      "x": 21.96,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-38",
+      "kind": "cabinet",
+      "x": 20.92,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-39",
+      "kind": "cabinet",
+      "x": 19.88,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-40",
+      "kind": "cabinet",
+      "x": 18.84,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-41",
+      "kind": "cabinet",
+      "x": 17.8,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-42",
+      "kind": "cabinet",
+      "x": 16.759999999999998,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-43",
+      "kind": "cabinet",
+      "x": 15.719999999999999,
+      "z": -60.1,
+      "rot": 3.141592653589793,
+      "label": "MOVEMENT 08",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-44",
+      "kind": "desk",
+      "x": 18.2,
+      "z": -42.2,
+      "rot": 0,
+      "label": "FORM 08-B",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-45",
+      "kind": "desk",
+      "x": 31.2,
+      "z": -57.3,
+      "rot": 0,
+      "label": "WARRANT AUDIT",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-46",
+      "kind": "cabinet",
+      "x": 49,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-47",
+      "kind": "cabinet",
+      "x": 47.96,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-48",
+      "kind": "cabinet",
+      "x": 46.92,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-49",
+      "kind": "cabinet",
+      "x": 45.88,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-50",
+      "kind": "cabinet",
+      "x": 44.84,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-51",
+      "kind": "cabinet",
+      "x": 43.8,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-52",
+      "kind": "cabinet",
+      "x": 42.76,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-53",
+      "kind": "cabinet",
+      "x": 41.72,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 08",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-54",
+      "kind": "cabinet",
+      "x": 40.68,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 09",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-55",
+      "kind": "cabinet",
+      "x": 39.64,
+      "z": -53.7,
+      "rot": 3.141592653589793,
+      "label": "READ / SIGN 10",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-56",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -48,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-57",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -46.96,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-58",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -45.92,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-59",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -44.88,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-60",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -43.84,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-61",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -42.8,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-62",
+      "kind": "cabinet",
+      "x": 52.75,
+      "z": -41.76,
+      "rot": -1.5707963267948966,
+      "label": "ORDERS 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-63",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -44,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-64",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -45.04,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-65",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -46.08,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-66",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -47.12,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-67",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -48.16,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-68",
+      "kind": "cabinet",
+      "x": 67.25,
+      "z": -49.2,
+      "rot": 1.5707963267948966,
+      "label": "SUPERSEDED 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-69",
+      "kind": "desk",
+      "x": 62,
+      "z": -47,
+      "rot": 0,
+      "label": "ORDER REVIEW",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-70",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 16,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-71",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 14.96,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-72",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 13.92,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-73",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 12.879999999999999,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-74",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 11.84,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-75",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 10.8,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 06",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-76",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 9.76,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 07",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-77",
+      "kind": "cabinet",
+      "x": 65.65,
+      "z": 8.719999999999999,
+      "rot": 1.5707963267948966,
+      "label": "DISPATCH 08",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-78",
+      "kind": "desk",
+      "x": 48,
+      "z": 15.8,
+      "rot": 0,
+      "label": "DISPATCH CLERK",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-79",
+      "kind": "desk",
+      "x": 60.4,
+      "z": 9,
+      "rot": 1.5707963267948966,
+      "label": "RETURN TO SENDER",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-88",
+      "kind": "cabinet",
+      "x": 70.68,
+      "z": -8.850000000000001,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 09",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-89",
+      "kind": "cabinet",
+      "x": 69.64,
+      "z": -8.850000000000001,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 10",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-90",
+      "kind": "desk",
+      "x": 78,
+      "z": 6.8,
+      "rot": 0,
+      "label": "AUTHORITY CHECK",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-91",
+      "kind": "desk",
+      "x": 89.4,
+      "z": -13.5,
+      "rot": 0,
+      "label": "STRATEGY / FILE COPY",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-92",
+      "kind": "desk",
+      "x": 97.5,
+      "z": -20.5,
+      "rot": 1.5707963267948966,
+      "label": "ROSTER CONTROL",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-93",
+      "kind": "cabinet",
+      "x": 99.25,
+      "z": -26.6,
+      "rot": 1.5707963267948966,
+      "label": "PLANS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-94",
+      "kind": "cabinet",
+      "x": 99.25,
+      "z": -27.64,
+      "rot": 1.5707963267948966,
+      "label": "PLANS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-99",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": -5.2,
+      "rot": 1.5707963267948966,
+      "label": "INCIDENTS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-100",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": -6.24,
+      "rot": 1.5707963267948966,
+      "label": "INCIDENTS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-101",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": -7.28,
+      "rot": 1.5707963267948966,
+      "label": "INCIDENTS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-102",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": 7.9,
+      "rot": 1.5707963267948966,
+      "label": "CORRECTIONS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-103",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": 6.86,
+      "rot": 1.5707963267948966,
+      "label": "CORRECTIONS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-104",
+      "kind": "cabinet",
+      "x": 107.25,
+      "z": 5.82,
+      "rot": 1.5707963267948966,
+      "label": "CORRECTIONS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-105",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 57,
+      "rot": -1.5707963267948966,
+      "label": "CASUALTY FORMS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-106",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 58.04,
+      "rot": -1.5707963267948966,
+      "label": "CASUALTY FORMS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-107",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 59.08,
+      "rot": -1.5707963267948966,
+      "label": "CASUALTY FORMS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-108",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 60.12,
+      "rot": -1.5707963267948966,
+      "label": "CASUALTY FORMS 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-109",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 72,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 01",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-110",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 73.04,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 02",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-111",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 74.08,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 03",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-112",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 75.12,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 04",
+      "top": true,
+      "floor": 0
+    },
+    {
+      "id": "admin302-113",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 76.16,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 05",
+      "top": false,
+      "floor": 0
+    },
+    {
+      "id": "admin302-114",
+      "kind": "cabinet",
+      "x": 142.75,
+      "z": 77.2,
+      "rot": -1.5707963267948966,
+      "label": "COMMENDATIONS 06",
+      "top": false,
+      "floor": 0
+    }
+  ],
+  "skipped": [
+    {
+      "id": "admin302-18",
+      "kind": "cabinet",
+      "x": -38.45,
+      "z": 4.5,
+      "rot": -1.5707963267948966,
+      "label": "INTAKE 01",
+      "top": true,
+      "floor": 0,
+      "reason": "solid"
+    },
+    {
+      "id": "admin302-25",
+      "kind": "cabinet",
+      "x": -20.85,
+      "z": -63,
+      "rot": -1.5707963267948966,
+      "label": "PERSONNEL 01",
+      "top": true,
+      "floor": 0,
+      "reason": "solid"
+    },
+    {
+      "id": "admin302-26",
+      "kind": "cabinet",
+      "x": -20.85,
+      "z": -61.96,
+      "rot": -1.5707963267948966,
+      "label": "PERSONNEL 02",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-27",
+      "kind": "cabinet",
+      "x": -20.85,
+      "z": -60.92,
+      "rot": -1.5707963267948966,
+      "label": "PERSONNEL 03",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-28",
+      "kind": "cabinet",
+      "x": -20.85,
+      "z": -59.88,
+      "rot": -1.5707963267948966,
+      "label": "PERSONNEL 04",
+      "top": true,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-29",
+      "kind": "cabinet",
+      "x": -20.85,
+      "z": -58.84,
+      "rot": -1.5707963267948966,
+      "label": "PERSONNEL 05",
+      "top": false,
+      "floor": 0,
+      "reason": "solid"
+    },
+    {
+      "id": "admin302-80",
+      "kind": "cabinet",
+      "x": 79,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 01",
+      "top": true,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-81",
+      "kind": "cabinet",
+      "x": 77.96,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 02",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-82",
+      "kind": "cabinet",
+      "x": 76.92,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 03",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-83",
+      "kind": "cabinet",
+      "x": 75.88,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 04",
+      "top": true,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-84",
+      "kind": "cabinet",
+      "x": 74.84,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 05",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-85",
+      "kind": "cabinet",
+      "x": 73.8,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 06",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    },
+    {
+      "id": "admin302-86",
+      "kind": "cabinet",
+      "x": 72.76,
+      "z": -8.85,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 07",
+      "top": true,
+      "floor": 0,
+      "reason": "solid"
+    },
+    {
+      "id": "admin302-87",
+      "kind": "cabinet",
+      "x": 71.72,
+      "z": -8.850000000000001,
+      "rot": 3.141592653589793,
+      "label": "COMMAND 08",
+      "top": false,
+      "floor": 0,
+      "reason": "solid"
+    },
+    {
+      "id": "admin302-95",
+      "kind": "cabinet",
+      "x": 99.25,
+      "z": -28.68,
+      "rot": 1.5707963267948966,
+      "label": "PLANS 03",
+      "top": false,
+      "floor": 0,
+      "reason": "floor"
+    },
+    {
+      "id": "admin302-96",
+      "kind": "cabinet",
+      "x": 99.25,
+      "z": -29.720000000000002,
+      "rot": 1.5707963267948966,
+      "label": "PLANS 04",
+      "top": true,
+      "floor": 2,
+      "reason": "spawn/pickup"
+    },
+    {
+      "id": "admin302-97",
+      "kind": "cabinet",
+      "x": 99.25,
+      "z": -30.76,
+      "rot": 1.5707963267948966,
+      "label": "PLANS 05",
+      "top": false,
+      "floor": 2,
+      "reason": "spawn/pickup"
+    },
+    {
+      "id": "admin302-98",
+      "kind": "desk",
+      "x": 92,
+      "z": -6.2,
+      "rot": 3.141592653589793,
+      "label": "SECURITY RECORD",
+      "top": false,
+      "floor": 0,
+      "reason": "door"
+    }
+  ]
+}

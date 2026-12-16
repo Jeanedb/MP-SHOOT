@@ -1,0 +1,19 @@
+CONTENT {"desks":10,"cabinets":84,"counters":2,"skipped":18}
+CAPTURE court-user-angle
+CAPTURE statue-front
+CAPTURE statue-three-quarter
+CAPTURE statue-gallery
+CAPTURE court-intake-counter
+CAPTURE intake-desks
+CAPTURE archive-filing
+CAPTURE registry-desks
+CAPTURE registry-files
+CAPTURE dispatch-records
+CAPTURE command-reception
+CAPTURE security-records
+CAPTURE recovery-files
+CAPTURE office-files
+CAPTURE court-north-vault
+CAPTURE north-circulation
+CAPTURE thermal-joins
+PASS finite native geometry and visual fixtures

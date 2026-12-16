@@ -1,0 +1,24 @@
+const{harness}=require('./harness.cjs');harness(async({page,run,assert,fs,path,output})=>{
+ const content=await run('({furniture:f8.officeStats302,placed:f8.office302,skipped:f8.officeSkipped302})');fs.writeFileSync(path.join(output,'furniture.json'),JSON.stringify(content,null,2));console.log('CONTENT',JSON.stringify(content.furniture));
+ await run('for(const e of enemies)e.alive=false;enemyProjectiles.length=0;f8.captionTime=0;f8.talk=[]');
+ const shot=async(name,px,pz,py,tx,tz,ty=2)=>{await run(`(()=>{const [x,z,y,tx,tz,ty]=${JSON.stringify([px,pz,py,tx,tz,ty])};Object.assign(player,{x,z,y,yaw:Math.atan2(tx-x,z-tz),pitch:Math.atan2(ty-y,Math.hypot(tx-x,tz-z))});updatePresentationHud();render();gl.finish()})()`);await page.screenshot({path:path.join(output,name+'.png')});console.log('CAPTURE',name)};
+ await shot('court-user-angle',24.4,14.7,1.62,23.2,0,5);
+ await shot('statue-front',10,0,1.62,23.2,0,4.7);
+ await shot('statue-three-quarter',12,10,1.62,23.2,0,4.3);
+ await shot('statue-gallery',23.2,-24.8,4.62,23.2,0,4.8);
+ await shot('court-intake-counter',8,8,1.62,7.8,16.7,1.1);
+ await shot('intake-desks',-27,9,1.62,-23.3,8.5,1.1);
+ await shot('archive-filing',-11,-60,1.62,-3.15,-59,1.3);
+ await shot('registry-desks',23,-40,1.62,18.2,-42.2,1.2);
+ await shot('registry-files',28,-56,1.62,19,-60.1,1.7);
+ await shot('dispatch-records',57,15,1.62,65.65,12,1.4);
+ await shot('command-reception',74,0,1.62,78,6.8,1.3);
+ await shot('security-records',96,-1,1.62,92,-6.2,1.2);
+ await shot('recovery-files',149,59,1.62,142.75,59,1.3);
+ await shot('office-files',149,75,1.62,142.75,75,1.3);
+ await shot('court-north-vault',21.6,-16,1.62,21.6,-30,16);
+ await shot('north-circulation',-1,-31,1.62,35,-31,4);
+ await shot('thermal-joins',12,38,1.62,26,60,9);
+ assert(await run('f6.meshes.every(m=>m.data.every(Number.isFinite))'));
+ console.log('PASS finite native geometry and visual fixtures');
+}).catch(e=>{console.error(e);process.exitCode=1});
