@@ -1,0 +1,7 @@
+// Travel speed in world units, rather than snapping a ten-metre leaf with a room-door easing rate.
+function f8HeavyStep301(d,open,dt){if(d.heavyId301==='arenaEntry'&&f8?.phase==='boss'&&d.target===0)return open+(d.target-open)*Math.min(1,dt*6);const delta=d.target-open,rate=(delta>0?2.8:2.5)/(d.sy+.35);return Math.max(0,Math.min(1,open+Math.sign(delta)*Math.min(Math.abs(delta),dt*rate)));}
+const cellDoorBefore301=doorBox;doorBox=d=>{const o=cellDoorBefore301(d);if(activeLevel!==8||!d.cell301)return o;return {...o,mesh:d.cellMesh301,t:f8Art301().brass,tint:F8_FINISH301.brass,em:.25,cell301:true,cellBars301:d.cellBars301};};
+// Body/navigation collision keeps the closed gate solid; 3D rays hit its actual bars.
+const cellRayBefore301=rayBox;rayBox=(ox,oy,oz,dx,dy,dz,o)=>{if(activeLevel!==8||!o.cell301||!o.cellBars301)return cellRayBefore301(ox,oy,oz,dx,dy,dz,o);let best=null;for(const b of o.cellBars301){const h=cellRayBefore301(ox,oy,oz,dx,dy,dz,{x:o.x+b.x,y:o.y+b.y,z:o.z+b.z,sx:b.sx,sy:b.sy,sz:b.sz});if(h&&(!best||h.t<best.t))best={...h,obj:o};}return best;};
+// The native point lights reveal sculpted face/uniform relief; flat room lightmaps still light the architecture.
+const statueDrawBefore301=renderObj;renderObj=(o,vp)=>{if(activeLevel!==8||!o.statue301)return statueDrawBefore301(o,vp);gl.uniform1f(fp115Enabled,0);try{return statueDrawBefore301(o,vp);}finally{gl.uniform1f(fp115Enabled,v14GreyboxActive&&!!fp115LightTexture?1:0);}};

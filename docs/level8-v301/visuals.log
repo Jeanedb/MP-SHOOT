@@ -1,0 +1,14 @@
+CONTENT {"speakers":55,"cells":3,"objects":514,"statueMeshes":4,"statueCover":4}
+CAPTURE statue-front
+CAPTURE statue-three-quarter
+CAPTURE statue-gallery
+CAPTURE statue-inscription
+CAPTURE holding-corridor
+CAPTURE cell-bars
+CAPTURE cell-interior
+CAPTURE holding-performance
+CAPTURE standards-cabinet
+CAPTURE court-speakers
+CAPTURE thermal-speakers
+CAPTURE office-commendations
+PASS finite native geometry and visual fixtures

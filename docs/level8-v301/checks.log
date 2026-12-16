@@ -1,0 +1,12 @@
+PASS 55 finite mounted PA anchors and three dressed cells
+PASS sculpted statue intercepts native shots as metal cover inside the previous podium footprint
+PASS actual native blast-door opening 2.8 units/s, closing 2.5 units/s, hardware alignment, full stops and pause
+PASS ordinary blast door still responds to native interaction
+PASS six containment shutters/rear seal excluded; scripted deadlines and boss seal closure retained
+PASS cell 1 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 2 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 3 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS compatible checkpoint restores door pose and rebuilds cell meshes, speaker anchors and finishes
+PASS finite native meshes / batching {"sourceObjects":4290,"meshes":249,"batches":361,"content":{"speakers":55,"cells":3,"objects":514,"statueMeshes":4,"statueCover":4},"vertices":72903}
+PASS earlier Floor 1 startup/update/render
+PASS earlier Floor 7 startup/update/render

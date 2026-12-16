@@ -1,0 +1,6 @@
+MP_SHOOT_V14_6B_301_STANDARDS_AND_STATUARY.html 56404172 bytes
+PASS earlier source byte-preserved except metadata and one guarded Floor8 door branch
+PASS layout, IDs, guards, lava, timing/controller, checkpoint format, bridges and entire V300 boss/atlas integration preserved
+PASS shipping JavaScript syntax and absence of test bridge
+PASS deterministic rebuild from retained V300
+HTML 56404172 bytes SHA256 cd7230c913299b25a8602017783634f106511c9447aa522ac325b0c8afb0cedb
