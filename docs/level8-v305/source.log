@@ -1,0 +1,7 @@
+MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html 56456040 bytes
+PASS shared engine/earlier-floor source preserved except version metadata
+PASS complete boss/atlas, containment, bridges, statue, cells/PA, weighted doors, offices and structural repairs retained
+PASS room footprint (one renamed exit room), guards and embedded assets unchanged
+PASS JavaScript syntax and no shipping test bridge
+PASS deterministic rebuild from retained V304
+HTML 56456040 bytes SHA256 dd6d0403c762d574eeff9e91dcbb9b085fadcf0cf970e0f453207693b46c9f44

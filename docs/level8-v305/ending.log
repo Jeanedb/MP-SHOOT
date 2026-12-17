@@ -1,0 +1,9 @@
+PASS release and completion unavailable before victory
+PASS actual boss death releases station, preserves rear/elevator lockout and cannot prematurely complete
+PASS actual E retracts bolts/lever/lids, pause freezes motion, native shot sees covered floor then the deep shaft bed
+PASS open hatch waits indefinitely for deliberate entry
+PASS Retry reconstructs release state and moving hardware pose
+PASS actual W enters chute; controlled descent pauses, preserves health and completes native campaign exactly once
+PASS native campaign reader and real page reload/Continue restore defeated boss/release; malformed release and live-boss victory snapshots rejected
+PASS descent camera agrees at 60fps/20fps and does not finish early
+PASS restart resets the ending and earlier floors remain isolated

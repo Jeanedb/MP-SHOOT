@@ -1,0 +1,16 @@
+{
+  "file": "MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html",
+  "bytes": 56456040,
+  "sha256": "dd6d0403c762d574eeff9e91dcbb9b085fadcf0cf970e0f453207693b46c9f44",
+  "baseline": "6239bca6eeebccb5165e180d84541be460ffb27e",
+  "branch": "level8/downward-reassignment",
+  "checks": {
+    "ending": "9 native in-game checks passed on final build, including real reload/Continue",
+    "live-standard": "Full normal-supply route and chute completion passed before final restore-only seal/validation tightening; final ending suite covers that tightening",
+    "source": "Final syntax, system/asset preservation and deterministic rebuild passed"
+  },
+  "limits": [
+    "Broader V304 regression suites retained but not all rerun for V305.",
+    "Direct Windows/Edge file launch, hardware FPS and human audio/navigation review remain manual."
+  ]
+}
