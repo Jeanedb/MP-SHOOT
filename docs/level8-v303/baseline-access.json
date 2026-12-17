@@ -1,0 +1,502 @@
+{
+  "gates": [
+    {
+      "id": "intake",
+      "x": -39.20000000000002,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "courtWest",
+      "x": -0.8000000000000114,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "northIntake",
+      "x": -29.599999999999994,
+      "z": -12.8,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "barracks",
+      "x": -27.200000000000017,
+      "z": -30.400000000000002,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "washrooms",
+      "x": -28.80000000000001,
+      "z": -54.400000000000006,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "archive",
+      "x": -12,
+      "z": -54.400000000000006,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "washArchive",
+      "x": -21.599999999999994,
+      "z": -60.800000000000004,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "casualty",
+      "x": -36,
+      "z": -40,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "holding",
+      "x": -8.800000000000011,
+      "z": -44,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "registry",
+      "x": 12,
+      "z": -44,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "reading",
+      "x": 36,
+      "z": -44.800000000000004,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "cell-58_-30.5",
+      "x": -2.8000000000000114,
+      "z": -46.400000000000006,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "cell-58_-19.5",
+      "x": 6,
+      "z": -46.400000000000006,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "cell-50_-19.5",
+      "x": 6,
+      "z": -40,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "courtSouth",
+      "x": 21.599999999999994,
+      "z": 19.200000000000003,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "dispatch",
+      "x": 44,
+      "z": 8,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "kit",
+      "x": -29.599999999999994,
+      "z": 12.8,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "property",
+      "x": -39.20000000000002,
+      "z": 20,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "kitReturn",
+      "x": -20,
+      "z": 20.8,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "maintenance",
+      "x": -20,
+      "z": 33.6,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "workshop",
+      "x": -23.200000000000017,
+      "z": 40,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "workshopDeck",
+      "x": -10.400000000000006,
+      "z": 51.2,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "foundry",
+      "x": 21.599999999999994,
+      "z": 33.6,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "plantReturn",
+      "x": 60,
+      "z": 49.6,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "commandMain",
+      "x": 66.4,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "commandNorth",
+      "x": 66.4,
+      "z": -31.200000000000003,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "strategy",
+      "x": 76,
+      "z": -9.600000000000001,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "security",
+      "x": 84,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "strategySecurity",
+      "x": 96.8,
+      "z": -9.600000000000001,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S1",
+      "x": 128,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S2",
+      "x": 148,
+      "z": 14,
+      "base": 0,
+      "floors": [
+        0,
+        0.20000000000000018
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S3",
+      "x": 104,
+      "z": 33,
+      "base": 0,
+      "floors": [
+        0,
+        0.1999999999999993
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S4",
+      "x": 96,
+      "z": 42,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S5",
+      "x": 104,
+      "z": 60,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "S6",
+      "x": 128,
+      "z": 60,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "arenaEntry",
+      "x": 170,
+      "z": 60,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "arenaExit",
+      "x": 212,
+      "z": 60,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "northReinforcement",
+      "x": 186,
+      "z": 42,
+      "base": 0,
+      "floors": [
+        0,
+        1.8
+      ],
+      "obstacles": [
+        {
+          "x": 186,
+          "y": 16.75,
+          "z": 42,
+          "sx": 3.5,
+          "sy": 26.5,
+          "sz": 0.6,
+          "tag": "header",
+          "material": 3
+        }
+      ]
+    },
+    {
+      "id": "southReinforcement",
+      "x": 198,
+      "z": 80,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    },
+    {
+      "id": "rear296",
+      "x": 108,
+      "z": 0,
+      "base": 0,
+      "floors": [
+        0,
+        0
+      ],
+      "obstacles": []
+    }
+  ],
+  "blockedItems": [
+    {
+      "id": "F8_297_health_large_-91_7",
+      "x": -51.20000000000002,
+      "z": 5.6000000000000005,
+      "obstacles": [
+        {
+          "x": -49.60000000000002,
+          "y": 1.06,
+          "z": 5.6000000000000005,
+          "sx": 4,
+          "sy": 0.16,
+          "sz": 1.7600000000000002
+        }
+      ]
+    },
+    {
+      "id": "F8_297_ammo_smg_-67_-8",
+      "x": -32,
+      "z": -6.4,
+      "obstacles": [
+        {
+          "x": -31.200000000000017,
+          "y": 1.06,
+          "z": -7.2,
+          "sx": 4,
+          "sy": 0.16,
+          "sz": 1.7600000000000002
+        }
+      ]
+    },
+    {
+      "id": "F8_297_armour_heavy_29_-63",
+      "x": 44.8,
+      "z": -50.400000000000006,
+      "obstacles": [
+        {
+          "x": 44.8,
+          "y": 1.06,
+          "z": -50.400000000000006,
+          "sx": 4,
+          "sy": 0.16,
+          "sz": 1.7600000000000002
+        }
+      ]
+    }
+  ]
+}

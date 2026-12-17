@@ -1,0 +1,29 @@
+{
+  "structural": {
+    "before": 314,
+    "overlaps": 69,
+    "after": 321,
+    "remaining": 0,
+    "samples": 877
+  },
+  "monument": {
+    "p": {
+      "x": 23.200000000000003,
+      "z": 0,
+      "x0": 16.8,
+      "x1": 29.6,
+      "z0": -12.8,
+      "z1": 12.8
+    },
+    "x": 23.200000000000003,
+    "z": 0,
+    "width": 8.8,
+    "depth": 6.4
+  },
+  "office": {
+    "desks": 10,
+    "cabinets": 82,
+    "counters": 2,
+    "skipped": 20
+  }
+}

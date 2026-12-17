@@ -1,0 +1,27 @@
+const{harness}=require('./harness.cjs');harness(async({page,run,assert,fs,path,output})=>{
+ const content=await run('({cleanup:f8.cleanup303,legacy:f8.legacyPlaced303,pickupMoves:f8.pickupMoves303,office:f8.officeStats302})');fs.writeFileSync(path.join(output,'cleanup.json'),JSON.stringify(content,null,2));console.log('CONTENT',JSON.stringify(content.cleanup));
+ await run('for(const e of enemies)e.alive=false;enemyProjectiles.length=0;f8.captionTime=0;f8.talk=[]');
+ const shot=async(name,px,pz,py,tx,tz,ty=2)=>{await run(`(()=>{const [x,z,y,tx,tz,ty]=${JSON.stringify([px,pz,py,tx,tz,ty])};Object.assign(player,{x,z,y,yaw:Math.atan2(tx-x,z-tz),pitch:Math.atan2(ty-y,Math.hypot(tx-x,tz-z))});updatePresentationHud();render();gl.finish()})()`);await page.screenshot({path:path.join(output,name+'.png')});console.log('CAPTURE',name)};
+ await shot('entrance-authority',-55.3,-.2,1.62,-39.2,0,9.5);
+ await shot('entrance-directory',-49,-5.9,1.62,-48.8,-8.72,1.43);
+ await shot('honours-gallery',-29.6,-14.5,1.62,-29.6,-25,2.5);
+ await shot('honours-portraits',-32,-21,1.62,-38.7,-21.7,2.0);
+ await shot('regulations',-29,-22,1.62,-20.22,-21.7,2.5);
+ await run('f6.gates.barracks.open=f6.gates.barracks.target=1');
+ await shot('barracks-entrance',-28.6,-37.7,1.62,-27.2,-30.4,2.0);
+ await shot('barracks-lockers',-32.8,-44.2,1.62,-35.35,-47.5,1.4);
+ await shot('casualty-treatment',-40.1,-40.6,1.62,-49.6,-40.8,2.0);
+ await shot('casualty-policy',-43,-40,1.62,-43.2,-49.35,3.0);
+ await run('f6.gates.washArchive.open=f6.gates.washArchive.target=1');
+ await shot('washroom-door-clear',-26.8,-58.3,1.62,-21.6,-60.8,1.3);
+ await shot('washroom-basins',-25,-62,1.62,-24,-66.45,1.1);
+ await shot('archive-shelves',-21.2,-60.5,1.62,-12.8,-60.5,1.6);
+ await shot('archive-documents',-11,-59,1.62,-7.2,-61.8,1.15);
+ await shot('boot-inspection',-34.4,20.9,1.62,-36.1,25.7,1.2);
+ await shot('holding-back-solid',2.7,-31,1.62,5.9,-35.2,2.2);
+ await run('f6.gates.northReinforcement.open=f6.gates.northReinforcement.target=1');
+ await shot('arena-door-threshold',186,44.5,3.42,186,39.5,2.8);
+ await shot('court-retained',12,10,1.62,23.2,0,4.3);
+ assert(await run('f6.meshes.every(m=>m.data.every(Number.isFinite))'));
+ console.log('PASS finite native geometry / requested visual fixtures');
+}).catch(e=>{console.error(e);process.exitCode=1});

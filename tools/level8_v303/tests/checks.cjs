@@ -1,0 +1,47 @@
+const{harness}=require('./harness.cjs');
+harness(async({page,run,step,assert,fs,path,output})=>{
+ assert(await run('JSON.stringify(F6_ROOMS256)===JSON.stringify(F8_ROOMS294)'));console.log('PASS fresh Level8 shared room metadata matches the normalized shell');
+ await run('for(const e of enemies)e.alive=false;enemyProjectiles.length=0');
+ assert(await run('f8.pa301.length===55&&f8.cells301.length===3&&f8.pa301.every(p=>[p.x,p.y,p.z,p.rot,p.scale].every(Number.isFinite))'));
+ console.log('PASS 55 finite mounted PA anchors and three dressed cells');
+ await run('Object.assign(player,{x:12,z:0,y:1.62,yaw:Math.PI/2,pitch:Math.atan2(6-1.62,21.6-12)})');assert(await run('shootRay()?.obj?.statueSolid301&&impactMaterial154(shootRay().obj)==="metal"'));assert(await run('objects.filter(o=>o.statueSolid301).every(o=>o.x-o.sx/2>=18.8&&o.x+o.sx/2<=27.6&&o.z-o.sz/2>=-3.2&&o.z+o.sz/2<=3.2)'));console.log('PASS sculpted statue intercepts native shots as metal cover inside the centered plinth footprint');await run('Object.assign(player,{x:-48,z:0,y:1.62})');
+ await run('Object.assign(f6.gates.courtWest,{open:0,target:1})');await step(1);
+ assert(Math.abs(await run('f6.gates.courtWest.open*(f6.gates.courtWest.sy+.35)')-2.8)<.01);
+ assert(await run('f8.doorHardware.filter(q=>q.d===f6.gates.courtWest).every(q=>Math.abs(q.o.y-q.y-2.8)<.01)'));
+ await step(3);assert.equal(await run('f6.gates.courtWest.open'),1);
+ await run('f6.gates.courtWest.target=0');await step(1);assert(Math.abs(await run('(1-f6.gates.courtWest.open)*(f6.gates.courtWest.sy+.35)')-2.5)<.01);
+ const paused=await run('f6.gates.courtWest.open');await run('uiPaused=true');await step(1);assert.equal(await run('f6.gates.courtWest.open'),paused);await run('uiPaused=false');await step(4);assert.equal(await run('f6.gates.courtWest.open'),0);
+ console.log('PASS actual native blast-door opening 2.8 units/s, closing 2.5 units/s, hardware alignment, full stops and pause');
+ await run('Object.assign(player,{x:f6.gates.courtWest.x-1.2,z:f6.gates.courtWest.z,y:1.62});interact()');assert.equal(await run('f6.gates.courtWest.target'),1);
+ await step(4);assert.equal(await run('f6.gates.courtWest.open'),1);console.log('PASS ordinary blast door still responds to native interaction');
+ assert(await run('["S1","S2","S3","S4","S5","S6","rear296"].every(id=>!f6.gates[id].f8Heavy301)'));
+ const seal=await run('(()=>{const d=f6.gates.arenaEntry,phase=f8.phase;f8.phase="boss";d.target=0;const n=f8HeavyStep301(d,1,.02);f8.phase=phase;return n;})()');assert(Math.abs(seal-.88)<1e-8);
+ await run('Object.assign(player,{x:114,z:0,y:1.62});f8StartLock296("A")');await step(1);
+ assert(await run('f8.plans.map(p=>p.deadline).join(",")==="12,24,42"&&Math.abs(f8.lockClock-1)<.001'));
+ const d=await run('({u:f6.gates.S1.open,t:f6.gates.S1.sy+.35})');const threshold=1.85/d.t;assert(Math.abs(d.u-(threshold+(1-threshold)*11/12))<.001);
+ console.log('PASS six containment shutters/rear seal excluded; scripted deadlines and boss seal closure retained');
+ await run('startLevel8(null,true)');await step(2.5);await run('for(const e of enemies)e.alive=false;enemyProjectiles.length=0');
+ for(let i=0;i<3;i++){
+  const result=await run(`(()=>{const c=F8_CELLS301[${i}],d=f6.gates[c.id],o=doorBox(d),x=d.x+d.cellBars301[0].x,gap=x+.12,z=d.z+c.sign*1.0;return {post:!!rayBox(x,1.2,z,0,0,-c.sign,o),gap:!!rayBox(gap,1.2,z,0,0,-c.sign,o),body:blocked(d.x,d.z,.3),see:lineClear3D(gap,1.2,z,gap,1.2,d.z-c.sign)};})()`);
+  assert.deepEqual(result,{post:true,gap:false,body:true,see:true});
+  await run(`(()=>{const c=F8_CELLS301[${i}],d=f6.gates[c.id];Object.assign(player,{x:d.x,z:d.z+c.sign*1.1,y:1.62});if(nearDoor()!==d)throw Error('Cell E target');interact();})()`);await step(1.5);
+  const moved=await run(`(()=>{const c=F8_CELLS301[${i}],d=f6.gates[c.id],goal=d.z-c.sign*1.40;player.yaw=c.sign>0?0:Math.PI;keys.KeyW=true;for(let n=0;n<80&&Math.abs(player.z-goal)>.16;n++)update(.02);keys.KeyW=false;return {z:player.z,goal,open:d.open};})()`);assert(Math.abs(moved.z-moved.goal)<.25,JSON.stringify(moved));
+  console.log('PASS cell '+(i+1)+' closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance');
+ }
+ await run('Object.assign(f6.gates.courtWest,{open:.46,target:1});Object.assign(player,{x:10,z:0,y:1.62});f8Checkpoint296("Door restore",10,0)');const old=await run('checkpoint8294.gates.courtWest.open');await run('f8Retry294()');assert.equal(await run('f6.gates.courtWest.open'),old);assert(await run('f6.gates.courtWest.f8Heavy301&&f6.gates["cell-58_-30.5"].cell301&&f8.pa301.length===55'));console.log('PASS compatible checkpoint restores door pose and rebuilds cell meshes, speaker anchors and finishes');
+ await run('Object.assign(player,{x:8,z:1.6,y:1.62,yaw:Math.PI/2,pitch:.3});render();gl.finish()');const perf=await run('({sourceObjects:objects.length,meshes:f6.meshes.length,batches:mechanicalRenderBatches.length,content:f8.contentStats301,vertices:f6.meshes.reduce((s,m)=>s+m.count,0)})');fs.writeFileSync(path.join(output,'geometry.json'),JSON.stringify(perf,null,2));assert(await run('f6.meshes.every(m=>m.data.every(Number.isFinite))'));console.log('PASS finite native meshes / batching',JSON.stringify(perf));
+
+ const structural=await run(`(()=>{const {before,after}=f8.wallAudit302,groups=new Map();for(const r of before.records){const k=r.axis+'|'+r.p.toFixed(5);if(!groups.has(k))groups.set(k,{a:[],b:[]});groups.get(k).a.push(r);}for(const r of after.records)groups.get(r.axis+'|'+r.p.toFixed(5)).b.push(r);let samples=0;const inside=(r,x,y)=>x>r.lo-1e-7&&x<r.hi+1e-7&&y>r.base-1e-7&&y<r.top+1e-7;for(const {a,b}of groups.values()){const xs=[...new Set(a.flatMap(r=>[r.lo,r.hi]))].sort((a,b)=>a-b),ys=[...new Set(a.flatMap(r=>[r.base,r.top]))].sort((a,b)=>a-b);for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){const x=(xs[i-1]+xs[i])/2,y=(ys[j-1]+ys[j])/2;if(xs[i]-xs[i-1]<.00001)continue;samples++;if(a.some(r=>inside(r,x,y))!==b.some(r=>inside(r,x,y)))throw Error('wall union changed');}}return {before:before.walls,overlaps:before.overlaps.length,after:after.walls,remaining:after.overlaps.length,samples};})()`);
+ assert.equal(structural.remaining,0);assert(structural.overlaps>50);console.log('PASS native structural rectangle union preserved and zero overlaps',JSON.stringify(structural));
+ const monument=await run(`(()=>{const p=f8MonumentPlatform302(),base=objects.find(o=>o.content301==='statue-plinth'&&Math.abs(o.sy-.34)<.001);return {p,x:base.x,z:base.z,width:base.sx,depth:base.sz};})()`);
+ assert(Math.abs(monument.x-monument.p.x)<1e-6&&Math.abs(monument.z-monument.p.z)<1e-6);assert(Math.abs(monument.x-23.2)<1e-6);assert.equal(monument.z,0);console.log('PASS monument centered between lava channels at (23.2,0), equal platform clearance');
+ assert(await run(`(()=>{const u=f8.office302;return f8.officeStats302.cabinets>=70&&f8.officeStats302.desks>=8&&u.every(q=>{const b=f8OfficeBounds302(q,q.kind);return [b.x0,b.x1].every(x=>[b.z0,b.z1].every(z=>Math.abs(f8Floor295(x,z)-q.floor)<.04));})&&u.every(q=>q.x<170);})()`));
+ console.log('PASS office furniture on safe level floor and outside arena/timed corridor',JSON.stringify(await run('f8.officeStats302')));
+ await run(`(()=>{const u=f8.office302.find(u=>u.kind==='cabinet'),o=objects.find(o=>o.office302===u.id&&o.solid);if(!nearbyCollision(o.x,o.z,.25).some(q=>q.office302===u.id))throw Error('cabinet collision missing');})()`);
+ console.log('PASS native filing-cabinet body collision');
+ const roofJoins=await run(`(()=>{const roofs=objects.filter(o=>o.roof302).map(o=>o.roof302),walls=objects.filter(o=>o.wall302).map(o=>o.wall302);let samples=0;for(const r of roofs){if(r.x1-r.x0<1e-5||r.z1-r.z0<1e-5)throw Error('microscopic roof tile');for(const [axis,p,lo,hi,side]of [['v',r.x0,r.z0,r.z1,-1],['v',r.x1,r.z0,r.z1,1],['h',r.z0,r.x0,r.x1,-1],['h',r.z1,r.x0,r.x1,1]])for(let q=lo+.02;q<hi;q+=2){const x=axis==='v'?p+side*.02:q,z=axis==='h'?p+side*.02:q;if(F8_ROOMS294.some(a=>x>a[1]&&x<a[3]&&z>a[2]&&z<a[4]))continue;samples++;if(!walls.some(w=>w.axis===axis&&Math.abs(w.p-p)<1e-4&&q>=w.lo-1e-4&&q<=w.hi+1e-4&&w.base<=r.ceiling-.01&&w.top>=r.ceiling-.0001))throw Error('exterior roof/wall gap '+JSON.stringify({axis,p,q,ceiling:r.ceiling}));}}let minY=Infinity;for(const o of objects.filter(o=>o.statue301))for(let i=1;i<o.mesh.data.length;i+=8)minY=Math.min(minY,o.mesh.data[i]);return {exteriorSamples:samples,sculptBottom:minY};})()`);assert(roofJoins.exteriorSamples>500);assert(Math.abs(roofJoins.sculptBottom-1.52)<.001);console.log('PASS exterior walls contact their roofs; no sliver roof tiles; statue soles contact plinth',JSON.stringify(roofJoins));
+
+ const officeBefore=await run('JSON.stringify(f8.office302)');await run('Object.assign(player,{x:10,z:0,y:1.62});f8Checkpoint296("Administration restore",10,0);f8Retry294()');assert.equal(await run('JSON.stringify(f8.office302)'),officeBefore);assert.equal(await run('f8.wallAudit302.after.overlaps.length'),0);console.log('PASS checkpoint reconstructs identical furniture and cleaned shell');
+ fs.writeFileSync(path.join(output,'structure-and-content.json'),JSON.stringify({structural,monument,office:await run('f8.officeStats302')},null,2));
+ for(const floor of [1,7]){await run(`startCampaignFloor191(${floor});update(.02);render();gl.finish()`);assert.equal(await run('activeLevel'),floor);console.log('PASS earlier Floor '+floor+' startup/update/render');}
+}).catch(e=>{console.error(e);process.exitCode=1});

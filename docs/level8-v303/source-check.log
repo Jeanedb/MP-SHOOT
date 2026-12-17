@@ -1,0 +1,7 @@
+MP_SHOOT_V14_6B_303_AUTHORITY_AND_REPAIR.html 56431507 bytes
+PASS shared rendering, physics, earlier floors and pre-Level8 source byte-preserved except build metadata
+PASS authored campaign footprint/IDs/guards, checkpoint format, containment controller, bridges, entire boss/atlas and centered court monument preserved
+PASS original cells/PA audio anchors/weighted doors, V302 structural union and office constructors retained; repairs are scoped to Level8 construction
+PASS shipping JavaScript syntax and no test bridge
+PASS deterministic rebuild from retained V302
+HTML 56431507 bytes SHA256 a14fed7656a20dcf652a1a4b66ecd05753bdce95c76f31cba91eebb501d011b0

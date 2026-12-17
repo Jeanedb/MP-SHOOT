@@ -1,0 +1,13 @@
+{
+  "sourceObjects": 8768,
+  "meshes": 257,
+  "batches": 579,
+  "content": {
+    "speakers": 55,
+    "cells": 3,
+    "objects": 512,
+    "statueMeshes": 4,
+    "statueCover": 4
+  },
+  "vertices": 89283
+}

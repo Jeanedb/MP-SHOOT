@@ -1,0 +1,2 @@
+PASS exact uninstrumented shipping HTML starts Floor 8 in Chromium with all outbound requests blocked; no page errors or network dependencies
+LIMIT managed browser blocks direct file://; Windows/Edge local launch remains manual verification

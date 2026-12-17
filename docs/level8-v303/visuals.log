@@ -1,0 +1,19 @@
+CONTENT {"legacyFurniture":27,"papers":55,"relocatedSupplies":2}
+CAPTURE entrance-authority
+CAPTURE entrance-directory
+CAPTURE honours-gallery
+CAPTURE honours-portraits
+CAPTURE regulations
+CAPTURE barracks-entrance
+CAPTURE barracks-lockers
+CAPTURE casualty-treatment
+CAPTURE casualty-policy
+CAPTURE washroom-door-clear
+CAPTURE washroom-basins
+CAPTURE archive-shelves
+CAPTURE archive-documents
+CAPTURE boot-inspection
+CAPTURE holding-back-solid
+CAPTURE arena-door-threshold
+CAPTURE court-retained
+PASS finite native geometry / requested visual fixtures
