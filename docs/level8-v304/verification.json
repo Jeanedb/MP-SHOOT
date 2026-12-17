@@ -1,0 +1,52 @@
+{
+  "html": "MP_SHOOT_V14_6B_304_STRUCTURAL_ENCLOSURES.html",
+  "bytes": 56444224,
+  "sha256": "d2de9c5d902ce529dd5c39aa0577fe4332947122ce6f5cda52fcc380947d7a06",
+  "browser": "/usr/bin/chromium / ANGLE SwiftShader",
+  "checks": {
+    "source": {
+      "log": "source.log",
+      "passMessages": 5
+    },
+    "structure": {
+      "log": "structure.log",
+      "passMessages": 6
+    },
+    "access": {
+      "log": "access.log",
+      "passMessages": 20
+    },
+    "checks": {
+      "log": "checks.log",
+      "passMessages": 19
+    },
+    "mechanics": {
+      "log": "mechanics.log",
+      "passMessages": 20
+    },
+    "live-standard": {
+      "log": "live-standard.log",
+      "passMessages": 3
+    },
+    "profile": {
+      "log": "profile.log",
+      "passMessages": 1
+    },
+    "offline": {
+      "log": "offline.log",
+      "passMessages": 1
+    },
+    "visuals": {
+      "log": "visuals.log",
+      "passMessages": 0
+    }
+  },
+  "deliveryBranch": "level8/structural-enclosures",
+  "baseline": "1246858abdf6f98d012879b82d304b6931cb4c85",
+  "mainBefore": "e3fc1efd9f18e9b8f8997ae3f6b02647f9e2e7be",
+  "limits": [
+    "Exact uninstrumented bytes tested over loopback; direct Windows/Edge file launch remains manual.",
+    "Software render timing is not a hardware FPS guarantee.",
+    "Human navigation/audio review remains."
+  ]
+}

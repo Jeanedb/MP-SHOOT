@@ -1,0 +1,3 @@
+METRICS {"baseline":{"calls":777,"vertices":277227,"softwareFrameMs":13.3,"sourceObjects":8768,"batches":579},"candidate":{"calls":791,"vertices":280107,"softwareFrameMs":14.73,"sourceObjects":8897,"batches":592},"callRatio":1.018018018018018,"vertexRatio":1.0103885985131318}
+PASS native court view draw/geometry budget compared with V303 {"baseline":{"calls":777,"vertices":277227,"softwareFrameMs":13.3,"sourceObjects":8768,"batches":579},"candidate":{"calls":791,"vertices":280107,"softwareFrameMs":14.73,"sourceObjects":8897,"batches":592},"callRatio":1.018018018018018,"vertexRatio":1.0103885985131318}
+Software Chromium timings are diagnostic, not a Windows hardware FPS guarantee.

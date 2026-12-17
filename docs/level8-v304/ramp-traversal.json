@@ -1,0 +1,963 @@
+{
+  "archWalks": [
+    {
+      "rooms": [
+        "Kit examination",
+        "Maintenance stores"
+      ],
+      "q": -28,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Kit examination",
+        "Maintenance stores"
+      ],
+      "q": -24.400000000000002,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Kit examination",
+        "Maintenance stores"
+      ],
+      "q": -20.8,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -34.4,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -32.800000000000004,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -31.200000000000003,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "North intake passage",
+        "North circulation"
+      ],
+      "q": -29.6,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "North intake passage",
+        "North circulation"
+      ],
+      "q": -28.8,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "North intake passage",
+        "North circulation"
+      ],
+      "q": -28,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "Outer command arcade"
+      ],
+      "q": -3.2,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "Outer command arcade"
+      ],
+      "q": 0.40000000000000013,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "Outer command arcade"
+      ],
+      "q": 4,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "West service aisle"
+      ],
+      "q": 8.8,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "West service aisle"
+      ],
+      "q": 10.4,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Personnel processing",
+        "West service aisle"
+      ],
+      "q": 12,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -13.600000000000001,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -11.600000000000001,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ],
+      "q": -9.600000000000001,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Outer command arcade",
+        "West service aisle"
+      ],
+      "q": -18.400000000000002,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "Outer command arcade",
+        "West service aisle"
+      ],
+      "q": -14.8,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "Outer command arcade",
+        "West service aisle"
+      ],
+      "q": -11.200000000000001,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "South cloister"
+      ],
+      "q": 20.8,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "South cloister"
+      ],
+      "q": 24.400000000000002,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "South cloister"
+      ],
+      "q": 28,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "Thermal north deck"
+      ],
+      "q": 34.4,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "Thermal north deck"
+      ],
+      "q": 36.8,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "West service aisle",
+        "Thermal north deck"
+      ],
+      "q": 39.2,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "Corrective holding",
+        "West north gallery ramp"
+      ],
+      "q": -8,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Corrective holding",
+        "West north gallery ramp"
+      ],
+      "q": -4.800000000000001,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Corrective holding",
+        "West north gallery ramp"
+      ],
+      "q": -1.6,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "West court landing",
+        "Outer command arcade"
+      ],
+      "q": -8,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "West court landing",
+        "Outer command arcade"
+      ],
+      "q": -4.800000000000001,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "West court landing",
+        "Outer command arcade"
+      ],
+      "q": -1.6,
+      "steps": 24,
+      "distance": 0.11599999999999255
+    },
+    {
+      "rooms": [
+        "Movement registry",
+        "North circulation"
+      ],
+      "q": 20.8,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Movement registry",
+        "North circulation"
+      ],
+      "q": 24.400000000000002,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Movement registry",
+        "North circulation"
+      ],
+      "q": 28,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 18.400000000000002,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 22,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 25.6,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 60.800000000000004,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 63.2,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ],
+      "q": 65.60000000000001,
+      "steps": 24,
+      "distance": 0.11600000000002808
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "North circulation"
+      ],
+      "q": 36.800000000000004,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "North circulation"
+      ],
+      "q": 40,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "North circulation"
+      ],
+      "q": 43.2,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "East north gallery ramp"
+      ],
+      "q": 44.800000000000004,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "East north gallery ramp"
+      ],
+      "q": 48,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "East north gallery ramp"
+      ],
+      "q": 51.2,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "East court ramp",
+        "Dispatch concourse"
+      ],
+      "q": 44.800000000000004,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "East court ramp",
+        "Dispatch concourse"
+      ],
+      "q": 48,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "East court ramp",
+        "Dispatch concourse"
+      ],
+      "q": 51.2,
+      "steps": 24,
+      "distance": 0.1159999999999819
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "Orders archive"
+      ],
+      "q": -52,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "Orders archive"
+      ],
+      "q": -50.800000000000004,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Warrant reading room",
+        "Orders archive"
+      ],
+      "q": -49.6,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "North command link"
+      ],
+      "q": 56.800000000000004,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "North command link"
+      ],
+      "q": 60.400000000000006,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "North command link"
+      ],
+      "q": 64,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "Orders archive passage"
+      ],
+      "q": -40.800000000000004,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "Orders archive passage"
+      ],
+      "q": -38.400000000000006,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Orders archive",
+        "Orders archive passage"
+      ],
+      "q": -36,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "North command link",
+        "Command strategy hall"
+      ],
+      "q": -33.6,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "North command link",
+        "Command strategy hall"
+      ],
+      "q": -31.200000000000003,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "North command link",
+        "Command strategy hall"
+      ],
+      "q": -28.8,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Orders archive passage",
+        "Command strategy hall"
+      ],
+      "q": 68.8,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive passage",
+        "Command strategy hall"
+      ],
+      "q": 71.2,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Orders archive passage",
+        "Command strategy hall"
+      ],
+      "q": 73.60000000000001,
+      "steps": 24,
+      "distance": 0.11599999999994282
+    },
+    {
+      "rooms": [
+        "Containment Failure",
+        "Recovery"
+      ],
+      "q": 61.6,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Containment Failure",
+        "Recovery"
+      ],
+      "q": 64.4,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Containment Failure",
+        "Recovery"
+      ],
+      "q": 67.2,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Sergeant Major office"
+      ],
+      "q": 148,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Sergeant Major office"
+      ],
+      "q": 150,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Sergeant Major office"
+      ],
+      "q": 152,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Final approach"
+      ],
+      "q": 56.800000000000004,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Final approach"
+      ],
+      "q": 60,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    },
+    {
+      "rooms": [
+        "Recovery",
+        "Final approach"
+      ],
+      "q": 63.2,
+      "steps": 24,
+      "distance": 0.1159999999999286
+    }
+  ],
+  "rays": [
+    {
+      "name": "Inspection platform",
+      "walkBlocked": false,
+      "shotY": 1.8,
+      "g": 1.8,
+      "localT": 1.6199999999999999,
+      "exitNormal": 1,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Inspection access ramp",
+      "walkBlocked": false,
+      "shotY": 0.899999999999999,
+      "g": 0.9,
+      "localT": 1.620000000000001,
+      "exitNormal": 0.9756097560975611,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "West north gallery ramp",
+      "walkBlocked": false,
+      "shotY": 1.5,
+      "g": 1.5000000000000018,
+      "localT": 1.6200000000000019,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "West court ramp",
+      "walkBlocked": false,
+      "shotY": 1.4999999999999991,
+      "g": 1.4999999999999991,
+      "localT": 1.62,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "East north gallery ramp",
+      "walkBlocked": false,
+      "shotY": 1.5,
+      "g": 1.5000000000000018,
+      "localT": 1.6200000000000019,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "East court ramp",
+      "walkBlocked": false,
+      "shotY": 1.4999999999999991,
+      "g": 1.4999999999999991,
+      "localT": 1.62,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Thermal west ascent",
+      "walkBlocked": false,
+      "shotY": 1.4999999999999991,
+      "g": 1.5,
+      "localT": 1.620000000000001,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Thermal east ascent",
+      "walkBlocked": false,
+      "shotY": 1.4999999999999991,
+      "g": 1.5,
+      "localT": 1.620000000000001,
+      "exitNormal": 0.9659480515032451,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Command observation dais",
+      "walkBlocked": false,
+      "shotY": 2,
+      "g": 2,
+      "localT": 1.62,
+      "exitNormal": 1,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Command dais ramp",
+      "walkBlocked": false,
+      "shotY": 1.0000000000000009,
+      "g": 1,
+      "localT": 1.6199999999999992,
+      "exitNormal": 0.9789804197376051,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Catwalk ascent",
+      "walkBlocked": false,
+      "shotY": 2,
+      "g": 2,
+      "localT": 1.62,
+      "exitNormal": 0.9701425001453319,
+      "airHit": false,
+      "airLine": true
+    },
+    {
+      "name": "Catwalk descent",
+      "walkBlocked": false,
+      "shotY": 2,
+      "g": 2,
+      "localT": 1.62,
+      "exitNormal": 0.9701425001453319,
+      "airHit": false,
+      "airLine": true
+    }
+  ],
+  "traversals": [
+    {
+      "name": "Inspection access ramp",
+      "reverse": false,
+      "steps": 139,
+      "distance": 0.1259999999996495,
+      "y": 3.42,
+      "expected": 3.42
+    },
+    {
+      "name": "Inspection access ramp",
+      "reverse": true,
+      "steps": 139,
+      "distance": 0.1259999999996495,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "West north gallery ramp",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.1579999999998165,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "West north gallery ramp",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.15799999999982361,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "West court ramp",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.15800000000004744,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "West court ramp",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.158000000000051,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "East north gallery ramp",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.1579999999998165,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "East north gallery ramp",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.15799999999982361,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "East court ramp",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.15800000000004744,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "East court ramp",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.158000000000051,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "Thermal west ascent",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.1579999999995465,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "Thermal west ascent",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.1579999999995394,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "Thermal east ascent",
+      "reverse": false,
+      "steps": 187,
+      "distance": 0.1579999999995465,
+      "y": 4.62,
+      "expected": 4.62
+    },
+    {
+      "name": "Thermal east ascent",
+      "reverse": true,
+      "steps": 187,
+      "distance": 0.1579999999995394,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "Command dais ramp",
+      "reverse": false,
+      "steps": 163,
+      "distance": 0.14200000000017,
+      "y": 3.62,
+      "expected": 3.62
+    },
+    {
+      "name": "Command dais ramp",
+      "reverse": true,
+      "steps": 163,
+      "distance": 0.14200000000017,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "Catwalk ascent",
+      "reverse": false,
+      "steps": 260,
+      "distance": 0.14000000000019952,
+      "y": 5.62,
+      "expected": 5.62
+    },
+    {
+      "name": "Catwalk ascent",
+      "reverse": true,
+      "steps": 260,
+      "distance": 0.14000000000020307,
+      "y": 1.62,
+      "expected": 1.62
+    },
+    {
+      "name": "Catwalk descent",
+      "reverse": false,
+      "steps": 260,
+      "distance": 0.13999999999936108,
+      "y": 5.62,
+      "expected": 5.62
+    },
+    {
+      "name": "Catwalk descent",
+      "reverse": true,
+      "steps": 260,
+      "distance": 0.13999999999936108,
+      "y": 1.62,
+      "expected": 1.62
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+MP_SHOOT_V14_6B_304_STRUCTURAL_ENCLOSURES.html 56444224 bytes
+PASS shared engine and earlier-floor source byte-preserved except build metadata; new body/ray wrappers are explicitly scoped to Floor8
+PASS authored room footprint, IDs/guards, checkpoint format, containment controller, bridges, boss/atlas and centered monument source preserved; runtime room priority intentionally corrects the North Circulation overlap
+PASS existing cells, PA anchors, weighted doors, office/union helpers and embedded assets retained
+PASS shipping JavaScript syntax and absence of test bridge
+PASS deterministic rebuild from retained V303
+HTML 56444224 bytes SHA256 d2de9c5d902ce529dd5c39aa0577fe4332947122ce6f5cda52fcc380947d7a06

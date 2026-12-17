@@ -1,0 +1,12 @@
+CAPTURE ramp-orders after
+CAPTURE north-wall after
+CAPTURE west-partition after
+CAPTURE entrance after
+CAPTURE ramp-foundation after
+CAPTURE platform-foundation after
+CAPTURE ramp-orders before
+CAPTURE north-wall before
+CAPTURE west-partition before
+CAPTURE entrance before
+CAPTURE ramp-foundation before
+CAPTURE platform-foundation before
