@@ -1,6 +1,8 @@
 # V303 — Authority and Repair
 
-[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/authority-and-repair/MP_SHOOT_V14_6B_303_AUTHORITY_AND_REPAIR.html) · [Builder and tests](tools/level8_v303/README.md)
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
+[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_303_AUTHORITY_AND_REPAIR.html) · [Builder and tests](tools/level8_v303/README.md)
 
 Level8 now has a more imposing entrance, an honours-and-regulations gallery, physical boot-inspection equipment and the requested casualty humour. The blocked door approaches, backward shelves, paper-textured wash counter, missing cell-wall backing, obstructed supplies and north-arena doorway height have been repaired. Branch: `level8/authority-and-repair`; main is unchanged.
 

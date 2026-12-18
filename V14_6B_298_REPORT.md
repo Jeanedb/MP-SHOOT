@@ -1,8 +1,10 @@
 # V298 — Ceremonial Inferno
 
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
 Level 8 now carries the red/gold, monumental character of the Level 7 references through its arrival, court, command and finale. V297's interconnected facility remains, with the requested changes to doors, scale, lava and machinery.
 
-[Download standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/ceremonial-inferno/MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) · [Native floor plan](docs/level8-v298/blueprint.png) · [Editable sources/tests](tools/level8_v298/README.md) · [Journal](LEVEL8_V298_JOURNAL.md)
+[Download standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) · [Native floor plan](docs/level8-v298/blueprint.png) · [Editable sources/tests](tools/level8_v298/README.md) · [Journal](LEVEL8_V298_JOURNAL.md)
 
 This candidate is on `level8/ceremonial-inferno`. Main remains **e3fc1ef / V295**; no merge was performed.
 

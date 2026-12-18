@@ -1,6 +1,8 @@
 # V300 — Sergeant Major
 
-[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/sergeant-major-runtime/MP_SHOOT_V14_6B_300_SERGEANT_MAJOR.html) · [Source and tests](tools/level8_v300/README.md) · [Sprite review / corrections needed](docs/level8-v300/ASSET_REVIEW.md)
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
+[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_300_SERGEANT_MAJOR.html) · [Source and tests](tools/level8_v300/README.md) · [Sprite review / corrections needed](docs/level8-v300/ASSET_REVIEW.md)
 
 The supplied directional Sergeant Major now replaces Level 8's old front-only boss. His two-phase encounter uses the existing Final Inspection island, navigation, weapons, four-reserve budget, health bar, audio facilities and service-lift progression. This candidate is on `level8/sergeant-major-runtime`; main has not been merged.
 

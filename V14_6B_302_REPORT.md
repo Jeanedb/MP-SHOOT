@@ -1,6 +1,8 @@
 # V302 — Administration and Joins
 
-[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/administration-and-joins/MP_SHOOT_V14_6B_302_ADMINISTRATION_AND_JOINS.html) · [Builder and checks](tools/level8_v302/README.md)
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
+[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_302_ADMINISTRATION_AND_JOINS.html) · [Builder and checks](tools/level8_v302/README.md)
 
 The court monument is centered and grounded. More of the facility now looks occupied by a bureaucracy: 84 additional filing cabinets, 10 furnished clerk desks and two public counters. Level8 wall construction has been cleaned up at the source, including nearly coincident room edges, overlapping partitions and the court/gallery ceiling transition. Review branch: `level8/administration-and-joins`; main remains unchanged.
 

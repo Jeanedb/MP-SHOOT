@@ -1,6 +1,8 @@
 # V304 — Structural Enclosures
 
-[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/structural-enclosures/MP_SHOOT_V14_6B_304_STRUCTURAL_ENCLOSURES.html) · [Editable builder and tests](tools/level8_v304/README.md) · [Journal](LEVEL8_V304_JOURNAL.md)
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
+[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_304_STRUCTURAL_ENCLOSURES.html) · [Editable builder and tests](tools/level8_v304/README.md) · [Journal](LEVEL8_V304_JOURNAL.md)
 
 This pass addresses the ramp voids, disconnected partitions and crowded entrance reported on V303. Work is on `level8/structural-enclosures`; main remains unchanged.
 

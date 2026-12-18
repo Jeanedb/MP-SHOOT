@@ -1,5 +1,7 @@
 # V297 — The Disciplinary Complex
 
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
 Level 8 now has a substantial normal facility before the late containment annex. The main map has been rebuilt around an Adjudication Court, interconnected personnel and thermal wings, real upper galleries, optional rooms and two entrances into inner command. The functioning lockdown and Sergeant Major encounter are retained as the final escalation, rather than supplying the whole level's structure.
 
 [Standalone game](MP_SHOOT_V14_6B_297_DISCIPLINARY_COMPLEX.html) · [Final native floor plan](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Design delivered before construction](LEVEL8_V297_REDESIGN_PLAN.md) · [Exact correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md)

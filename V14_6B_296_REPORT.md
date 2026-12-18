@@ -1,5 +1,7 @@
 # V296 — Authority Relieved
 
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
 Level 8 is implemented through actual Sergeant Major defeat and service-lift departure. V295's useful architecture is retained and fitted out, with lethal lava, automatic containment, combat, recovery, original boss artwork, checkpoint failures, secrets and campaign completion. This is a complete review candidate on `level8/autonomous-lockdown`; **main remains V295 and has not been merged**.
 
 [Standalone HTML](MP_SHOOT_V14_6B_296_AUTHORITY_RELIEVED.html) · [Labelled blueprint](docs/level8-v296/blueprint.png) · [Original assignment](LEVEL8_AUTONOMOUS_BRIEF.md) · [Development journal](LEVEL8_AUTONOMOUS_JOURNAL.md) · [Editable source and test instructions](tools/level8_v296/README.md)

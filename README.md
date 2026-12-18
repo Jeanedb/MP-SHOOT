@@ -2,9 +2,11 @@
 
 A military police FPS.
 
-[Download V305 — Downward Reassignment](MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html)
+[Download V305 — Downward Reassignment](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html)
 
-Level 8 now ends through a disciplinary transfer chute. The Sergeant Major's elevator lockout survives his death; pull the manual release, inspect the opening and deliberately enter for a short descent. The existing boss, lava, branches, lockdown and structural repairs remain. **This review branch has not been merged into main.** [Stable main — V295](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_295_LOCKDOWN_ARCHITECTURE.html).
+Level 8 now ends through a disciplinary transfer chute. The Sergeant Major's elevator lockout survives his death; pull the manual release, inspect the opening and deliberately enter for a short descent. The existing boss, lava, exploration routes, lockdown and structural repairs remain.
+
+All development is consolidated on **main**, including V305 and the complete earlier branch history. Continue working directly on main; create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
 
 [Changes, native screenshots, tests and launch](V14_6B_305_REPORT.md) · [Builder/tests](tools/level8_v305/README.md) · [V304 structural enclosures](V14_6B_304_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
 

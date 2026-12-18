@@ -1,8 +1,10 @@
 # V299 — Relay Bulkhead
 
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
 The exposed emergency catwalk is now clear. Its freestanding containment door has moved into the Emergency Relay building's entrance, where it sits in a full wall at the lower landing. The pickup sightline and the grand red/gold arena from the feedback remain.
 
-[Download V299](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/catwalk-threshold/MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html) · [Clear catwalk](docs/level8-v299/clear-catwalk.png) · [Enclosed bulkhead](docs/level8-v299/relay-bulkhead.png) · [Reward sightline](docs/level8-v299/reward-sightline.png) · [Native map](docs/level8-v299/blueprint.png)
+[Download V299](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html) · [Clear catwalk](docs/level8-v299/clear-catwalk.png) · [Enclosed bulkhead](docs/level8-v299/relay-bulkhead.png) · [Reward sightline](docs/level8-v299/reward-sightline.png) · [Native map](docs/level8-v299/blueprint.png)
 
 ## Focused correction
 

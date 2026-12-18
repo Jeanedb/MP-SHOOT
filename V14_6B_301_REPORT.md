@@ -1,6 +1,8 @@
 # V301 — Standards and Statuary
 
-[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/refs/heads/level8/standards-and-statuary/MP_SHOOT_V14_6B_301_STANDARDS_AND_STATUARY.html) · [Editable builder/tests](tools/level8_v301/README.md) · [IGERALD](IGERALD.md)
+Historical release report: all associated development is now consolidated on **main**. Branch references below describe the original release.
+
+[Download the standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_301_STANDARDS_AND_STATUARY.html) · [Editable builder/tests](tools/level8_v301/README.md) · [IGERALD](IGERALD.md)
 
 Level 8 now carries more of the Sergeant Major's personality: immaculate brass detention cells, public-address speakers throughout the facility, an oversized bronze monument and inspection displays. Ordinary large blast doors move deliberately. The approved facility layout, objectives, late containment and V300 boss encounter remain in place. Candidate branch: `level8/standards-and-statuary`; no main merge.
 
