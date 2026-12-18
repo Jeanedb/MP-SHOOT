@@ -1,0 +1,13 @@
+PASS default issued start; all-weapons campaign saves normally and actual Floor 2 handoff preserves spent ammo
+PASS Continue preserves campaign equipment independently of the next-run checkbox
+PASS cancelling a new campaign retains the existing campaign and equipment
+PASS Floor 1 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 2 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 3 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 4 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 5 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 6 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 7 practice has nine selectable weapons and preserves the campaign save
+PASS Floor 8 practice has nine selectable weapons and preserves the campaign save
+PASS disabling the option restores issued practice and new-campaign loadouts
+PASS the campaign option survives backup/restore and is included in feedback details

@@ -1,0 +1,15 @@
+{
+  "build": "Alpha V310",
+  "files": [
+    {
+      "path": "MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html",
+      "bytes": 56495231,
+      "sha256": "1af36f9ffd588c93fa19b309080ff441327a41db64d5e2cbb24e2b59d6f160be"
+    },
+    {
+      "path": "dist/MP_SHOOT_ALPHA_V310.zip",
+      "bytes": 41759976,
+      "sha256": "d9627c5d0bb81301df728641598052e24d9f0819f9da670674a6b6665830f7c8"
+    }
+  ]
+}

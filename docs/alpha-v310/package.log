@@ -1,0 +1,4 @@
+MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html 56495231 1af36f9ffd588c93fa19b309080ff441327a41db64d5e2cbb24e2b59d6f160be
+dist/MP_SHOOT_ALPHA_V310.zip 41759976 d9627c5d0bb81301df728641598052e24d9f0819f9da670674a6b6665830f7c8
+PASS unchanged existing game source/assets, shipping JavaScript syntax and packaged HTML/guide
+PASS byte-identical HTML and ZIP rebuild

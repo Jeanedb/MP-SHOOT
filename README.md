@@ -2,23 +2,23 @@
 
 A military police FPS.
 
-[Download the holiday alpha ZIP · V308](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_ALPHA_V308.zip) · [Standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html)
+[Download the holiday alpha ZIP · V310](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_ALPHA_V310.zip) · [Standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html)
 
-[V309 email feedback setup](ALPHA_V309_REPORT.md) adds forwarding to the organizer's email through FormSubmit. Activation and live delivery verification are still pending. V308 remains the verified offline distribution.
+This build includes the [V309 email feedback setup](ALPHA_V309_REPORT.md) through FormSubmit. Activation and live delivery verification remain pending here. Download Report remains available offline.
 
 Extract the ZIP and open **PLAY_MP_SHOOT.html** in a current Edge or Chrome browser on a computer with a mouse and keyboard. No install, account or internet connection is needed to play. The package includes brief launch instructions and a feedback template.
 
-**Start Campaign** begins on Floor 1. **Continue** resumes your campaign. **Choose a Floor** offers all eight floors as practice runs with issued equipment and preserves the campaign save. Help and downloadable playtest reports are available from the main menu and pause menu. Difficulty is in Settings. Eight of the planned ten floors are playable.
+**Start Campaign** begins on Floor 1. **Continue** resumes your campaign. **Choose a Floor** offers all eight floors as practice runs and preserves the campaign save. **Start with All Weapons** is available for new campaigns and practice floors. It supplies all nine weapons with finite ammunition, and campaign progress still saves. The option is off by default. Help and playtest reports are available from the main menu and pause menu. Difficulty is in Settings. Eight of the planned ten floors are playable.
 
-Campaign saves stay in the current browser. Back up your save in Settings before moving or renaming the game, changing browsers or installing a new build. Restore merges IDs and completed floors and restores a compatible Floor 8 checkpoint. Feedback reports are downloaded locally for the tester to send to the organizer.
+Campaign saves stay in the current browser. Back up your save in Settings before moving or renaming the game, changing browsers or installing a new build. Restore merges IDs and completed floors and restores a compatible Floor 8 checkpoint. Send Report uses an internet connection to forward feedback to the organizer. Download Report saves a local copy for manual email.
 
-[Alpha changes, screenshots and verification](ALPHA_V308_REPORT.md) · [Builder and tests](tools/alpha_v308/README.md) · [Tester instructions](tools/alpha_v308/START_HERE.txt) · [V307 level inspection](V14_6B_307_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
+[All-weapons option and checks](ALPHA_V310_REPORT.md) · [Builder and tests](tools/alpha_v310/README.md) · [Original alpha menus](ALPHA_V308_REPORT.md) · [V307 level inspection](V14_6B_307_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
 
-All development is consolidated on **main**, including V308 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
+All development is consolidated on **main**, including V310 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Floor 8 retains its nonlinear routes, enclosed court, statue and speaking platform, lava, Sergeant Major and disciplinary transfer chute. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V308 milestones. V297 geometry checkpoints are discarded. Floor 9 is the next narrative destination and is still in development.
+Floor 8 retains its nonlinear routes, enclosed court, statue and speaking platform, lava, Sergeant Major and disciplinary transfer chute. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V310 milestones. V297 geometry checkpoints are discarded. Floor 9 is the next narrative destination and is still in development.
 
 The [correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) supersedes the earlier map-preservation objective. The [revised plan](LEVEL8_V297_REDESIGN_PLAN.md) and map were delivered before rebuilding. [Full V297 report and limits](V14_6B_297_REPORT.md) · [Native blueprint](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md).
 
@@ -32,6 +32,8 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 
 | Version | Build |
 | --- | --- |
+| V310 | [Alpha Loadout — Optional all-weapons starts with normal campaign saving](MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html) |
+| V309 | [Email feedback — Forwarding integration awaiting activation and live verification](MP_SHOOT_V14_6B_309_EMAIL_ALPHA.html) |
 | V308 | [Holiday Alpha — Eight clear floor entries, tester help and offline distribution](MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html) |
 | V307 | [Final Inspection — Route signs, containment warning and shutter countdowns](MP_SHOOT_V14_6B_307_FINAL_INSPECTION.html) |
 | V306 | [Enclosed Court — Three-sided court enclosure, aligned doors and command speaking platform](MP_SHOOT_V14_6B_306_ENCLOSED_COURT.html) |
