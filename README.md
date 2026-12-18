@@ -4,6 +4,8 @@ A military police FPS.
 
 [Download the holiday alpha ZIP · V308](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_ALPHA_V308.zip) · [Standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html)
 
+[V309 email feedback setup](ALPHA_V309_REPORT.md) adds forwarding to the organizer's email through FormSubmit. Activation and live delivery verification are still pending. V308 remains the verified offline distribution.
+
 Extract the ZIP and open **PLAY_MP_SHOOT.html** in a current Edge or Chrome browser on a computer with a mouse and keyboard. No install, account or internet connection is needed to play. The package includes brief launch instructions and a feedback template.
 
 **Start Campaign** begins on Floor 1. **Continue** resumes your campaign. **Choose a Floor** offers all eight floors as practice runs with issued equipment and preserves the campaign save. Help and downloadable playtest reports are available from the main menu and pause menu. Difficulty is in Settings. Eight of the planned ten floors are playable.

@@ -1,0 +1,2 @@
+PASS configured destination, explicit sending, report contents and truthful acceptance message
+PASS activation, service/network failure, duplicate suppression, download during sending and offline fallback
