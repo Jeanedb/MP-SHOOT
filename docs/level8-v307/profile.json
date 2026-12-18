@@ -1,0 +1,18 @@
+{
+  "baseline": {
+    "calls": 797,
+    "vertices": 281079,
+    "softwareFrameMs": 8.63,
+    "sourceObjects": 8956,
+    "batches": 607
+  },
+  "candidate": {
+    "calls": 797,
+    "vertices": 281547,
+    "softwareFrameMs": 9.47,
+    "sourceObjects": 8970,
+    "batches": 608
+  },
+  "callRatio": 1,
+  "vertexRatio": 1.001665012327495
+}

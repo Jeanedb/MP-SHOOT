@@ -1,0 +1,114 @@
+V14.6B.307 Chromium verification, selected output from the release build
+
+Running checks
+PASS fresh Level8 shared room metadata matches the normalized shell
+PASS 55 finite mounted PA anchors and three dressed cells
+PASS sculpted statue intercepts native shots as metal cover inside the centered plinth footprint
+PASS actual native blast-door opening 2.8 units/s, closing 2.5 units/s, hardware alignment, full stops and pause
+PASS ordinary blast door still responds to native interaction
+PASS six containment shutters/rear seal excluded; scripted deadlines and boss seal closure retained
+PASS cell 1 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 2 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 3 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS compatible checkpoint restores door pose and rebuilds cell meshes, speaker anchors and finishes
+PASS finite native meshes / batching {"sourceObjects":8970,"meshes":271,"batches":608,"content":{"speakers":55,"cells":3,"objects":739,"statueMeshes":4,"statueCover":4},"vertices":90039}
+PASS native structural rectangle union preserved and zero overlaps {"before":516,"overlaps":333,"after":353,"remaining":0,"samples":1192}
+PASS monument centered between lava channels at (23.2,0), equal platform clearance
+PASS office furniture on safe level floor and outside arena/timed corridor {"desks":10,"cabinets":82,"counters":2,"skipped":20}
+PASS native filing-cabinet body collision
+PASS exterior walls contact their roofs; no sliver roof tiles; statue soles contact plinth {"exteriorSamples":889,"sculptBottom":1.5199999809265137}
+PASS checkpoint reconstructs identical furniture and cleaned shell
+PASS earlier Floor 1 startup/update/render
+PASS earlier Floor 7 startup/update/render
+
+Running access
+PASS all native gate approaches, every effective walkable room connected, every supply/ID has an unobstructed reachable collection position
+PASS actual walking through barracks {"x":-27.200000000000017,"z":-28.572000000000045,"y":1.62,"gx":-27.200000000000017,"gz":-28.400000000000002,"steps":58}
+PASS actual walking through washArchive {"x":-19.772000000000055,"z":-60.800000000000004,"y":1.62,"gx":-19.599999999999994,"gz":-60.800000000000004,"steps":58}
+PASS actual walking through northReinforcement {"x":186,"z":43.828000000000145,"y":3.42,"gx":186,"gz":44,"steps":58}
+PASS actual cell-back walking and shot blocking {"x":5.9,"z":-34.722000000000044,"hit":true,"material":"concrete"}
+PASS facing-correct directory responds to actual native E with useful route information
+PASS actual native collection floor8_ndi_01
+PASS actual native collection floor8_ndi_02
+PASS actual native collection floor8_ndi_03
+PASS actual native collection floor8_ndi_04
+PASS actual native collection floor8_ndi_05
+PASS actual native collection floor8_ndi_06
+PASS actual native collection floor8_ndi_07
+PASS actual native collection floor8_ndi_08
+PASS actual native collection floor8_ndi_09
+PASS actual native collection floor8_ndi_10
+PASS actual native collection F8_297_health_large_-91_7
+PASS actual native collection F8_297_ammo_smg_-67_-8
+PASS actual native collection F8_297_armour_heavy_29_-63
+PASS old milestone pickup positions are reconciled after compatible checkpoint restoration
+
+Running live
+PASS live exploration of both wings, gallery circuit, thermal loop and command before containment {
+PASS combat through six shutters and C8 boss victory hp: 100, armor: 45, kills: 33, reserves: 4, ammo: 94, phase: 'victory'
+PASS actual manual-release, W entry, chute descent, completion and campaign save
+
+Running hard
+PASS live exploration of both wings, gallery circuit, thermal loop and command before containment {
+PASS combat through six shutters and C8 boss victory hp: 100, armor: 25.75, kills: 33, reserves: 4, ammo: 94, phase: 'victory'
+PASS actual manual-release, W entry, chute descent, completion and campaign save
+
+Running court
+PASS 849 native court-wall ray samples; reported joins sealed; no overlapping core walls; opposed z0 doors
+PASS cell backs concealed, one north plaque, actual badge normals face the gallery
+PASS actual walking from gallery onto supported rostrum and native floor shot at y3
+PASS native E and actual walking through courtWest at z0
+PASS native E and actual walking through dispatch at z0
+PASS checkpoint rebuild preserves court walls, curated connections, rostrum and raised stance
+
+Running mechanics
+PASS swept stomp contact damages a grounded player exactly once per wave
+PASS actual Space input clears the moving wave and lands on the native floor
+PASS measured Phase 2 double stomp permits two separate native jumps
+PASS raised bridge obstructs the ground-wave hit ray
+PASS pace wind-up, single front-biased impact and recovery
+PASS native lateral movement escapes the locked melee tell
+PASS Phase 2 sweep has distinct tell, strike, recovery and correct extended idle
+PASS native molten projectile trajectories/collisions create bounded cooling pools
+PASS pools have a landing grace, fixed damage cadence, finite lifetime and leave the arena passable
+PASS approximately 50% transformation occurs once with tentacle unfurl, grace and no inherited relay shield
+PASS bounded hit reaction preserves attack progress and CEW freeze remains capped
+PASS existing shared damage profiles remain effective
+PASS pause freezes controller, jump and wave clocks
+PASS delta-time three-stage death holds a grounded corpse and releases existing progression exactly once
+PASS defeated boss checkpoint restores the held corpse and released exit
+PASS native fixed-step simulation agrees at 60fps and 10fps; no repeated wave contact
+PASS complete Phase 2 attack/recovery sequence agrees at 60fps and 10fps
+PASS boss failure/retry clears transient hazards/jump and re-entry starts a fresh Phase 1 encounter
+PASS Level 7 starts/renders with its original ground-locked controls
+PASS boss mechanics suite
+
+Running ending
+PASS release and completion unavailable before victory
+PASS actual boss death releases station, preserves rear/elevator lockout and cannot prematurely complete
+PASS actual E retracts bolts/lever/lids, pause freezes motion, native shot sees covered floor then the deep shaft bed
+PASS open hatch waits indefinitely for deliberate entry
+PASS Retry reconstructs release state and moving hardware pose
+PASS actual W enters chute; controlled descent pauses, preserves health and completes native campaign exactly once
+PASS native campaign reader and real page reload/Continue restore defeated boss/release; malformed release and live-boss victory snapshots rejected
+PASS descent camera agrees at 60fps/20fps and does not finish early
+PASS restart resets the ending and earlier floors remain isolated
+
+Running tour
+
+Running polish
+PASS Floor 7 debrief, campaign carry and Floor 8 title
+PASS pressure alone leaves command sealed
+PASS reverse order via native movement and interaction, both gates open
+PASS reload and Continue restore exact checkpoint position, objectives and inventory
+PASS secret panel and walk into f8_stores294
+PASS secret panel and walk into f8_reserve294
+PASS both turned consoles, reversible warning, unchanged trigger, all six shutter HUD values
+
+Running offline
+PASS exact uninstrumented shipping HTML starts Floor 8, obtains pointer lock, advances native frames and accepts W input with all outbound requests blocked; no page errors or network dependencies
+LIMIT managed browser blocks direct file://; Windows/Edge local launch remains manual verification
+
+Running profile
+METRICS {"baseline":{"calls":797,"vertices":281079,"softwareFrameMs":8.63,"sourceObjects":8956,"batches":607},"candidate":{"calls":797,"vertices":281547,"softwareFrameMs":9.47,"sourceObjects":8970,"batches":608},"callRatio":1,"vertexRatio":1.001665012327495}
+PASS native court view draw/geometry budget compared with V306 {"baseline":{"calls":797,"vertices":281079,"softwareFrameMs":8.63,"sourceObjects":8956,"batches":607},"candidate":{"calls":797,"vertices":281547,"softwareFrameMs":9.47,"sourceObjects":8970,"batches":608},"callRatio":1,"vertexRatio":1.001665012327495}

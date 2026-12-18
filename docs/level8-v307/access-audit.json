@@ -1,0 +1,891 @@
+{
+  "gateCount": 40,
+  "laneSamples": 600,
+  "blockedLanes": [],
+  "heightErrors": [],
+  "blockedItems": [],
+  "access": {
+    "connectedNodes": 25283,
+    "items": [
+      {
+        "id": "F8_297_health_large_-91_7",
+        "x": -51.20000000000002,
+        "z": 5.6000000000000005,
+        "approaches": 5,
+        "approach": {
+          "x": -52,
+          "z": 5.6000000000000005
+        }
+      },
+      {
+        "id": "F8_297_weapon_c8_-80_0",
+        "x": -42.400000000000006,
+        "z": 0,
+        "approaches": 9,
+        "approach": {
+          "x": -43.2,
+          "z": -0.8
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_-78_0",
+        "x": -40.80000000000001,
+        "z": 0,
+        "approaches": 5,
+        "approach": {
+          "x": -41.6,
+          "z": 0
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_-67_-8",
+        "x": -32,
+        "z": -5.6000000000000005,
+        "approaches": 3,
+        "approach": {
+          "x": -32.800000000000004,
+          "z": -5.6000000000000005
+        }
+      },
+      {
+        "id": "F8_297_armour_heavy_-64_28",
+        "x": -29.599999999999994,
+        "z": 22.400000000000002,
+        "approaches": 3,
+        "approach": {
+          "x": -30.400000000000002,
+          "z": 22.400000000000002
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_-82_27",
+        "x": -44,
+        "z": 21.6,
+        "approaches": 5,
+        "approach": {
+          "x": -44.800000000000004,
+          "z": 21.6
+        }
+      },
+      {
+        "id": "F8_297_health_small_-82_-53",
+        "x": -44,
+        "z": -42.400000000000006,
+        "approaches": 5,
+        "approach": {
+          "x": -44.800000000000004,
+          "z": -42.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_-55_-62",
+        "x": -22.400000000000006,
+        "z": -49.6,
+        "approaches": 4,
+        "approach": {
+          "x": -22.400000000000002,
+          "z": -50.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_health_large_-62_-77",
+        "x": -28,
+        "z": -61.6,
+        "approaches": 5,
+        "approach": {
+          "x": -28.8,
+          "z": -61.6
+        }
+      },
+      {
+        "id": "F8_297_b1_shells_-41_-78",
+        "x": -11.200000000000003,
+        "z": -62.400000000000006,
+        "approaches": 5,
+        "approach": {
+          "x": -12,
+          "z": -62.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_5_-72",
+        "x": 25.599999999999994,
+        "z": -57.6,
+        "approaches": 5,
+        "approach": {
+          "x": 24.8,
+          "z": -57.6
+        }
+      },
+      {
+        "id": "F8_297_armour_heavy_29_-63",
+        "x": 44.8,
+        "z": -49.2,
+        "approaches": 1,
+        "approach": {
+          "x": 44.800000000000004,
+          "z": -48.800000000000004
+        }
+      },
+      {
+        "id": "F8_297_health_large_-58_73",
+        "x": -24.80000000000001,
+        "z": 58.400000000000006,
+        "approaches": 5,
+        "approach": {
+          "x": -25.6,
+          "z": 58.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_-58_70",
+        "x": -24.80000000000001,
+        "z": 56,
+        "approaches": 5,
+        "approach": {
+          "x": -25.6,
+          "z": 56
+        }
+      },
+      {
+        "id": "F8_297_weapon_shotgun_-58_68",
+        "x": -24.80000000000001,
+        "z": 54.400000000000006,
+        "approaches": 5,
+        "approach": {
+          "x": -25.6,
+          "z": 54.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_b1_shells_-60_68",
+        "x": -26.400000000000006,
+        "z": 54.400000000000006,
+        "approaches": 5,
+        "approach": {
+          "x": -27.200000000000003,
+          "z": 54.400000000000006
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_32_88",
+        "x": 47.199999999999996,
+        "z": 70.4,
+        "approaches": 5,
+        "approach": {
+          "x": 46.400000000000006,
+          "z": 70.4
+        }
+      },
+      {
+        "id": "F8_297_health_small_32_89",
+        "x": 47.199999999999996,
+        "z": 71.2,
+        "approaches": 5,
+        "approach": {
+          "x": 46.400000000000006,
+          "z": 71.2
+        }
+      },
+      {
+        "id": "F8_297_armour_heavy_51_31",
+        "x": 62.4,
+        "z": 24.8,
+        "approaches": 5,
+        "approach": {
+          "x": 61.6,
+          "z": 24.8
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_43_18",
+        "x": 56,
+        "z": 14.4,
+        "approaches": 5,
+        "approach": {
+          "x": 55.2,
+          "z": 14.4
+        }
+      },
+      {
+        "id": "F8_297_health_large_61_6",
+        "x": 70.4,
+        "z": 4.800000000000001,
+        "approaches": 5,
+        "approach": {
+          "x": 69.60000000000001,
+          "z": 4.800000000000001
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_62_6",
+        "x": 71.19999999999999,
+        "z": 4.800000000000001,
+        "approaches": 5,
+        "approach": {
+          "x": 70.4,
+          "z": 4.800000000000001
+        }
+      },
+      {
+        "id": "F8_297_ammo_smg_84_-42",
+        "x": 88.8,
+        "z": -33.6,
+        "approaches": 5,
+        "approach": {
+          "x": 88,
+          "z": -33.6
+        }
+      },
+      {
+        "id": "F8_297_health_small_48_-61",
+        "x": 60,
+        "z": -48.800000000000004,
+        "approaches": 5,
+        "approach": {
+          "x": 59.2,
+          "z": -48.800000000000004
+        }
+      },
+      {
+        "id": "F8_297_armour_heavy_-77_-74",
+        "x": -40,
+        "z": -59.2,
+        "approaches": 5,
+        "approach": {
+          "x": -40.800000000000004,
+          "z": -59.2
+        }
+      },
+      {
+        "id": "F8_CONTROL_AID",
+        "x": 99,
+        "z": 5,
+        "approaches": 3,
+        "approach": {
+          "x": 98.4,
+          "z": 4.800000000000001
+        }
+      },
+      {
+        "id": "F8_RELAY_AID",
+        "x": 91,
+        "z": 38,
+        "approaches": 4,
+        "approach": {
+          "x": 90.4,
+          "z": 37.6
+        }
+      },
+      {
+        "id": "F8_RELAY_AMMO",
+        "x": 100,
+        "z": 38,
+        "approaches": 2,
+        "approach": {
+          "x": 100,
+          "z": 37.6
+        }
+      },
+      {
+        "id": "F8_RECOVERY_AID",
+        "x": 146,
+        "z": 64,
+        "approaches": 2,
+        "approach": {
+          "x": 145.6,
+          "z": 64
+        }
+      },
+      {
+        "id": "F8_RECOVERY_ARMOUR",
+        "x": 154,
+        "z": 64,
+        "approaches": 2,
+        "approach": {
+          "x": 153.60000000000002,
+          "z": 64
+        }
+      },
+      {
+        "id": "F8_RECOVERY_AMMO",
+        "x": 150,
+        "z": 64,
+        "approaches": 2,
+        "approach": {
+          "x": 149.6,
+          "z": 64
+        }
+      },
+      {
+        "id": "F8_RECOVERY_SHELLS",
+        "x": 156,
+        "z": 64,
+        "approaches": 5,
+        "approach": {
+          "x": 155.20000000000002,
+          "z": 64
+        }
+      },
+      {
+        "id": "F8_ARENA_WEST",
+        "x": 177,
+        "z": 76,
+        "approaches": 4,
+        "approach": {
+          "x": 176.8,
+          "z": 75.2
+        }
+      },
+      {
+        "id": "F8_ARENA_EAST",
+        "x": 205,
+        "z": 76,
+        "approaches": 2,
+        "approach": {
+          "x": 204.8,
+          "z": 76
+        }
+      },
+      {
+        "id": "F8_SECRET_CELL",
+        "x": 150,
+        "z": 49,
+        "approaches": 4,
+        "approach": {
+          "x": 149.6,
+          "z": 48.800000000000004
+        }
+      },
+      {
+        "id": "F8_CONTROL_C8",
+        "x": 102,
+        "z": 0,
+        "approaches": 8,
+        "approach": {
+          "x": 100.80000000000001,
+          "z": 0
+        }
+      },
+      {
+        "id": "F8_CONTROL_AMMO_A",
+        "x": 104,
+        "z": 0,
+        "approaches": 5,
+        "approach": {
+          "x": 103.2,
+          "z": 0
+        }
+      },
+      {
+        "id": "F8_CONTROL_AMMO_B",
+        "x": 106,
+        "z": 1,
+        "approaches": 4,
+        "approach": {
+          "x": 105.60000000000001,
+          "z": 0.8
+        }
+      },
+      {
+        "id": "F8_RECOVERY_SHOTGUN",
+        "x": 147,
+        "z": 62,
+        "approaches": 6,
+        "approach": {
+          "x": 146.4,
+          "z": 61.6
+        }
+      },
+      {
+        "id": "F8_RECOVERY_AMMO_A",
+        "x": 144,
+        "z": 61,
+        "approaches": 3,
+        "approach": {
+          "x": 144,
+          "z": 60.800000000000004
+        }
+      },
+      {
+        "id": "F8_RECOVERY_AMMO_B",
+        "x": 146,
+        "z": 61,
+        "approaches": 4,
+        "approach": {
+          "x": 145.6,
+          "z": 60.800000000000004
+        }
+      },
+      {
+        "id": "F8_RECOVERY_AMMO_C",
+        "x": 148,
+        "z": 61,
+        "approaches": 4,
+        "approach": {
+          "x": 147.20000000000002,
+          "z": 60.800000000000004
+        }
+      },
+      {
+        "id": "floor8_ndi_01",
+        "x": -50.400000000000006,
+        "z": 4,
+        "approaches": 5,
+        "approach": {
+          "x": -51.2,
+          "z": 4
+        }
+      },
+      {
+        "id": "floor8_ndi_02",
+        "x": -29.599999999999994,
+        "z": 22.400000000000002,
+        "approaches": 3,
+        "approach": {
+          "x": -30.400000000000002,
+          "z": 22.400000000000002
+        }
+      },
+      {
+        "id": "floor8_ndi_03",
+        "x": -27.200000000000017,
+        "z": -60.800000000000004,
+        "approaches": 5,
+        "approach": {
+          "x": -28,
+          "z": -60.800000000000004
+        }
+      },
+      {
+        "id": "floor8_ndi_04",
+        "x": 3.1999999999999886,
+        "z": -45.6,
+        "approaches": 4,
+        "approach": {
+          "x": 2.4000000000000004,
+          "z": -45.6
+        }
+      },
+      {
+        "id": "floor8_ndi_05",
+        "x": 29.599999999999994,
+        "z": -48,
+        "approaches": 5,
+        "approach": {
+          "x": 28.8,
+          "z": -48
+        }
+      },
+      {
+        "id": "floor8_ndi_06",
+        "x": -23.200000000000017,
+        "z": 51.2,
+        "approaches": 5,
+        "approach": {
+          "x": -24,
+          "z": 51.2
+        }
+      },
+      {
+        "id": "floor8_ndi_07",
+        "x": 15.199999999999989,
+        "z": 70.4,
+        "approaches": 5,
+        "approach": {
+          "x": 14.4,
+          "z": 70.4
+        }
+      },
+      {
+        "id": "floor8_ndi_08",
+        "x": 98.4,
+        "z": -30.400000000000002,
+        "approaches": 5,
+        "approach": {
+          "x": 97.60000000000001,
+          "z": -30.400000000000002
+        }
+      },
+      {
+        "id": "floor8_ndi_09",
+        "x": 198,
+        "z": 76,
+        "approaches": 6,
+        "approach": {
+          "x": 197.60000000000002,
+          "z": 75.2
+        }
+      },
+      {
+        "id": "floor8_ndi_10",
+        "x": 224,
+        "z": 55,
+        "approaches": 5,
+        "approach": {
+          "x": 223.20000000000002,
+          "z": 54.400000000000006
+        }
+      }
+    ],
+    "roomAccess": [
+      {
+        "name": "Command address rostrum",
+        "walkable": 39,
+        "connected": 39
+      },
+      {
+        "name": "Inspection platform",
+        "walkable": 147,
+        "connected": 147
+      },
+      {
+        "name": "Inspection access ramp",
+        "walkable": 110,
+        "connected": 110
+      },
+      {
+        "name": "West island drawbridge",
+        "walkable": 42,
+        "connected": 42
+      },
+      {
+        "name": "East island drawbridge",
+        "walkable": 35,
+        "connected": 35
+      },
+      {
+        "name": "South island drawbridge",
+        "walkable": 55,
+        "connected": 55
+      },
+      {
+        "name": "West north gallery ramp",
+        "walkable": 126,
+        "connected": 126
+      },
+      {
+        "name": "West gallery landing",
+        "walkable": 59,
+        "connected": 59
+      },
+      {
+        "name": "West court ramp",
+        "walkable": 126,
+        "connected": 126
+      },
+      {
+        "name": "East north gallery ramp",
+        "walkable": 126,
+        "connected": 126
+      },
+      {
+        "name": "East gallery landing",
+        "walkable": 59,
+        "connected": 59
+      },
+      {
+        "name": "East court ramp",
+        "walkable": 126,
+        "connected": 126
+      },
+      {
+        "name": "Court inspection gallery",
+        "walkable": 284,
+        "connected": 284
+      },
+      {
+        "name": "West court landing",
+        "walkable": 36,
+        "connected": 36
+      },
+      {
+        "name": "Thermal south gallery",
+        "walkable": 784,
+        "connected": 784
+      },
+      {
+        "name": "Thermal west ascent",
+        "walkable": 154,
+        "connected": 154
+      },
+      {
+        "name": "Thermal east ascent",
+        "walkable": 154,
+        "connected": 154
+      },
+      {
+        "name": "Command observation dais",
+        "walkable": 144,
+        "connected": 144
+      },
+      {
+        "name": "Command dais ramp",
+        "walkable": 144,
+        "connected": 144
+      },
+      {
+        "name": "Catwalk ascent",
+        "walkable": 179,
+        "connected": 179
+      },
+      {
+        "name": "Emergency catwalk",
+        "walkable": 287,
+        "connected": 287
+      },
+      {
+        "name": "Catwalk descent",
+        "walkable": 140,
+        "connected": 140
+      },
+      {
+        "name": "North circulation",
+        "walkable": 632,
+        "connected": 632
+      },
+      {
+        "name": "Arrival elevator",
+        "walkable": 42,
+        "connected": 42
+      },
+      {
+        "name": "Transfer vestibule",
+        "walkable": 455,
+        "connected": 455
+      },
+      {
+        "name": "Personnel processing",
+        "walkable": 686,
+        "connected": 686
+      },
+      {
+        "name": "Outer command arcade",
+        "walkable": 454,
+        "connected": 454
+      },
+      {
+        "name": "Adjudication Court",
+        "walkable": 2266,
+        "connected": 2266
+      },
+      {
+        "name": "West service aisle",
+        "walkable": 460,
+        "connected": 460
+      },
+      {
+        "name": "Kit examination",
+        "walkable": 369,
+        "connected": 369
+      },
+      {
+        "name": "Property returns",
+        "walkable": 173,
+        "connected": 173
+      },
+      {
+        "name": "North intake passage",
+        "walkable": 474,
+        "connected": 474
+      },
+      {
+        "name": "Inspection barracks",
+        "walkable": 789,
+        "connected": 789
+      },
+      {
+        "name": "Washrooms",
+        "walkable": 258,
+        "connected": 258
+      },
+      {
+        "name": "Personnel archive",
+        "walkable": 288,
+        "connected": 288
+      },
+      {
+        "name": "Casualty room",
+        "walkable": 324,
+        "connected": 324
+      },
+      {
+        "name": "Corrective holding",
+        "walkable": 438,
+        "connected": 438
+      },
+      {
+        "name": "Movement registry",
+        "walkable": 802,
+        "connected": 802
+      },
+      {
+        "name": "Warrant reading room",
+        "walkable": 376,
+        "connected": 376
+      },
+      {
+        "name": "South cloister",
+        "walkable": 1100,
+        "connected": 1100
+      },
+      {
+        "name": "Dispatch concourse",
+        "walkable": 961,
+        "connected": 961
+      },
+      {
+        "name": "Foundry threshold",
+        "walkable": 126,
+        "connected": 126
+      },
+      {
+        "name": "Thermal north deck",
+        "walkable": 629,
+        "connected": 629
+      },
+      {
+        "name": "Thermal west deck",
+        "walkable": 223,
+        "connected": 223
+      },
+      {
+        "name": "Thermal east deck",
+        "walkable": 223,
+        "connected": 223
+      },
+      {
+        "name": "Thermal crossing",
+        "walkable": 450,
+        "connected": 450
+      },
+      {
+        "name": "Pump service return",
+        "walkable": 231,
+        "connected": 231
+      },
+      {
+        "name": "Thermal workshop",
+        "walkable": 744,
+        "connected": 744
+      },
+      {
+        "name": "Maintenance stores",
+        "walkable": 260,
+        "connected": 260
+      },
+      {
+        "name": "North command link",
+        "walkable": 182,
+        "connected": 182
+      },
+      {
+        "name": "Command reception",
+        "walkable": 473,
+        "connected": 473
+      },
+      {
+        "name": "Command strategy hall",
+        "walkable": 770,
+        "connected": 770
+      },
+      {
+        "name": "Orders archive",
+        "walkable": 340,
+        "connected": 337
+      },
+      {
+        "name": "Orders archive passage",
+        "walkable": 49,
+        "connected": 49
+      },
+      {
+        "name": "Inner Security Control",
+        "walkable": 638,
+        "connected": 638
+      },
+      {
+        "name": "Intake reserve",
+        "walkable": 99,
+        "connected": 99
+      },
+      {
+        "name": "Containment corridor",
+        "walkable": 219,
+        "connected": 219
+      },
+      {
+        "name": "Hydraulic Machinery",
+        "walkable": 878,
+        "connected": 878
+      },
+      {
+        "name": "Emergency Relay",
+        "walkable": 407,
+        "connected": 407
+      },
+      {
+        "name": "Final Containment",
+        "walkable": 515,
+        "connected": 515
+      },
+      {
+        "name": "Final defensive line",
+        "walkable": 269,
+        "connected": 269
+      },
+      {
+        "name": "Containment Failure",
+        "walkable": 310,
+        "connected": 310
+      },
+      {
+        "name": "Recovery",
+        "walkable": 353,
+        "connected": 353
+      },
+      {
+        "name": "Sergeant Major office",
+        "walkable": 240,
+        "connected": 240
+      },
+      {
+        "name": "Final approach",
+        "walkable": 134,
+        "connected": 134
+      },
+      {
+        "name": "The Final Inspection",
+        "walkable": 1075,
+        "connected": 1075
+      },
+      {
+        "name": "Arena cross axis",
+        "walkable": 262,
+        "connected": 262
+      },
+      {
+        "name": "North reinforcement",
+        "walkable": 52,
+        "connected": 52
+      },
+      {
+        "name": "South reinforcement",
+        "walkable": 48,
+        "connected": 48
+      },
+      {
+        "name": "Personnel transfer",
+        "walkable": 328,
+        "connected": 328
+      },
+      {
+        "name": "Recovery reserve",
+        "walkable": 56,
+        "connected": 56
+      }
+    ],
+    "isolatedRooms": [],
+    "unreachable": []
+  }
+}
