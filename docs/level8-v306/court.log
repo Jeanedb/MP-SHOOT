@@ -1,0 +1,6 @@
+PASS 849 native court-wall ray samples; reported joins sealed; no overlapping core walls; opposed z0 doors
+PASS cell backs concealed, one north plaque, actual badge normals face the gallery
+PASS actual walking from gallery onto supported rostrum and native floor shot at y3
+PASS native E and actual walking through courtWest at z0
+PASS native E and actual walking through dispatch at z0
+PASS checkpoint rebuild preserves court walls, curated connections, rostrum and raised stance

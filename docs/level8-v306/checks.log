@@ -1,0 +1,19 @@
+PASS fresh Level8 shared room metadata matches the normalized shell
+PASS 55 finite mounted PA anchors and three dressed cells
+PASS sculpted statue intercepts native shots as metal cover inside the centered plinth footprint
+PASS actual native blast-door opening 2.8 units/s, closing 2.5 units/s, hardware alignment, full stops and pause
+PASS ordinary blast door still responds to native interaction
+PASS six containment shutters/rear seal excluded; scripted deadlines and boss seal closure retained
+PASS cell 1 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 2 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS cell 3 closed body blocking, visible/shootable gaps, physical bars, native E and actual walking entrance
+PASS compatible checkpoint restores door pose and rebuilds cell meshes, speaker anchors and finishes
+PASS finite native meshes / batching {"sourceObjects":8956,"meshes":271,"batches":607,"content":{"speakers":55,"cells":3,"objects":618,"statueMeshes":4,"statueCover":4},"vertices":90039}
+PASS native structural rectangle union preserved and zero overlaps {"before":516,"overlaps":333,"after":353,"remaining":0,"samples":1192}
+PASS monument centered between lava channels at (23.2,0), equal platform clearance
+PASS office furniture on safe level floor and outside arena/timed corridor {"desks":10,"cabinets":82,"counters":2,"skipped":20}
+PASS native filing-cabinet body collision
+PASS exterior walls contact their roofs; no sliver roof tiles; statue soles contact plinth {"exteriorSamples":889,"sculptBottom":1.5199999809265137}
+PASS checkpoint reconstructs identical furniture and cleaned shell
+PASS earlier Floor 1 startup/update/render
+PASS earlier Floor 7 startup/update/render

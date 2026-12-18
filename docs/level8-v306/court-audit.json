@@ -1,0 +1,460 @@
+{
+  "wallSamples": 849,
+  "failures": [],
+  "walls": [
+    {
+      "axis": "v",
+      "p": -0.8,
+      "lo": -22.4,
+      "hi": 19.2,
+      "top": 26,
+      "gate": "courtWest",
+      "hole": {
+        "lo": -4.800000000000001,
+        "hi": 4.800000000000001,
+        "base": 0,
+        "top": 10
+      }
+    },
+    {
+      "axis": "v",
+      "p": 44,
+      "lo": -22.4,
+      "hi": 19.2,
+      "top": 26,
+      "gate": "dispatch",
+      "hole": {
+        "lo": -4.800000000000001,
+        "hi": 4.800000000000001,
+        "base": 0,
+        "top": 10
+      }
+    },
+    {
+      "axis": "h",
+      "p": 19.2,
+      "lo": -0.8,
+      "hi": 44,
+      "top": 26,
+      "gate": "courtSouth",
+      "hole": {
+        "lo": 16.399999999999995,
+        "hi": 26.799999999999994,
+        "base": 0,
+        "top": 10
+      }
+    }
+  ],
+  "cellExterior": 0,
+  "plaques": [
+    {
+      "x": 23.200000000000003,
+      "z": -2.93
+    }
+  ],
+  "normal": [
+    0,
+    0,
+    -1
+  ],
+  "rostrum": {
+    "x0": 18.8,
+    "x1": 27.6,
+    "z0": -22.4,
+    "z1": -17.6,
+    "floor": 3,
+    "front": [
+      0,
+      1
+    ],
+    "statueFront": [
+      0,
+      -1
+    ],
+    "statue": {
+      "x": 23.2,
+      "z": 0
+    },
+    "standing": {
+      "x": 23.2,
+      "z": -20.2
+    },
+    "quoteFace": "north"
+  },
+  "arches": [
+    {
+      "lo": -28.400000000000002,
+      "hi": -20.400000000000002,
+      "base": 0,
+      "top": 8,
+      "mid": -24.400000000000002,
+      "w": 8,
+      "kind": "arch",
+      "axis": "h",
+      "p": 27.2,
+      "boundary": "boundary304-10",
+      "rooms": [
+        "Kit examination",
+        "Maintenance stores"
+      ]
+    },
+    {
+      "lo": -34.800000000000004,
+      "hi": -30.8,
+      "base": 0,
+      "top": 8,
+      "mid": -32.800000000000004,
+      "w": 4.0000000000000036,
+      "kind": "arch",
+      "axis": "v",
+      "p": -20,
+      "boundary": "boundary304-13",
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ]
+    },
+    {
+      "lo": -30,
+      "hi": -27.6,
+      "base": 0,
+      "top": 8,
+      "mid": -28.8,
+      "w": 2.3999999999999986,
+      "kind": "arch",
+      "axis": "v",
+      "p": -20,
+      "boundary": "boundary304-14",
+      "rooms": [
+        "North intake passage",
+        "North circulation"
+      ]
+    },
+    {
+      "lo": -3.6,
+      "hi": 4.4,
+      "base": 0,
+      "top": 8,
+      "mid": 0.40000000000000013,
+      "w": 8,
+      "kind": "arch",
+      "axis": "v",
+      "p": -20,
+      "boundary": "boundary304-15",
+      "rooms": [
+        "Personnel processing",
+        "Outer command arcade"
+      ]
+    },
+    {
+      "lo": -14,
+      "hi": -9.200000000000001,
+      "base": 0,
+      "top": 8,
+      "mid": -11.600000000000001,
+      "w": 4.799999999999999,
+      "kind": "arch",
+      "axis": "h",
+      "p": -35.2,
+      "boundary": "boundary304-19",
+      "rooms": [
+        "Inspection barracks",
+        "North circulation"
+      ]
+    },
+    {
+      "lo": -18.8,
+      "hi": -10.8,
+      "base": 0,
+      "top": 8,
+      "mid": -14.8,
+      "w": 8,
+      "kind": "arch",
+      "axis": "h",
+      "p": 8,
+      "boundary": "boundary304-20",
+      "rooms": [
+        "Outer command arcade",
+        "West service aisle"
+      ]
+    },
+    {
+      "lo": 20.400000000000002,
+      "hi": 28.400000000000002,
+      "base": 0,
+      "top": 8,
+      "mid": 24.400000000000002,
+      "w": 8,
+      "kind": "arch",
+      "axis": "v",
+      "p": -10.4,
+      "boundary": "boundary304-21",
+      "rooms": [
+        "West service aisle",
+        "South cloister"
+      ]
+    },
+    {
+      "lo": 34,
+      "hi": 39.6,
+      "base": 0,
+      "top": 8,
+      "mid": 36.8,
+      "w": 5.600000000000001,
+      "kind": "arch",
+      "axis": "v",
+      "p": -10.4,
+      "boundary": "boundary304-22",
+      "rooms": [
+        "West service aisle",
+        "Thermal north deck"
+      ]
+    },
+    {
+      "lo": -8.4,
+      "hi": -1.2000000000000002,
+      "base": 1.522591576628786e-15,
+      "top": 8.000000000000002,
+      "mid": -4.800000000000001,
+      "w": 7.2,
+      "kind": "arch",
+      "axis": "h",
+      "p": -38.4,
+      "boundary": "boundary304-29",
+      "rooms": [
+        "Corrective holding",
+        "West north gallery ramp"
+      ]
+    },
+    {
+      "lo": -8.4,
+      "hi": -1.2000000000000002,
+      "base": 0,
+      "top": 8,
+      "mid": -4.800000000000001,
+      "w": 7.2,
+      "kind": "arch",
+      "axis": "h",
+      "p": -8,
+      "boundary": "boundary304-30",
+      "rooms": [
+        "West court landing",
+        "Outer command arcade"
+      ]
+    },
+    {
+      "lo": 20.400000000000002,
+      "hi": 28.400000000000002,
+      "base": 0,
+      "top": 8,
+      "mid": 24.400000000000002,
+      "w": 8,
+      "kind": "arch",
+      "axis": "h",
+      "p": -35.2,
+      "boundary": "boundary304-37",
+      "rooms": [
+        "Movement registry",
+        "North circulation"
+      ]
+    },
+    {
+      "lo": 18,
+      "hi": 26,
+      "base": 0,
+      "top": 8,
+      "mid": 22,
+      "w": 8,
+      "kind": "arch",
+      "axis": "h",
+      "p": 28.8,
+      "boundary": "boundary304-38",
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ]
+    },
+    {
+      "lo": 60.400000000000006,
+      "hi": 66,
+      "base": 0,
+      "top": 8,
+      "mid": 63.2,
+      "w": 5.599999999999994,
+      "kind": "arch",
+      "axis": "h",
+      "p": 28.8,
+      "boundary": "boundary304-39",
+      "rooms": [
+        "South cloister",
+        "Foundry threshold"
+      ]
+    },
+    {
+      "lo": 36.4,
+      "hi": 43.6,
+      "base": 0,
+      "top": 8,
+      "mid": 40,
+      "w": 7.200000000000003,
+      "kind": "arch",
+      "axis": "h",
+      "p": -35.2,
+      "boundary": "boundary304-43",
+      "rooms": [
+        "Warrant reading room",
+        "North circulation"
+      ]
+    },
+    {
+      "lo": 44.400000000000006,
+      "hi": 51.6,
+      "base": 1.522591576628786e-15,
+      "top": 8.000000000000002,
+      "mid": 48,
+      "w": 7.199999999999996,
+      "kind": "arch",
+      "axis": "h",
+      "p": -38.4,
+      "boundary": "boundary304-46",
+      "rooms": [
+        "Warrant reading room",
+        "East north gallery ramp"
+      ]
+    },
+    {
+      "lo": 44.400000000000006,
+      "hi": 51.6,
+      "base": 0,
+      "top": 8,
+      "mid": 48,
+      "w": 7.199999999999996,
+      "kind": "arch",
+      "axis": "h",
+      "p": -11.2,
+      "boundary": "boundary304-47",
+      "rooms": [
+        "East court ramp",
+        "Dispatch concourse"
+      ]
+    },
+    {
+      "lo": 56.400000000000006,
+      "hi": 64.4,
+      "base": 0,
+      "top": 8,
+      "mid": 60.400000000000006,
+      "w": 8,
+      "kind": "arch",
+      "axis": "h",
+      "p": -35.2,
+      "boundary": "boundary304-51",
+      "rooms": [
+        "Orders archive",
+        "North command link"
+      ]
+    },
+    {
+      "lo": -41.2,
+      "hi": -35.6,
+      "base": 0,
+      "top": 8,
+      "mid": -38.400000000000006,
+      "w": 5.600000000000001,
+      "kind": "arch",
+      "axis": "v",
+      "p": 68,
+      "boundary": "boundary304-54",
+      "rooms": [
+        "Orders archive",
+        "Orders archive passage"
+      ]
+    },
+    {
+      "lo": -34,
+      "hi": -28.400000000000002,
+      "base": 0,
+      "top": 8,
+      "mid": -31.200000000000003,
+      "w": 5.599999999999998,
+      "kind": "arch",
+      "axis": "v",
+      "p": 68,
+      "boundary": "boundary304-55",
+      "rooms": [
+        "North command link",
+        "Command strategy hall"
+      ]
+    },
+    {
+      "lo": 68.4,
+      "hi": 74,
+      "base": 0,
+      "top": 8,
+      "mid": 71.2,
+      "w": 5.599999999999994,
+      "kind": "arch",
+      "axis": "h",
+      "p": -35.2,
+      "boundary": "boundary304-56",
+      "rooms": [
+        "Orders archive passage",
+        "Command strategy hall"
+      ]
+    },
+    {
+      "lo": 61.2,
+      "hi": 67.60000000000001,
+      "base": 0,
+      "top": 8,
+      "mid": 64.4,
+      "w": 6.400000000000006,
+      "kind": "arch",
+      "axis": "v",
+      "p": 142,
+      "boundary": "boundary304-66",
+      "rooms": [
+        "Containment Failure",
+        "Recovery"
+      ]
+    },
+    {
+      "lo": 147.6,
+      "hi": 152.4,
+      "base": 0,
+      "top": 8,
+      "mid": 150,
+      "w": 4.800000000000011,
+      "kind": "arch",
+      "axis": "h",
+      "p": 68,
+      "boundary": "boundary304-67",
+      "rooms": [
+        "Recovery",
+        "Sergeant Major office"
+      ]
+    },
+    {
+      "lo": 56.400000000000006,
+      "hi": 63.6,
+      "base": 0,
+      "top": 8,
+      "mid": 60,
+      "w": 7.199999999999996,
+      "kind": "arch",
+      "axis": "v",
+      "p": 158,
+      "boundary": "boundary304-70",
+      "rooms": [
+        "Recovery",
+        "Final approach"
+      ]
+    }
+  ],
+  "wallAudit": {
+    "boundaries": 75,
+    "arches": 23,
+    "foundations": 13,
+    "wallOverlaps": 0
+  }
+}

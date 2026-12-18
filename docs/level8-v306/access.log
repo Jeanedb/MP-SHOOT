@@ -1,0 +1,21 @@
+AUDIT {"gates":40,"laneSamples":600,"collectibles":52,"blockedLanes":[],"heightErrors":[],"blockedItems":[],"connectedNodes":25280,"unreachable":[]}
+PASS all native gate approaches, every effective walkable room connected, every supply/ID has an unobstructed reachable collection position
+PASS actual walking through barracks {"x":-27.200000000000017,"z":-28.572000000000045,"y":1.62,"gx":-27.200000000000017,"gz":-28.400000000000002,"steps":58}
+PASS actual walking through washArchive {"x":-19.772000000000055,"z":-60.800000000000004,"y":1.62,"gx":-19.599999999999994,"gz":-60.800000000000004,"steps":58}
+PASS actual walking through northReinforcement {"x":186,"z":43.828000000000145,"y":3.42,"gx":186,"gz":44,"steps":58}
+PASS actual cell-back walking and shot blocking {"x":5.9,"z":-34.722000000000044,"hit":true,"material":"concrete"}
+PASS facing-correct directory responds to actual native E with useful route information
+PASS actual native collection floor8_ndi_01
+PASS actual native collection floor8_ndi_02
+PASS actual native collection floor8_ndi_03
+PASS actual native collection floor8_ndi_04
+PASS actual native collection floor8_ndi_05
+PASS actual native collection floor8_ndi_06
+PASS actual native collection floor8_ndi_07
+PASS actual native collection floor8_ndi_08
+PASS actual native collection floor8_ndi_09
+PASS actual native collection floor8_ndi_10
+PASS actual native collection F8_297_health_large_-91_7
+PASS actual native collection F8_297_ammo_smg_-67_-8
+PASS actual native collection F8_297_armour_heavy_29_-63
+PASS old milestone pickup positions are reconciled after compatible checkpoint restoration

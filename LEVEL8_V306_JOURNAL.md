@@ -1,0 +1,17 @@
+# V306 — Enclosed Court
+
+Authorized on main: close the six reported wall gaps, hide the public-facing cell backs, remove the rear statue plaque, turn the statue north toward the raised gallery, add a projecting speaking rostrum facing south toward the statue/troops, enclose the court on west/east/south with proper doors, and align its east/west blast doors. Preserve nonlinear access, the boss/lockdown/chute ending and earlier floors. No review branch. Preserve unrelated untracked notes/root tests and rollback HTML builds.
+
+Baseline: V305 on consolidated main 20041d16fc9caa0ca943235cb5284f4a3f2bf65e. Screenshot camera positions: (-14.2,-32.5),(-17.3,12.2),(2.7,-27.2),(47.4,-51.1),(3.6,-9.9),(40,-11.4),(22.4,9.4),(17.5,1.2).
+
+Diagnosis: V304 deliberately skips same-height public/public boundaries, leaving north-ramp corridor sides open. Auto-arches also retain Processing/West Service and Reading/Orders shortcuts. Court side gates cover only part of the west/east edges; the rest expose external ramps. Cell backs have an extra exterior brass skin on the public side of their existing enclosure. Statue geometry faces west and carries west/south plaques. The north gallery's continuous front rail needs an opening where the new bay joins it.
+
+Plan: explicit full-height court wall runs with native gate apertures; east door moves to z0 to match west. North ramp sides become partitions while their level toe/top connections remain. Suppress the two unwanted auto-arches. Remove exterior cell dressings but retain backs/interiors. Rotate sculpture and matching shot/body cover north, keep a single north plaque. Add a supported 3m-high rostrum at x18.8..27.6/z-22.4..-17.6 with a clear gallery connection, side/front rails and a south-facing lectern. Validate original door/room/collectible access, new walls/rostrum walking and shot collision, all supplied views, checkpoint rebuild and full Standard boss/chute route.
+
+Implemented as a checked V305-to-V306 builder plus court.js. The existing structural union removes overlaps after the authored three-sided shell is added. The platform uses the native room/floor/foundation consumers and opens the existing gallery rail at its join. No ordinary actor or pickup placements were changed.
+
+All seven browser suites passed: court, access, checks, full Standard live route, ending/save/reload, V305 render comparison and exact uninstrumented offline shipping. All eight supplied views plus speaking-platform views were inspected. Court: 849 wall rays and no failures. Access: 40 gates/600 lane samples, 52 collectibles, 71 effective rooms, no blocked lanes/items or isolated rooms. Native E/W crosses both z0 doors; W reaches the raised speaking position; native floor shot hits y3. All ten IDs were collected. Full live native AI/C8 route reached victory and completed the chute. Earlier Floors 1/7 and real reload/Continue passed.
+
+Source checks passed: deterministic rebuild, JavaScript syntax, no shipping bridge, complete boss/atlas/containment/bridges/chute helpers and earlier-floor/shared source retained. HTML: 56,458,726 bytes; SHA256 485def88a989bf8797a98fe497aeb9e9fe3bbfd15110593b9a749b60bca580dd. Same court view: +0.76% draws and +0.24% vertices versus V305. Direct Windows/Edge file launch/hardware/audio review remains manual. Detailed isolated boss-mechanics suite was retained but not rerun; actual two-phase combat passed in the full route.
+
+README, report, reproducible tools and evidence prepared for main. Unrelated notes/root tests and all rollback HTML builds remain untouched.

@@ -2,17 +2,17 @@
 
 A military police FPS.
 
-[Download V305 — Downward Reassignment](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html)
+[Download V306 — Enclosed Court](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_306_ENCLOSED_COURT.html)
 
-Level 8 now ends through a disciplinary transfer chute. The Sergeant Major's elevator lockout survives his death; pull the manual release, inspect the opening and deliberately enter for a short descent. The existing boss, lava, exploration routes, lockdown and structural repairs remain.
+Level 8's Adjudication Court now has three enclosed sides, directly opposed east/west blast doors and a projecting speaking platform on its raised north gallery. The statue faces the platform; the reported corridor gaps and exposed cell backs are closed. The boss, lava, nonlinear objectives, lockdown and disciplinary transfer chute ending remain.
 
-All development is consolidated on **main**, including V305 and the complete earlier branch history. Continue working directly on main; create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
+All development is consolidated on **main**, including V306 and the complete earlier branch history. Continue working directly on main; create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
 
-[Changes, native screenshots, tests and launch](V14_6B_305_REPORT.md) · [Builder/tests](tools/level8_v305/README.md) · [V304 structural enclosures](V14_6B_304_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
+[Changes, native screenshots, tests and launch](V14_6B_306_REPORT.md) · [Builder/tests](tools/level8_v306/README.md) · [V305 chute ending](V14_6B_305_REPORT.md) · [V304 structural enclosures](V14_6B_304_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Ceremonial Inferno for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V305 milestones, including completed wings. V305 also saves the defeated-boss/chute release state. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
+Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Ceremonial Inferno for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V306 milestones, including completed wings and defeated-boss/chute release state. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
 
 The [correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) supersedes the earlier map-preservation objective. The [revised plan](LEVEL8_V297_REDESIGN_PLAN.md) and map were delivered before rebuilding. [Full V297 report and limits](V14_6B_297_REPORT.md) · [Native blueprint](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md).
 
@@ -26,6 +26,7 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 
 | Version | Build |
 | --- | --- |
+| V306 | [Enclosed Court — Three-sided court enclosure, aligned doors and command speaking platform](MP_SHOOT_V14_6B_306_ENCLOSED_COURT.html) |
 | V305 | [Downward Reassignment — Manual-release disciplinary transfer chute ending](MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html) |
 | V304 | [Structural Enclosures — Continuous partitions, closed ramp bodies and clearer entrance](MP_SHOOT_V14_6B_304_STRUCTURAL_ENCLOSURES.html) |
 | V303 | [Authority and Repair — Grand entrance, honours gallery and physical access fixes](MP_SHOOT_V14_6B_303_AUTHORITY_AND_REPAIR.html) |
@@ -35,7 +36,7 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 | V299 | [Relay Bulkhead — Clear catwalk and enclosed threshold](MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html) |
 | V298 | [Ceremonial Inferno — Level 8 atmosphere, doors and island arena](MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) |
 
-The usual retention window is the five most recent numbered game builds. This ending pass retains V298–V304 as rollback references alongside V305; no older build was removed. Music experiments, assets and development notes are kept separately.
+The usual retention window is the five most recent numbered game builds. This wall pass retains V298–V305 as rollback references alongside V306; no older build was removed. Music experiments, assets and development notes are kept separately.
 
 ## Older builds
 

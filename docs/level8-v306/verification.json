@@ -1,0 +1,138 @@
+{
+  "build": "MP_SHOOT_V14_6B_306_ENCLOSED_COURT.html",
+  "baseline": "20041d16fc9caa0ca943235cb5284f4a3f2bf65e",
+  "branch": "main",
+  "bytes": 56458726,
+  "sha256": "485def88a989bf8797a98fe497aeb9e9fe3bbfd15110593b9a749b60bca580dd",
+  "sourceCheck": {
+    "passed": true,
+    "deterministic": true,
+    "earlierFloorsPreserved": true,
+    "embeddedAssetsPreserved": true,
+    "bossAndEndingPreserved": true,
+    "shippingSyntax": true,
+    "shippingBridge": false
+  },
+  "browserRuns": [
+    {
+      "id": "initial-court",
+      "suite": "court",
+      "code": 0,
+      "seconds": 38,
+      "summary": [
+        "PASS actual walking from gallery onto supported rostrum and native floor shot at y3",
+        "PASS native E and actual walking through courtWest at z0",
+        "PASS native E and actual walking through dispatch at z0",
+        "PASS checkpoint rebuild preserves court walls, curated connections, rostrum and raised stance"
+      ]
+    },
+    {
+      "id": "initial-access",
+      "suite": "access",
+      "code": 0,
+      "seconds": 10,
+      "summary": [
+        "PASS actual native collection F8_297_health_large_-91_7",
+        "PASS actual native collection F8_297_ammo_smg_-67_-8",
+        "PASS actual native collection F8_297_armour_heavy_29_-63",
+        "PASS old milestone pickup positions are reconciled after compatible checkpoint restoration"
+      ]
+    },
+    {
+      "id": "regression-checks",
+      "suite": "checks",
+      "code": 0,
+      "seconds": 18,
+      "summary": [
+        "PASS exterior walls contact their roofs; no sliver roof tiles; statue soles contact plinth {\"exteriorSamples\":889,\"sculptBottom\":1.5199999809265137}",
+        "PASS checkpoint reconstructs identical furniture and cleaned shell",
+        "PASS earlier Floor 1 startup/update/render",
+        "PASS earlier Floor 7 startup/update/render"
+      ]
+    },
+    {
+      "id": "regression-live",
+      "suite": "live",
+      "code": 0,
+      "seconds": 43,
+      "summary": [
+        "PASS live exploration of both wings, gallery circuit, thermal loop and command before containment {",
+        "PASS normal-health full live route, six shutters and actual C8 boss victory {",
+        "PASS actual manual-release, W entry, chute descent, completion and campaign save"
+      ]
+    },
+    {
+      "id": "regression-ending",
+      "suite": "ending",
+      "code": 0,
+      "seconds": 26,
+      "summary": [
+        "PASS actual W enters chute; controlled descent pauses, preserves health and completes native campaign exactly once",
+        "PASS native campaign reader and real page reload/Continue restore defeated boss/release; malformed release and live-boss victory snapshots rejected",
+        "PASS descent camera agrees at 60fps/20fps and does not finish early",
+        "PASS restart resets the ending and earlier floors remain isolated"
+      ]
+    },
+    {
+      "id": "regression-profile",
+      "suite": "profile",
+      "code": 0,
+      "seconds": 23,
+      "summary": [
+        "PASS native court view draw/geometry budget compared with V305 {\"baseline\":{\"calls\":791,\"vertices\":280395,\"softwareFrameMs\":4.57,\"sourceObjects\":8968,\"batches\":605},\"candidate\":{\"calls\":797,\"vertices\":281079,\"softwareFrameMs\":5.2,\"sourceObjects\":8956,\"batches\":607},\"callRatio\":1.0075853350189634,\"vertexRatio\":1.0024394158241052}"
+      ]
+    },
+    {
+      "id": "regression-offline",
+      "suite": "offline",
+      "code": 0,
+      "seconds": 26,
+      "summary": [
+        "PASS exact uninstrumented shipping HTML starts Floor 8, obtains pointer lock, advances native frames and accepts W input with all outbound requests blocked; no page errors or network dependencies"
+      ]
+    }
+  ],
+  "court": {
+    "wallSamples": 849,
+    "failures": [],
+    "wallAudit": {
+      "boundaries": 75,
+      "arches": 23,
+      "foundations": 13,
+      "wallOverlaps": 0
+    }
+  },
+  "access": {
+    "gates": 40,
+    "laneSamples": 600,
+    "blockedLanes": [],
+    "heightErrors": [],
+    "blockedItems": [],
+    "collectibles": 52,
+    "effectiveRooms": 71,
+    "isolatedRooms": [],
+    "unreachable": []
+  },
+  "profile": {
+    "baseline": {
+      "calls": 791,
+      "vertices": 280395,
+      "softwareFrameMs": 4.57,
+      "sourceObjects": 8968,
+      "batches": 605
+    },
+    "candidate": {
+      "calls": 797,
+      "vertices": 281079,
+      "softwareFrameMs": 5.2,
+      "sourceObjects": 8956,
+      "batches": 607
+    },
+    "callRatio": 1.0075853350189634,
+    "vertexRatio": 1.0024394158241052
+  },
+  "limits": [
+    "Linux Chromium software rendering; direct Windows/Edge file launch and hardware performance remain manual.",
+    "Detailed isolated boss-mechanics suite retained but not rerun; native full Standard combat route passed."
+  ]
+}
