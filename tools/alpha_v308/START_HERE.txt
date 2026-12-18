@@ -1,0 +1,40 @@
+MP SHOOT — HOLIDAY ALPHA V308
+
+An alpha playtest is an early version shared to find bugs and learn what feels
+good or confusing. This build includes eight playable floors of a planned ten.
+
+1. Save the ZIP to your computer. Right-click it and choose Extract All.
+2. Open the extracted folder and double-click PLAY_MP_SHOOT.html.
+   Use a current Microsoft Edge or Google Chrome on a computer with a mouse
+   and keyboard. No installation, account or internet connection is needed.
+3. Choose START CAMPAIGN to begin on Floor 1. CONTINUE returns to your saved
+   floor. CHOOSE A FLOOR lets you try any of the eight floors in practice mode.
+   Practice uses issued equipment and leaves your campaign save alone.
+
+WASD moves. Mouse looks and aims. Left mouse fires. Right mouse aims the C8.
+E uses doors, switches and terminals. R reloads. Shift sprints.
+1–9 or the mouse wheel changes carried weapons. M opens the floor plan.
+O recalls your objective. Esc pauses and releases the mouse.
+Space jumps shockwaves during the Floor 8 boss encounter.
+
+Click the game window to capture your mouse. Press Esc whenever you want it
+back. HOW TO PLAY is available on the main menu and the pause menu.
+SETTINGS changes difficulty, sound volume and mouse sensitivity.
+
+Campaign saves are kept in this browser. Continue usually restarts the floor
+with your carried equipment. Floor 8 also saves checkpoints. This is not a
+save-anywhere system. A private window may discard progress when you close it.
+Before moving or renaming the game, using another browser, or updating the
+build, go to Settings and choose BACK UP SAVE. Use RESTORE SAVE in the new copy.
+Keep PLAY_MP_SHOOT.html in the same folder while you are testing.
+
+To report a problem, pause and choose PLAYTEST FEEDBACK. Describe what happened
+and download the report. Send it and any screenshots to the person who gave
+you the game. The report includes your floor, position, objective and browser.
+Nothing is sent automatically. FEEDBACK.txt is a simple alternative.
+
+If the browser cannot start 3D graphics, close other game tabs and restart the
+browser. Check graphics acceleration in browser settings or try the other
+browser. The error screen can download a report if the problem continues.
+
+Reaching the end of Floor 8 is the end of this alpha. Thanks for playing.

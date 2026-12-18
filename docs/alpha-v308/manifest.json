@@ -1,0 +1,17 @@
+{
+  "build": "Alpha V308",
+  "playableFloors": 8,
+  "plannedFloors": 10,
+  "files": [
+    {
+      "path": "MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html",
+      "bytes": 56485481,
+      "sha256": "2d64538a9341164a39cfa160aca98b3695cf374e061b2154b162eaa514739fa4"
+    },
+    {
+      "path": "dist/MP_SHOOT_ALPHA_V308.zip",
+      "bytes": 41757419,
+      "sha256": "619108d6ce38dc72e7616ef9f4634f4908f94867f58b5cfe33eb1bfd23a23635"
+    }
+  ]
+}

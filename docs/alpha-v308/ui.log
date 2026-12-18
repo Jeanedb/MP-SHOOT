@@ -1,0 +1,11 @@
+PASS fresh menus, eight clear entries, viewport fit, help, text editing, feedback download, campaign and pause return
+PASS practice floor 1, fixed equipment and preserved campaign save
+PASS practice floor 2, fixed equipment and preserved campaign save
+PASS practice floor 3, fixed equipment and preserved campaign save
+PASS practice floor 4, fixed equipment and preserved campaign save
+PASS practice floor 5, fixed equipment and preserved campaign save
+PASS practice floor 6, fixed equipment and preserved campaign save
+PASS practice floor 7, fixed equipment and preserved campaign save
+PASS practice floor 8, fixed equipment and preserved campaign save
+PASS backup and restore during practice operate on the saved campaign
+PASS real file import restores Floor 8 checkpoint and Continue inventory/position

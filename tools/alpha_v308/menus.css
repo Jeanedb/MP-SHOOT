@@ -1,0 +1,38 @@
+[hidden]{display:none!important}
+.alphaPanel308{width:min(1040px,94vw);max-height:92vh;overflow:auto;box-sizing:border-box;padding:28px;border-top:4px solid #a22b28}
+.alphaPanel308 h1,.alphaPanel308 h2{margin:0;color:#f6e5b7;font:900 28px/1.15 system-ui,sans-serif;letter-spacing:.7px}
+.alphaPanel308 p{color:#d2c7ae;font:14px/1.55 Consolas,monospace;max-width:75ch}
+.alphaTag308{display:block;color:#e2b757;font:700 11px/1.5 Consolas,monospace;letter-spacing:1.8px;margin-bottom:9px}
+.alphaFloorGrid308{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.alphaFloor308{display:flex;align-items:flex-start;gap:14px;min-height:100px;padding:18px;text-align:left;cursor:pointer;color:#f1deb4;background:linear-gradient(110deg,#292820,#151b1b);border:1px solid #79623e;border-left:4px solid #962923;font-family:Consolas,monospace}
+.alphaFloor308:hover,.alphaFloor308:focus-visible{background:#393326;border-color:#f3c35a;outline:2px solid #f3c35a;outline-offset:2px}
+.alphaFloor308 .floorNumber308{font-size:29px;font-weight:800;color:#dbb255;line-height:1.2}
+.alphaFloor308 strong{display:block;text-transform:uppercase;font-size:16px;line-height:1.2;letter-spacing:.5px}
+.alphaFloor308 small{display:block;color:#c8c0aa;font:12px/1.45 Consolas,monospace;margin-top:7px}
+.alphaFooter308{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #685333;padding-top:16px}
+.alphaFooter308 .retroButton{padding:12px 24px;min-height:44px}
+.alphaPanel308 .alphaNote308{font-size:12px;color:#b4ac98;margin:0}
+.mainMenuPanel{width:min(480px,92vw);max-height:94vh;box-sizing:border-box}
+.mainMenuPanel .opsTitle{font-size:30px}
+.mainMenuPanel .menuBtn{font-size:17px;min-height:43px;padding:10px 14px}
+.alphaExtras308{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #78613d}
+.alphaExtras308 .menuBtn{font-size:11px;flex:1;min-width:110px;min-height:38px;padding:9px 10px;margin:0;text-align:center}
+.mainMenuPanel .alphaMainHint308{color:#c4bca6;font:12px/1.5 Consolas,monospace;margin:10px 0 14px}
+.mainMenuPanel #campaignSaveStatus{font-size:11px!important;line-height:1.45}
+.mainMenuPanel .menuStatus{margin-top:12px}
+.menuFlavor{display:none}
+.alphaPanel308 .alphaControls308{display:grid;grid-template-columns:minmax(140px,auto) 1fr;gap:11px 24px;color:#e9d9b3;font:14px/1.5 Consolas,monospace}
+.alphaControls308 dt{color:#ffcc65;font-weight:bold}
+.alphaControls308 dd{margin:0}
+.alphaPanel308 label{display:block;font:700 13px/1.5 Consolas,monospace;color:#edcb87;margin:18px 0 7px}
+.alphaPanel308 textarea,.alphaPanel308 select{box-sizing:border-box;width:100%;padding:12px;color:#f1e3c9;border:1px solid #927a4e;background:#121b1e;font:14px/1.5 Consolas,monospace}
+.alphaPanel308 textarea{height:170px;resize:vertical}
+.alphaPanel308 textarea:focus,.alphaPanel308 select:focus{outline:2px solid #f3c35a;outline-offset:2px}
+.alphaPanel308 .alphaFeedbackStatus308{min-height:1.5em;color:#ffda85}
+#alphaBoot308{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:#080b0ef5;color:#f6e5b7}
+#alphaBoot308 .alphaPanel308{max-width:660px;background:#171b1a;border:1px solid #967949;border-top:4px solid #a22b28}
+#alphaBoot308 .panelActions{display:flex;gap:12px;flex-wrap:wrap}
+#alphaMode308{position:fixed;right:16px;bottom:8px;color:#efd18c;background:#141c20dc;padding:4px 8px;font:10px/1.4 Consolas,monospace;pointer-events:none;z-index:30}
+.alphaPanel308 a{color:#f2c366}
+@media(max-width:760px){.alphaPanel308{padding:20px}.alphaFloorGrid308{gap:10px}.alphaFloor308{padding:13px;gap:10px;min-height:112px}.alphaFloor308 strong{font-size:14px}.alphaFloor308 .floorNumber308{font-size:24px}.alphaPanel308 .alphaControls308{gap:9px 14px;font-size:12px}}
+@media(max-width:500px){.alphaFloorGrid308{grid-template-columns:1fr}.alphaFloor308{min-height:88px}.alphaPanel308 h1,.alphaPanel308 h2{font-size:23px}.alphaPanel308 .alphaControls308{grid-template-columns:110px 1fr}.mainMenuPanel{margin:0}.menuFlavor{display:none}}

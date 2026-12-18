@@ -1,0 +1,5 @@
+MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html 56485481 2d64538a9341164a39cfa160aca98b3695cf374e061b2154b162eaa514739fa4
+dist/MP_SHOOT_ALPHA_V308.zip 41757419 619108d6ce38dc72e7616ef9f4634f4908f94867f58b5cfe33eb1bfd23a23635
+PASS original campaign, rendering, combat, level source and embedded assets preserved
+PASS shipping JavaScript parses and the ZIP contains the exact HTML and two tester guides
+PASS both deliverables rebuild byte for byte

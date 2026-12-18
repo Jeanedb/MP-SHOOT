@@ -1,0 +1,42 @@
+<div id="alphaBoot308" role="status" aria-live="polite">
+ <div class="alphaPanel308">
+  <span class="alphaTag308">MP SHOOT · ALPHA V308</span>
+  <h1 id="alphaBootTitle308">Preparing the game</h1>
+  <p id="alphaBootText308">Loading the offline game. The first launch may take a moment.</p>
+  <div id="alphaBootActions308" class="panelActions" hidden>
+   <button type="button" class="retroButton" id="alphaReload308">TRY AGAIN</button>
+   <button type="button" class="retroButton" id="alphaBootReport308">SAVE ERROR REPORT</button>
+  </div>
+ </div>
+</div>
+<script>
+(()=>{
+ const state=window.mpsAlpha308={ready:false,errors:[],reason:'',started:Date.now()};
+ const clean=value=>String(value).replace(/file:\/\/[^\s)]+/g,'[local game file]').slice(0,600);
+ state.download=(name,text,type='text/plain')=>{
+  const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');
+  a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+ state.fail=(reason,message)=>{
+  state.reason=reason;
+  document.getElementById('alphaBootTitle308').textContent=reason;
+  document.getElementById('alphaBootText308').textContent=message;
+  document.getElementById('alphaBootActions308').hidden=false;
+  document.getElementById('alphaBoot308').hidden=false;
+ };
+ state.showGraphicsError=()=>state.fail('The browser could not start 3D graphics',
+  'Close other game tabs, restart your browser and try again. MP SHOOT needs WebGL. If it still fails, check that graphics acceleration is enabled in browser settings, try a current Edge or Chrome browser, or save the error report and send it to the person running the playtest.');
+ window.addEventListener('error',e=>{
+  if(!e.message)return;
+  state.errors.push(clean(e.message));state.errors=state.errors.slice(-12);
+  if(!state.ready&&!state.reason)state.fail('The game could not finish loading',
+   'If the game is inside a ZIP, extract it first. Open PLAY_MP_SHOOT.html in a current Edge or Chrome browser. Save the error report if it still cannot start.');
+ });
+ window.addEventListener('unhandledrejection',e=>{state.errors.push(clean(e.reason?.message||e.reason));state.errors=state.errors.slice(-12)});
+ document.getElementById('alphaReload308').onclick=()=>location.reload();
+ document.getElementById('alphaBootReport308').onclick=()=>state.download('MP_SHOOT_Alpha_V308_Error.txt',[
+  'MP SHOOT Alpha V308',new Date().toISOString(),state.reason,'Browser '+navigator.userAgent,
+  'Window '+innerWidth+' x '+innerHeight,...state.errors].join('\n'));
+})();
+</script>

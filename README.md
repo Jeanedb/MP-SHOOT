@@ -2,17 +2,21 @@
 
 A military police FPS.
 
-[Download V307 — Final Inspection](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_307_FINAL_INSPECTION.html)
+[Download the holiday alpha ZIP · V308](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_ALPHA_V308.zip) · [Standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html)
 
-Floor 8, **Disciplinary Complex**, now has clearer route signs and map openings, accessible front-facing consoles, and a warning at the last turnback before containment. Each shutter shows its own countdown. The Sergeant Major, court rostrum, lava routes and disciplinary transfer chute remain in place.
+Extract the ZIP and open **PLAY_MP_SHOOT.html** in a current Edge or Chrome browser on a computer with a mouse and keyboard. No install, account or internet connection is needed to play. The package includes brief launch instructions and a feedback template.
 
-All development is consolidated on **main**, including V307 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
+**Start Campaign** begins on Floor 1. **Continue** resumes your campaign. **Choose a Floor** offers all eight floors as practice runs with issued equipment and preserves the campaign save. Help and downloadable playtest reports are available from the main menu and pause menu. Difficulty is in Settings. Eight of the planned ten floors are playable.
 
-[Changes, native screenshots, tests and launch](V14_6B_307_REPORT.md) · [Builder/tests](tools/level8_v307/README.md) · [V306 enclosed court](V14_6B_306_REPORT.md) · [V305 chute ending](V14_6B_305_REPORT.md) · [V304 structural enclosures](V14_6B_304_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
+Campaign saves stay in the current browser. Back up your save in Settings before moving or renaming the game, changing browsers or installing a new build. Restore merges IDs and completed floors and restores a compatible Floor 8 checkpoint. Feedback reports are downloaded locally for the tester to send to the organizer.
+
+[Alpha changes, screenshots and verification](ALPHA_V308_REPORT.md) · [Builder and tests](tools/alpha_v308/README.md) · [Tester instructions](tools/alpha_v308/START_HERE.txt) · [V307 level inspection](V14_6B_307_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
+
+All development is consolidated on **main**, including V308 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
-Download the HTML file and open it in your browser to play. Choose Mission Select → Floor 8 · Disciplinary Complex for a fresh review run. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V307 milestones, including completed wings and defeated-boss/chute release state. V297 geometry checkpoints are discarded; original campaign equipment, IDs and completion records retain their existing handling. Earlier floors remain available. Floor 9 is the next narrative destination, not a playable floor included here.
+Floor 8 retains its nonlinear routes, enclosed court, statue and speaking platform, lava, Sergeant Major and disciplinary transfer chute. Campaign mode carries Floor 7 equipment forward and Continue restores compatible V298–V308 milestones. V297 geometry checkpoints are discarded. Floor 9 is the next narrative destination and is still in development.
 
 The [correction directive](LEVEL8_V297_CORRECTION_DIRECTIVE.md) supersedes the earlier map-preservation objective. The [revised plan](LEVEL8_V297_REDESIGN_PLAN.md) and map were delivered before rebuilding. [Full V297 report and limits](V14_6B_297_REPORT.md) · [Native blueprint](docs/level8-v297/blueprint.png) · [Macro map](docs/level8-v297/redesign-map.png) · [Editable source/tests](tools/level8_v297/README.md) · [Journal](LEVEL8_V297_JOURNAL.md).
 
@@ -26,6 +30,7 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 
 | Version | Build |
 | --- | --- |
+| V308 | [Holiday Alpha — Eight clear floor entries, tester help and offline distribution](MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html) |
 | V307 | [Final Inspection — Route signs, containment warning and shutter countdowns](MP_SHOOT_V14_6B_307_FINAL_INSPECTION.html) |
 | V306 | [Enclosed Court — Three-sided court enclosure, aligned doors and command speaking platform](MP_SHOOT_V14_6B_306_ENCLOSED_COURT.html) |
 | V305 | [Downward Reassignment — Manual-release disciplinary transfer chute ending](MP_SHOOT_V14_6B_305_DOWNWARD_REASSIGNMENT.html) |
@@ -37,7 +42,7 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 | V299 | [Relay Bulkhead — Clear catwalk and enclosed threshold](MP_SHOOT_V14_6B_299_RELAY_BULKHEAD.html) |
 | V298 | [Ceremonial Inferno — Level 8 atmosphere, doors and island arena](MP_SHOOT_V14_6B_298_CEREMONIAL_INFERNO.html) |
 
-The usual retention window is the five most recent numbered game builds. This release keeps V298–V306 as rollback references alongside V307. Music experiments, assets and development notes are kept separately.
+The usual retention window is the five most recent numbered game builds. This alpha keeps the earlier numbered builds as rollback references. Music experiments, assets and development notes are kept separately.
 
 ## Older builds
 
