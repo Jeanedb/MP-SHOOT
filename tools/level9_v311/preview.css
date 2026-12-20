@@ -1,0 +1,9 @@
+#plan9{position:fixed;inset:0;margin:auto;width:min(96vw,181vh);height:auto;z-index:90;border:1px solid #b79655;box-shadow:0 0 0 100vmax #030711d9;pointer-events:none}
+#missionSelectScreen .alphaFloor308[data-alpha-floor="9"]{grid-column:1/-1;border-color:#427f80;background:linear-gradient(100deg,#18363b,#142025)}
+#missionSelectScreen .alphaFloor308[data-alpha-floor="9"] .floorNumber308{color:#89dfd1}
+@media(min-width:761px){#missionSelectScreen .alphaFloorGrid308{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+#missionSelectScreen .alphaFloor308[data-alpha-floor="9"]{grid-column:auto}
+#missionSelectScreen .alphaFloor308{padding:12px;gap:10px;min-height:98px}
+#missionSelectScreen .alphaFloor308 strong{font-size:15px}
+#missionSelectScreen .alphaFloor308 small{line-height:1.28}}
+#objectiveStrip.floor9:before{left:10px}#objectiveStrip.floor9:after{right:10px}

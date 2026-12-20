@@ -1,0 +1,130 @@
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'../../..'),out=process.env.OUT||path.join(root,'docs/level9-v311');
+fs.mkdirSync(out,{recursive:true});
+const file=path.join(root,'MP_SHOOT_V14_6B_311_BEYOND_JURISDICTION.html');
+let html=fs.readFileSync(file,'utf8');
+const i=html.lastIndexOf('})();');html=html.slice(0,i)+'window.__test=s=>eval(s);'+html.slice(i);
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1280,height:720}}),errors=[];
+ page.on('pageerror',e=>{console.error(e);errors.push(e.message)});await page.addInitScript(()=>requestAnimationFrame=()=>1);
+ await page.route('**/*',r=>r.request().url()==='https://hq.mp-shoot.test/'?r.fulfill({contentType:'text/html',body:html}):r.abort());
+ const run=s=>page.evaluate(s=>__test(s),s),step=s=>run('for(let i=0;i<'+Math.ceil(s/.02)+';i++)update(.02)');
+ const until=fn=>page.waitForFunction(fn,undefined,{polling:50,timeout:30000});
+ const reload=async()=>{await page.reload({timeout:90000});await until(()=>window.__test&&mpsAlpha308.ready)};
+ const shot=async name=>{await run('if(uiGameStarted){render();gl.finish()}');await page.screenshot({path:path.join(out,name+'.png')})};
+ const pose=async(x,z,yaw=Math.PI/2,pitch=0)=>{await run('Object.assign(player,{x:'+x+',z:'+z+',y:height9('+x+','+z+')+1.62,yaw:'+yaw+',pitch:'+pitch+'});update(.02);drawMap();updatePresentationHud()')};
+ const snapshot=()=>run("localStorage.getItem(CAMPAIGN_SAVE_KEY)");
+ const audit=()=>run('({level:activeLevel,paused:uiPaused,locked:!!document.pointerLockElement,rooms:plan311.cells.length,links:plan311.links.length,objects:objects.length,batches:mechanicalRenderBatches.length,nav:f9?.route?.reach.size,pos:[player.x,player.z,player.y],gl:gl.getError()})');
+ const clickFloor=async n=>{await page.click('#missionSelectBtn');await page.click('[data-alpha-floor="'+n+'"]');await step(3)};
+ try{
+  await page.goto('https://hq.mp-shoot.test/',{timeout:120000});await until(()=>window.__test&&mpsAlpha308.ready);
+  if(process.env.EARLIER){
+   for(let n=1;n<=8;n++){
+    if(n!==1)await reload();
+    await clickFloor(n);await run('render();gl.finish()');
+    const level=await run('activeLevel');console.log('practice',n,level);
+    assert.equal(level,n);assert.equal(await run('gl.getError()'),0);
+   }
+   assert.deepEqual(errors,[]);return;
+  }
+  if(!process.env.CAMPAIGN){
+  await page.click('#missionSelectBtn');await shot('menu');
+  await page.click('[data-alpha-floor="9"]');await step(1);
+  await shot('start');console.log(await audit());
+  const views=[
+   ['reception',-50,0,1.34],['reveal',-23,-1,1.49,.07],['crossing',-9,0,1.13,-.12],['a7',23,20,1.6,.07],['command',44,0,1.57,.28],['archive',55,21,2.15,.12],['index',77,35,Math.PI,.33],['exec',80,-6,1.8,.05],['corridor',112,-5],['court',151,-5,1.57,.11],['threshold',206,-5,1.57,.32]
+  ];
+  if(!process.env.CHECK){
+   for(const [name,...p]of views){await pose(...p);await step(3);await shot(name);assert.equal(await run('gl.getError()'),0)}
+   await pose(48,20);await page.keyboard.press('m');await shot('map');await page.keyboard.press('m');
+   console.log(await audit());assert.deepEqual(errors,[]);return;
+  }
+  // Walk with the normal movement code, including collision at every step.
+  const walk=(...points)=>run(`(()=>{
+   keys.KeyW=keys.ShiftLeft=true;
+   let count=0;
+   try{
+    for(const [x,z] of ${JSON.stringify(points)}){
+     let i=0;
+     while(Math.hypot(x-player.x,z-player.z)>.13){
+      if(i++>530||f9.fall||missionDone||uiPaused)throw Error(JSON.stringify({target:[x,z],here:[player.x,player.y,player.z],id:f9.last,paused:uiPaused,fall:f9.fall,done:missionDone}));
+      player.yaw=Math.atan2(x-player.x,player.z-z);update(.02);count++;
+     }
+    }
+   }finally{keys.KeyW=keys.ShiftLeft=false}
+   return count
+  })()`);
+  const checkPassages=()=>run(`plan311.links.filter(l=>[-.55,0,.55].some(d=>blocked(l.x+(l.vertical?d:0),l.z+(l.vertical?0:d),.33)!==!!(l.lock&&!f9.order&&d===0))).map(l=>l.a+'-'+l.b)`);
+  const original=await snapshot();
+  assert.deepEqual(await checkPassages(),[]);
+  await walk([-49,0],[-48,-6],[-44,-6],[-44,-10],[-44,-6],[-48,-6],[-48,0],[-37,0],[-37,7],[-28,7],[-28,-1],[-20,-1],[-11,0],[-5,0]);
+  console.log('bridge',await audit());
+  await run('player.yaw=0;keys.KeyW=true');await step(3);
+  assert.equal(await run('!!f9.fall&&missionDone'),true);
+  await page.click('#failureRestartBtn',{timeout:5000});await step(.8);
+  assert.equal(await run('f9.last'), 'view');
+  await walk([-11,0],[9,0],[9,20],[-1,20],[9,20],[37,20],[37,0],[44,0],[37,0],[10,0],[44,0]);
+  console.log('causeway',await audit());
+  await page.keyboard.press('m');assert.equal(await run('f9.map&&!planPanel9.hidden'),true);await shot('map-walk');
+  await page.keyboard.press('m');
+  await walk([50,0],[50,-13],[53,-13],[53,-19],[59,-19],[59,-32],[56,-32],[56,-40],[56,-31],[69,-31],[69,-21],[59,-20],[69,-20],[69,-31],[84,-31],[79.5,-31],[79.5,-20],[69,-20],[81,-20],[84,-20],[84,-11],[99,-11],[99,-5],[101,-5]);
+  assert.match(await run("hintEl.textContent"),/LOCKED/);
+  await run('player.yaw=Math.PI/2;keys.KeyW=true');await step(.65);await run('keys.KeyW=false');
+  assert.ok(await run('player.x<102'));
+  await walk([99,-5],[99,-11],[81,-11],[81,-5],[66,-5],[51,-5],[50,0],[50,13],[48,13],[48,21],[58,21]);
+  await run("player.yaw=2.27;player.pitch=.24");await shot('stacks');
+  console.log('archive',await audit());
+  await walk([58,29],[77,29],[96,29],[77,29],[77,37],[73,37],[73,46],[73,37],[81,37],[81,46],[81,37],[77,37],[77,56.5]);
+  console.log('registry',await audit(),await run('hintEl.textContent'));
+  assert.match(await run('hintEl.textContent'),/COLLECT POSTING/);
+  await page.keyboard.press('e');await step(.2);
+  assert.equal(await run('f9.order'),true);
+  assert.deepEqual(await checkPassages(),[]);
+  console.log('after order',await audit());
+  await run("hp=0;missionDone=true;showFailure()");
+  await page.click('#failureRestartBtn');await step(.3);
+  assert.equal(await run("f9.order&&f9.last==='index'&&!blocked(102,-5)"),true);
+  await walk([59,56],[59,21],[95,21],[95,56],[80,56],[95,56],[95,21],[88,21],[88,2],[99,2],[99,-5]);
+  await run('player.yaw=Math.PI/2');await shot('unlock');
+  await walk([106,-5],[138,-5],[153,-5],[153,-27],[184,-27],[184,17],[153,17],[153,-5],[188,-5],[212,-5]);
+  await run('player.yaw=Math.PI/2');await shot('arrive');
+  assert.match(await run('hintEl.textContent'),/THRESHOLD/);
+  console.log('threshold',await audit());
+  assert.deepEqual(await run('plan311.cells.filter(r=>!f9.seen.has(r.id)).map(r=>r.id)'),[]);
+  await page.keyboard.press('e');assert.equal(await run('missionDone'),true);await shot('debrief');
+  assert.equal(await snapshot(),original);
+  await page.click('#again9');await step(1);
+  assert.equal(await run('f9.last'), 'transfer');
+  console.log('practice, route and replay passed');
+  }
+  // CAMPAIGN
+  await run("campaign=emptyCampaign();campaign.resumeFloor=8;campaign.levels.floor7={completed:true,ndi20Ids:[],exitLoadout:alphaLoadout308(8)};alphaPractice308=false;writeCampaign()");
+  await reload();
+  await page.click('#continueBtn191');await step(2.8);
+  assert.equal(await run('activeLevel'),8);
+  // Supply the post-boss state. Exercise the actual descent, debrief and resume.
+  await run("f8.bossDead=true;f8.phase='victory';f8.breached=true;f8.reassignment305={released:true,open:1};f8.transfer305.victorySeen=true;Object.assign(player,{x:223,z:60,y:1.62});hp=73;armor=29;smgAmmo=7;smgReserve=54;f8TransferBegin305()");
+  await step(4.8);
+  assert.equal(await run('f8.transfer305.arrived&&missionDone'),true);
+  await shot('f8finish');
+  const saved=await snapshot(),ending=JSON.parse(saved);
+  console.log('F8 completed',ending.resumeFloor,ending.levels.floor8?.completed);
+  assert.equal(ending.levels.floor8.completed,true);
+  const gear=()=>run('[activeLevel,hp,armor,smgAmmo,smgReserve]');
+  await page.click('#chute9');await step(1);
+  console.log('from chute',await gear());
+  assert.deepEqual(await gear(),[9,73,29,7,54]);assert.equal(await snapshot(),saved);
+  await shot('f9start');
+  await reload();
+  console.log('resume',await page.locator('#continueBtn191').textContent());
+  await page.click('#continueBtn191');await step(1);
+  assert.deepEqual(await gear(),[9,73,29,7,54]);assert.equal(await snapshot(),saved);
+  await reload();
+  await page.click('#missionSelectBtn');await page.check('#alphaFloorWeapons310');
+  await page.click('[data-alpha-floor="9"]');await step(1);
+  assert.equal(await run('ownedWeapons.size'),9);assert.equal(await snapshot(),saved);
+  console.log('campaign inventory, save isolation and all weapons passed');
+  assert.deepEqual(errors,[]);
+ } finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

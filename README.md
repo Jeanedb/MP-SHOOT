@@ -2,6 +2,14 @@
 
 A military police FPS.
 
+## Floor 9 development preview
+
+[Download V311 · Beyond Jurisdiction](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Stage 1 report and screenshots](V14_6B_311_REPORT.md)
+
+Extract the ZIP, open **PLAY_MP_SHOOT.html** and use **Choose a Floor → 09 Beyond Jurisdiction**. The Floor 8 transfer chute also leads into this walkthrough. Press **M** for the route and **E** at terminals. Floor 9 ends at the Threshold and has no enemies or persistent completion yet.
+
+## Holiday alpha for patrols
+
 [Download the holiday alpha ZIP · V310](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_ALPHA_V310.zip) · [Standalone HTML](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html)
 
 This build includes the [V309 email feedback setup](ALPHA_V309_REPORT.md) through FormSubmit. Activation and live delivery verification remain pending here. Download Report remains available offline.
@@ -14,7 +22,7 @@ Campaign saves stay in the current browser. Back up your save in Settings before
 
 [All-weapons option and checks](ALPHA_V310_REPORT.md) · [Builder and tests](tools/alpha_v310/README.md) · [Original alpha menus](ALPHA_V308_REPORT.md) · [V307 level inspection](V14_6B_307_REPORT.md) · [IGERALD — deferred ideas/audio/sprite work](IGERALD.md).
 
-All development is consolidated on **main**, including V310 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
+All development is consolidated on **main**, including V311 and the complete earlier branch history. Continue working directly on main. Create another branch only when explicitly requested. Earlier versions remain available in retained files and Git history.
 
 [Separate experiment — Level 6 Material Visual Lab 18](LEVEL6_VISUAL_LAB_18.md): rooted tissue attachments, a recessed throat and restrained chamber detail; compare with F8. The normal build above keeps its existing appearance.
 
@@ -32,6 +40,7 @@ The previous timed-shutter prototype remains in Git history, with its [V294 deve
 
 | Version | Build |
 | --- | --- |
+| V311 | [Beyond Jurisdiction — Floor 9 architecture preview](MP_SHOOT_V14_6B_311_BEYOND_JURISDICTION.html) |
 | V310 | [Alpha Loadout — Optional all-weapons starts with normal campaign saving](MP_SHOOT_V14_6B_310_ALPHA_LOADOUT.html) |
 | V309 | [Email feedback — Forwarding integration awaiting activation and live verification](MP_SHOOT_V14_6B_309_EMAIL_ALPHA.html) |
 | V308 | [Holiday Alpha — Eight clear floor entries, tester help and offline distribution](MP_SHOOT_V14_6B_308_HOLIDAY_ALPHA.html) |
