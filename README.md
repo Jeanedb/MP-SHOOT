@@ -4,13 +4,13 @@ A military police FPS.
 
 ## Floor 9 development preview
 
-[Download V312 · Hell on File](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [Screenshots and checks](V14_6B_312_REPORT.md)
+[Download V313 · Unsafe Passage](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V313_UNSAFE_PASSAGE.zip) · [Screenshots and checks](V14_6B_313_REPORT.md)
 
-**Beyond Jurisdiction** now overlooks a volcanic chasm with fossilized giants, iron cages and broken spans suspended above the lava. The original eclipsed sky and the route through Command remain.
+**Beyond Jurisdiction** has five worn suspension bridges over lava. Watch your footing outside. Take the service walk at the outpost to see the Wall of Petitioners, then head inside the freshly finished headquarters.
 
 Extract the ZIP, open **PLAY_MP_SHOOT.html** and use **Choose a Floor → 09 Beyond Jurisdiction**. The Floor 8 transfer chute also leads into this walkthrough. Press **M** for the route and **E** at terminals. Floor 9 ends at the Threshold and has no enemies or persistent completion yet.
 
-[Previous V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
+[Previous V312 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [V312 report](V14_6B_312_REPORT.md) · [V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
 
 ## Holiday alpha for patrols
 
