@@ -1,0 +1,202 @@
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
+const root=path.resolve(__dirname,'../../..'),out=process.env.OUT||path.join(root,'docs/level9-v314');
+fs.mkdirSync(out,{recursive:true});
+const file=path.join(root,'MP_SHOOT_V14_6B_314_FIELD_OFFICE.html');
+let html=fs.readFileSync(file,'utf8');
+const i=html.lastIndexOf('})();');html=html.slice(0,i)+'window.__test=s=>eval(s);'+html.slice(i);
+(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const page=await browser.newPage({viewport:{width:1280,height:620}}),errors=[];
+ page.on('pageerror',e=>{console.error(e);errors.push(e.message)});await page.addInitScript(()=>requestAnimationFrame=()=>1);
+ await page.route('**/*',r=>r.request().url()==='https://hq.mp-shoot.test/'?r.fulfill({contentType:'text/html',body:html}):r.abort());
+ const run=s=>page.evaluate(s=>__test(s),s),step=s=>run('for(let i=0;i<'+Math.ceil(s/.02)+';i++)update(.02)');
+ const until=fn=>page.waitForFunction(fn,undefined,{polling:50,timeout:30000});
+ const reload=async()=>{await page.reload({timeout:90000});await until(()=>window.__test&&mpsAlpha308.ready)};
+ const shot=async name=>{await run('if(uiGameStarted){render();gl.finish()}');await page.screenshot({path:path.join(out,name+'.png')})};
+ const pose=async(x,z,yaw=Math.PI/2,pitch=0)=>{await run('Object.assign(player,{x:'+x+',z:'+z+',y:height9('+x+','+z+')+1.62,yaw:'+yaw+',pitch:'+pitch+'});update(.02);drawMap();updatePresentationHud()')};
+ const snapshot=()=>run("localStorage.getItem(CAMPAIGN_SAVE_KEY)");
+ const audit=()=>run('({level:activeLevel,paused:uiPaused,locked:!!document.pointerLockElement,rooms:plan311.cells.length,links:plan311.links.length,objects:objects.length,batches:mechanicalRenderBatches.length,nav:f9?.route?.reach.size,pos:[player.x,player.z,player.y],gl:gl.getError()})');
+ const clickFloor=async n=>{await page.click('#missionSelectBtn');await page.click('[data-alpha-floor="'+n+'"]');await step(3)};
+ try{
+  await page.goto('https://hq.mp-shoot.test/',{timeout:120000});await until(()=>window.__test&&mpsAlpha308.ready);
+  if(process.env.EARLIER){
+   for(let n=1;n<=8;n++){
+    if(n!==1)await reload();
+    await clickFloor(n);await run('render();gl.finish()');
+    const level=await run('activeLevel');console.log('practice',n,level);
+    assert.equal(level,n);assert.equal(await run('gl.getError()'),0);
+   }
+   assert.deepEqual(errors,[]);return;
+  }
+  if(!process.env.CAMPAIGN){
+  await page.click('#missionSelectBtn');await shot('menu');
+  await page.click('[data-alpha-floor="9"]');await step(1);
+  await shot('start');console.log(await audit());
+  assert.ok((await audit()).locked);
+  assert.equal(await run('route9().path.at(-1)?.[0]'),-20);
+  if(process.env.EDGES){
+   // Exercise the actual input and update pipeline on both sides of each
+   // suspension span. Independent probes reset before landing.
+   const population=await run(`['gorge','west','narrows'].map(id=>
+    objects.filter(o=>o.inferno312===id&&o.petitions313).reduce((sum,o)=>sum+o.petitions313.length,0))`);
+   console.log('hands by region',population);assert.ok(population.every(n=>n>=40));
+   await pose(19,20,Math.PI);
+   const animated=await run(`(()=>{
+    const hands=objects.find(o=>o.petitions313);
+    render();
+    const first=hands.frame313.slice();
+    for(let i=0;i<21;i++)update(.02);
+    render();gl.finish();
+    return [hands.petitions313.length,hands.frame313.some((x,i)=>Math.abs(x-first[i])>.02),gl.getError()];
+   })()`);
+   assert.deepEqual(animated,[73,true,0]);
+   console.log('animated hands',animated);
+   const tests=await run(`(()=>{
+    const cases=[];
+    for(const r of plan311.cells)if(r.span){
+     const {L,W,h,point}=r.span;
+     for(const side of [-1,1])for(const u of [.22,.5,.77]){
+      const [x,,z]=point(L*u,0,(W/2-.44)*side);
+      cases.push([x,z,h?(side>0?Math.PI:0):side*Math.PI/2]);
+     }
+    }
+    for(const d of [-1,1]){
+     for(const x of [-95,-85,-79,-61,-57])cases.push([x,edge314(x,d)-.33*d,d>0?Math.PI:0]);
+     for(const x of [114,124,136])cases.push([x,-5+1.68*d,d>0?Math.PI:0]);
+    }
+    cases.push([-14,7.5,Math.PI],[168,-30.5,0],[168,20.5,Math.PI],[214,5.5,Math.PI]);
+    for(const [x,z,yaw]of cases){
+     Object.assign(player,{x,z,y:height9(x,z)+1.62,yaw,pitch:0});
+     f9.fall=null;f9.drop=0;
+     keys.KeyW=true;
+     for(let i=0;i<20&&!f9.fall;i++)update(.02);
+     if(!f9.fall)throw Error('Blocked edge '+[x,z,yaw]);
+     for(let i=0;i<12;i++)update(.02);
+     if(player.y>=f9.fall.y-.5)throw Error('Fall failed '+[x,z]);
+    }
+    f9.fall=null;
+    Object.assign(player,{x:168,z:-23.45,y:8.62,yaw:Math.PI,pitch:0});
+    keys.KeyW=true;
+    for(let i=0;i<56;i++)update(.02);
+    keys.KeyW=false;
+    if(f9.fall||Math.abs(player.y-4.62)>.02)throw Error('Balcony step down '+[player.z,player.y]);
+    return cases.length;
+   })()`);
+   console.log(tests,'falls and balcony landing passed');
+   await pose(-4,2.2,Math.PI);
+   await run('keys.KeyW=true');await step(1.1);await shot('fall');
+   await step(1);await shot('lava');
+   assert.equal(await run("missionDone&&hp===0&&failureScreen.querySelector('h2').textContent==='LAVA CONTACT'"),true);
+   assert.deepEqual(errors,[]);return;
+  }
+  const views=[
+   ['turn',-53.2,0,1.57,.01],['inbox',-46.4,4.38,3.16,-.02],['deep',-88,.35,1.53,.14],['overlook',-77,0,1.61,-.09],['hall',-62,0,1.68,.02],['post',-20,-1,1.57,.02],['stacks-upper',59,26,2.63,.52],['outside',33,0,1.57,.23],['lastparade',147,-5,1.57,.11],
+   ['reach',-90,0,1.57,.04],['chasm',-82,0,1.57,.02],['arch',-70,0,1.57,.06],['office',-46.8,2.9,3.14,.06],['corner',-49,0,2.75,.02],['narrows',114,-5,1.57,.02],['desk',-47,5.2,3.14,-.06],['last',142,-5,1.55,0],
+   ['gallery',-16.8,-.2,1.59,0],['planks',-11.2,0,1.57,-.24],['cliff',19,0,1.57,.22],['wall',19,20,3.17,0],['service',9,3,3.14,.13],['plaque',33.36,20,3.14,.02],['windowhands',23,19,2.55,.1],['petitions',12,20,2.48,.01],['teeth',23,0,2.77,-.21],['courtfront',180,-5,1.57,.15],['reverse',163,-5,-1.6,.16],['skull',-3,-2,0.56,.17],
+   ['reveal',-23,-1,1.49,.07],['styx',-1,20,1.93,0],['crossing',-9,0,1.13,-.26],['a7',23,20,1.6,.07],
+   ['window',98.1,-10.3,2.09,0],['exec',80,-6,1.8,.05],['north',98,-12,1.42,.04],['south',99,3,1.86,-.02],
+   ['court',151,-5,1.57,.11],['flank',168,-27,2.9,-.14],['threshold',206,-5,1.57,.32],
+   ['reception',-46.2,10.15,1.29,.02],['screening',-36,7,1.57,.02],['archive',55,21,2.15,.12],['command',44,0,1.57,.28],['return',16,-2,-1.5,.21]
+  ];
+  if(!process.env.CHECK){
+   console.log('Checking fixed views');
+   for(const [name,...p]of views){
+    if(process.env.VIEWS&&!process.env.VIEWS.split(',').includes(name))continue;
+    if(['window','court','reverse','courtfront','narrows'].includes(name))await run("unlock9()");await pose(...p);await step(3);await shot(name);console.log(name);assert.equal(await run('gl.getError()'),0)}
+   if(process.env.VIEWS){assert.deepEqual(errors,[]);return;}
+   await pose(48,20);await page.keyboard.press('m');await shot('map');await page.keyboard.press('m');
+   console.log(await audit());assert.deepEqual(errors,[]);return;
+  }
+  // Walk with the normal movement code, including collision at every step.
+  const walk=(...points)=>run(`(()=>{
+   keys.KeyW=keys.ShiftLeft=true;
+   let count=0;
+   try{
+    for(const [x,z] of ${JSON.stringify(points)}){
+     let i=0;
+     while(Math.hypot(x-player.x,z-player.z)>.13){
+      if(i++>530||f9.fall||missionDone||uiPaused)throw Error(JSON.stringify({target:[x,z],here:[player.x,player.y,player.z],id:f9.last,paused:uiPaused,fall:f9.fall,done:missionDone}));
+      player.yaw=Math.atan2(x-player.x,player.z-z);update(.02);count++;
+     }
+    }
+   }finally{keys.KeyW=keys.ShiftLeft=false}
+   return count
+  })()`);
+  const checkPassages=()=>run(`plan311.links.filter(l=>[-.55,0,.55].some(d=>blocked(l.x+(l.vertical?d:0),l.z+(l.vertical?0:d),.33)!==!!(l.lock&&!f9.order&&d===0))).map(l=>l.a+'-'+l.b)`);
+  const original=await snapshot();
+  assert.deepEqual(await checkPassages(),[]);
+  await walk([-65,0],[-49,0],[-48,-6],[-44,-6],[-44,-10],[-44,-6],[-48,-6],[-48,0],[-48,6],[-37,6],[-37,7],[-28,7],[-28,-1],[-20,-1],[-11,0],[-5,0]);
+  console.log('bridge',await audit());
+  assert.ok(await run('route9().path.length>1'));
+  const retryGear=await run('[hp,armor,smgAmmo,smgReserve]');
+  await run('player.yaw=0;keys.KeyW=true');await step(3);
+  assert.equal(await run('!!f9.fall&&missionDone'),true);
+  await page.click('#failureRestartBtn',{timeout:45000});await step(.8);
+  assert.equal(await run('f9.last'), 'view');
+  assert.deepEqual(await run('[hp,armor,smgAmmo,smgReserve]'),retryGear);
+  assert.equal(await run('!f9.fall&&!f9.order&&blocked(102,-5)&&Math.hypot(player.x+20,player.z+1)<.2'),true);
+  console.log('gallery checkpoint, gear and lock restored');
+  await walk([-11,0],[9,0],[9,20],[-1,20],[9,20],[37,20],[37,0],[44,0],[37,0],[10,0],[44,0]);
+  console.log('causeway',await audit());
+  await page.keyboard.press('m');assert.equal(await run('f9.map&&!planPanel9.hidden'),true);await shot('map-walk');
+  await page.keyboard.press('m');
+  await walk([50,0],[50,-13],[53,-13],[53,-19],[59,-19],[59,-32],[56,-32],[56,-40],[56,-31],[69,-31],[69,-21],[59,-20],[69,-20],[69,-31],[84,-31],[79.5,-31],[79.5,-20],[69,-20],[81,-20],[84,-20],[84,-11],[99,-11],[99,-5],[101,-5]);
+  assert.match(await run("hintEl.textContent"),/LOCKED/);
+  await run('player.yaw=Math.PI/2;keys.KeyW=true');await step(.65);await run('keys.KeyW=false');
+  assert.ok(await run('player.x<102'));
+  await walk([99,-5],[99,-11],[81,-11],[81,-5],[66,-5],[51,-5],[50,0],[50,13],[48,13],[48,21],[58,21]);
+  await run("player.yaw=2.27;player.pitch=.24");await shot('stacks');
+  console.log('archive',await audit());
+  await walk([58,29],[77,29],[96,29],[77,29],[77,37],[73,37],[73,46],[73,37],[81,37],[81,46],[81,37],[77,37],[77,56.5]);
+  console.log('registry',await audit(),await run('hintEl.textContent'));
+  assert.match(await run('hintEl.textContent'),/COLLECT POSTING/);
+  await page.keyboard.press('e');await step(.2);
+  assert.equal(await run('f9.order'),true);
+  assert.deepEqual(await checkPassages(),[]);
+  console.log('after order',await audit());
+  await run("hp=0;missionDone=true;showFailure()");
+  await page.click('#failureRestartBtn');await step(.3);
+  assert.equal(await run("f9.order&&f9.last==='index'&&!blocked(102,-5)"),true);
+  await walk([59,56],[59,21],[95,21],[95,56],[80,56],[95,56],[95,21],[88,21],[88,2],[99,2],[99,-5]);
+  await run('player.yaw=Math.PI/2');await shot('unlock');
+  await walk([106,-5],[138,-5],[153,-5],[153,-27],[184,-27],[184,17],[153,17],[153,-5],[188,-5],[212,-5]);
+  await run('player.yaw=Math.PI/2');await shot('arrive');
+  assert.match(await run('hintEl.textContent'),/THRESHOLD/);
+  console.log('threshold',await audit());
+  assert.deepEqual(await run('plan311.cells.filter(r=>!f9.seen.has(r.id)).map(r=>r.id)'),[]);
+  await page.keyboard.press('e');assert.equal(await run('missionDone'),true);await shot('debrief');
+  assert.equal(await snapshot(),original);
+  await page.click('#again9');await step(1);
+  assert.equal(await run('f9.last'), 'transfer');
+  console.log('practice, route and replay passed');
+  }
+  // CAMPAIGN
+  await run("campaign=emptyCampaign();campaign.resumeFloor=8;campaign.levels.floor7={completed:true,ndi20Ids:[],exitLoadout:alphaLoadout308(8)};alphaPractice308=false;writeCampaign()");
+  await reload();
+  await page.click('#continueBtn191');await step(2.8);
+  assert.equal(await run('activeLevel'),8);
+  // Supply the post-boss state. Exercise the actual descent, debrief and resume.
+  await run("f8.bossDead=true;f8.phase='victory';f8.breached=true;f8.reassignment305={released:true,open:1};f8.transfer305.victorySeen=true;Object.assign(player,{x:223,z:60,y:1.62});hp=73;armor=29;smgAmmo=7;smgReserve=54;f8TransferBegin305()");
+  await step(4.8);
+  assert.equal(await run('f8.transfer305.arrived&&missionDone'),true);
+  await shot('f8finish');
+  const saved=await snapshot(),ending=JSON.parse(saved);
+  console.log('F8 completed',ending.resumeFloor,ending.levels.floor8?.completed);
+  assert.equal(ending.levels.floor8.completed,true);
+  const gear=()=>run('[activeLevel,hp,armor,smgAmmo,smgReserve]');
+  await page.click('#chute9');await step(1);
+  console.log('from chute',await gear());assert.ok((await audit()).locked);
+  assert.deepEqual(await gear(),[9,73,29,7,54]);assert.equal(await snapshot(),saved);
+  await shot('f9start');
+  await reload();
+  console.log('resume',await page.locator('#continueBtn191').textContent());
+  await page.click('#continueBtn191');await step(1);
+  assert.deepEqual(await gear(),[9,73,29,7,54]);assert.equal(await snapshot(),saved);
+  await reload();
+  await page.click('#missionSelectBtn');await page.check('#alphaFloorWeapons310');
+  await page.click('[data-alpha-floor="9"]');await step(1);
+  assert.ok((await audit()).locked);assert.equal(await run('ownedWeapons.size'),9);assert.equal(await snapshot(),saved);
+  console.log('campaign inventory, save isolation and all weapons passed');
+  assert.deepEqual(errors,[]);
+ } finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
