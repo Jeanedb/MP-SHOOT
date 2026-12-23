@@ -1,0 +1,39 @@
+MP SHOOT   /   V14.6B.316   /   FLOOR 9
+BEYOND JURISDICTION
+The Chair   |   Stage 1 walkthrough
+
+Extract the ZIP, then open PLAY_MP_SHOOT.html in Edge or Chrome on a
+computer with a keyboard, mouse and WebGL. The game runs offline.
+
+Choose a Floor > 09 Beyond Jurisdiction
+Or continue from Floor 8 after the transfer chute.
+
+Use WASD to move, the mouse to look, Shift to sprint and E at terminals.
+M opens and closes your floor plan. Follow the gold line if you get lost.
+Orange marks on the map show automatic gates. Walk up to open them.
+Esc pauses the game. Click inside the game to recapture the mouse.
+
+Watch your footing. There are no guardrails outside. Falling into lava
+ends your run until you retry from the last checkpoint. No jump is required.
+
+This build is for walking through the caverns. There are no enemies
+or collectibles on Floor 9 yet. Find Records Retention A7, collect your
+posting order at Central Registry and pass through Executive Access.
+If the passage repeats, turn around. The way out is only a few steps
+behind you.
+The Threshold terminal ends the preview. Nobody is authorized to enter
+Floor 10.
+
+Preview checkpoints last for this session only. Choose a Floor leaves
+your campaign save alone. If you want to bring a campaign into this
+separate file, back it up in Settings in the old build before restoring
+it in Settings here. Keep your original HTML.
+
+Things to watch for
+* Did you find Grievances and the Office of Omens?
+* Did you look up and down in the Eternal Archives?
+* Where did you lose your bearings or get snagged on the scenery?
+* What happened if you tried to get to Last Parade early?
+
+Send comments directly to jeanedbourque@gmail.com. A screenshot with
+the room name or map helps. Do not include operational information.

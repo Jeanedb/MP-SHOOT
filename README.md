@@ -4,13 +4,13 @@ A military police FPS.
 
 ## Floor 9 development preview
 
-[Download V315 · In Perpetuity](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V315_IN_PERPETUITY.zip) · [Screenshots and checks](V14_6B_315_REPORT.md)
+[Download V316 · The Chair](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V316_THE_CHAIR.zip) · [Screenshots and checks](V14_6B_316_REPORT.md)
 
-**Beyond Jurisdiction** has two new reasons to question the floor plan. Try to reach Last Parade before collecting your posting order. When you've walked far enough, turn around. In the Eternal Archives, take the ramp down to the glass in the lower crossing and look both ways along the shaft.
+**Beyond Jurisdiction** now drops you through the Floor 8 chute. Walk up to the horned gates to open them. Two optional routes add four rooms and five suspension bridges. Look for the Grievances queue off the Observation Gallery and the Office of Omens beyond Risk Analysis. In the conference chamber, one chair is conspicuously over budget.
 
 Extract the ZIP, open **PLAY_MP_SHOOT.html** and use **Choose a Floor → 09 Beyond Jurisdiction**. The Floor 8 transfer chute also leads into this walkthrough. Press **M** for the route and **E** at terminals. Floor 9 ends at the Threshold and has no enemies or persistent completion yet.
 
-[Previous V314 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V314_FIELD_OFFICE.zip) · [V314 report](V14_6B_314_REPORT.md) · [V313 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V313_UNSAFE_PASSAGE.zip) · [V313 report](V14_6B_313_REPORT.md) · [V312 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [V312 report](V14_6B_312_REPORT.md) · [V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
+[Previous V315 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V315_IN_PERPETUITY.zip) · [V315 report](V14_6B_315_REPORT.md) · [V314 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V314_FIELD_OFFICE.zip) · [V314 report](V14_6B_314_REPORT.md) · [V313 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V313_UNSAFE_PASSAGE.zip) · [V313 report](V14_6B_313_REPORT.md) · [V312 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [V312 report](V14_6B_312_REPORT.md) · [V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
 
 ## Holiday alpha for patrols
 
