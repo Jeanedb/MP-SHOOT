@@ -1,0 +1,21 @@
+MP SHOOT  /  V317  /  PROOF OF LIFE
+Floor 9 combat preview for desktop
+
+Extract the ZIP. Open PLAY_MP_SHOOT.html in a browser with WebGL enabled.
+Choose a Floor > 09 Beyond Jurisdiction. Click inside the game to aim.
+The game runs offline. If WebGL is unavailable, close other game tabs,
+restart your browser and check graphics acceleration.
+
+WASD to move, mouse to aim, left click to fire, R to reload.
+Shift to sprint, E to interact, M for the route, O for the objective.
+Esc releases the mouse. Use the on-screen retry after a death.
+
+Your personnel record says you died in transit. Grievances and the
+Listening Station can correct this in either order. Follow the gold route.
+The violet marker is optional. Watch your footing on the bridges.
+
+This is a development preview. Checkpoints last for the current run.
+The Threshold ends the preview. Floor 10 is still in development.
+
+For feedback email jeanedbourque@gmail.com directly. Include V317, the
+room, what happened and what you expected. No operational details please.
