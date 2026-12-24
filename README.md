@@ -2,13 +2,17 @@
 
 A military police FPS.
 
-## Floor 9 combat preview
+## Ten-floor campaign · V318
 
-[Download V317 · Proof of Life](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V317_PROOF_OF_LIFE.zip) · [Play guide and screenshots](V14_6B_317_REPORT.md)
+[Download The Chain of Command](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V318_THE_CHAIN_OF_COMMAND.zip) · [Floor 10 guide and screenshots](V14_6B_318_REPORT.md)
 
-**Beyond Jurisdiction** has declared you dead in transit. Appeal at Grievances and transmit your voiceprint at the Listening Station in either order. Then get your posting order from A7 and survive Last Parade. The reserve roster is sitting next to a perfectly good furnace.
+Extract the ZIP and open **PLAY_MP_SHOOT.html** in a desktop browser with WebGL. **Start Campaign** saves progress. **Choose a Floor → 10** takes you straight to the Detachment Commander’s floor for practice. Both offer an all-weapons start.
 
-Extract the ZIP and open **PLAY_MP_SHOOT.html**. Pick **Choose a Floor → 09 Beyond Jurisdiction** or take the transfer chute from Floor 8. Press **M** for the route and **E** at objectives. Floor 9 checkpoints last for the current run. The preview ends at the Threshold and leaves the Floor 8 campaign record intact.
+Taking an older campaign with you? Back up your save in **Settings** in the old file and restore it in the new one. The Floor 8 chute leads to **Beyond Jurisdiction**. Survive Last Parade and use the Threshold to enter **The Chain of Command** with your kit.
+
+Clear the three wings in any order and use **E** at each skull seal. Press **M** for a route. Remember to jump when the Commander orders a chain sweep.
+
+[Previous V317 combat preview](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V317_PROOF_OF_LIFE.zip) · [V317 report](V14_6B_317_REPORT.md)
 
 [Previous V316 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V316_THE_CHAIR.zip) · [V316 report](V14_6B_316_REPORT.md) · [V315 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V315_IN_PERPETUITY.zip) · [V315 report](V14_6B_315_REPORT.md) · [V314 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V314_FIELD_OFFICE.zip) · [V314 report](V14_6B_314_REPORT.md) · [V313 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V313_UNSAFE_PASSAGE.zip) · [V313 report](V14_6B_313_REPORT.md) · [V312 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [V312 report](V14_6B_312_REPORT.md) · [V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
 
