@@ -2,9 +2,11 @@
 
 A military police FPS.
 
-## Ten-floor campaign · V318
+## Ten-floor campaign · V319
 
-[Download The Chain of Command](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V318_THE_CHAIN_OF_COMMAND.zip) · [Floor 10 guide and screenshots](V14_6B_318_REPORT.md)
+[Download Compassionate Leave](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V319_COMPASSIONATE_LEAVE.zip) · [New route and screenshots](V14_6B_319_REPORT.md) · [Floor 10 boss guide](V14_6B_318_REPORT.md)
+
+**New on Floor 10** · Three members have waited for leave since 1916. Follow the blue signs between Administration and Operations to find their paperwork. Brock can sign it. Personnel may object.
 
 Extract the ZIP and open **PLAY_MP_SHOOT.html** in a desktop browser with WebGL. **Start Campaign** saves progress. **Choose a Floor → 10** takes you straight to the Detachment Commander’s floor for practice. Both offer an all-weapons start.
 
@@ -12,7 +14,9 @@ Taking an older campaign with you? Back up your save in **Settings** in the old 
 
 Clear the three wings in any order and use **E** at each skull seal. Press **M** for a route. Remember to jump when the Commander orders a chain sweep.
 
-[Previous V317 combat preview](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V317_PROOF_OF_LIFE.zip) · [V317 report](V14_6B_317_REPORT.md)
+[Previous V318 · The Chain of Command](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V318_THE_CHAIN_OF_COMMAND.zip) · [V318 report](V14_6B_318_REPORT.md)
+
+[V317 combat preview](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V317_PROOF_OF_LIFE.zip) · [V317 report](V14_6B_317_REPORT.md)
 
 [Previous V316 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V316_THE_CHAIR.zip) · [V316 report](V14_6B_316_REPORT.md) · [V315 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V315_IN_PERPETUITY.zip) · [V315 report](V14_6B_315_REPORT.md) · [V314 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V314_FIELD_OFFICE.zip) · [V314 report](V14_6B_314_REPORT.md) · [V313 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V313_UNSAFE_PASSAGE.zip) · [V313 report](V14_6B_313_REPORT.md) · [V312 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V312_HELL_ON_FILE.zip) · [V312 report](V14_6B_312_REPORT.md) · [V311 walkthrough](https://raw.githubusercontent.com/Jeanedb/MP-SHOOT/main/dist/MP_SHOOT_V311_BEYOND_JURISDICTION.zip) · [Original Stage 1 report](V14_6B_311_REPORT.md)
 

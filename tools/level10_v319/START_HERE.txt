@@ -1,0 +1,38 @@
+MP SHOOT  /  V319  /  COMPASSIONATE LEAVE
+Ten-floor development build for desktop
+
+Extract the ZIP. Open PLAY_MP_SHOOT.html in a desktop browser with WebGL.
+Choose Start Campaign to save progress or Choose a Floor > 10 for practice.
+Both options offer an all-weapons start. Click inside the game to aim.
+
+WASD moves, mouse aims, left click fires, R reloads and Shift sprints.
+E uses a device. M shows the route and O recalls the current objective.
+Space jumps a boss sweep on Floors 8 and 10. Esc releases the mouse.
+
+If coming from an older file, use Settings to back up your save in that
+file first. Restore the backup in Settings in this one. Browsers can keep
+a separate save for each filename. Floor 8 graduates can take the chute
+to Floor 9. Finish Last Parade and use the Threshold to reach Floor 10.
+
+In Central Command head north, south or east. Clear each wing and use E
+at its skull seal. Follow the footprints on the ash walk. A violet door
+links the two outer wings. When all three chains fall, head east through
+Operations. Stock up before you enter the Commander's office.
+
+NEW IN V319
+Follow the blue signs from Administration or Operations to Compassionate
+Leave. Cross the cavern, find the three pending requests and press E at
+the clerk's desk. Clear the Personnel detail to approve leave. Your
+reward includes supplies and a very inconvenient staffing shortage for
+the Commander. This is optional. The three chains are still required.
+
+Read the attack under the boss health bar. Leave red areas. Time a jump
+just before the chain sweep lands. C8 ammunition in the office respawns.
+Use Retry Checkpoint after a death. On Floors 9 and 10 checkpoints last
+for this run. Continue reloads the floor entrance with your incoming kit.
+The 80 collectible IDs are on the first eight floors.
+
+If WebGL fails, close other game tabs and restart the browser. Check that
+graphics acceleration is available. No installer or server is required.
+Send feedback to jeanedbourque@gmail.com with V319, floor, room, what
+happened and what you expected. Please leave out operational details.
